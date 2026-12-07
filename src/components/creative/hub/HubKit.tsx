@@ -1,6 +1,5 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { academies } from "@/components/academies/AcademiesKit";
 import { AcademyAction, type Action } from "@/components/academies/AcademyAction";
 import { Reveal } from "@/components/ui/Reveal";
 import hub from "./Hub.module.css";
@@ -38,6 +37,36 @@ export function ChannelsVisual() {
         </span>
       ))}
     </div>
+  );
+}
+
+export type HubService = {
+  title: string;
+  text: string;
+  image: string;
+  /** Where the card's call leads. */
+  href: string;
+};
+
+/** The service cards (Figma "Service Card" 5238:20591): the scope and a blue
+    call on the reading side, the photo on the far one, a 505px white card
+    with a soft blue shadow. */
+export function HubServices({ items }: { items: readonly HubService[] }) {
+  return (
+    <ul className={hub.services}>
+      {items.map((item) => (
+        <Reveal as="li" key={item.title} className={hub.service}>
+          <div className={hub.serviceBody}>
+            <h3 className={hub.serviceTitle}>{item.title}</h3>
+            <p className={hub.serviceText}>{item.text}</p>
+            <AcademyAction action={{ label: "تعرّف على الخدمة", href: item.href }} className={hub.serviceButton} />
+          </div>
+          <div className={hub.serviceMedia}>
+            <Image className={hub.serviceImage} src={item.image} alt="" fill sizes="(max-width: 1024px) 90vw, 600px" />
+          </div>
+        </Reveal>
+      ))}
+    </ul>
   );
 }
 
@@ -106,23 +135,25 @@ export function HubClosing({ id, title, text, actions, form }: {
   id: string;
   title: string;
   text: string;
-  /** In reading order. */
-  actions: readonly Action[];
+  /** In reading order; the artboard draws the card without calls. */
+  actions?: readonly Action[];
   form: ReactNode;
 }) {
   return (
-    <section className={`${academies.section} ${academies.closing}`} aria-labelledby={id}>
+    <section className={`${hub.band} ${hub.closingBand}`} aria-labelledby={id}>
       <Reveal className={hub.closingCard}>
         <div className={hub.closingCopy}>
           <h2 id={id} className={hub.closingTitle}>
             {title}
           </h2>
           <p className={hub.closingText}>{text}</p>
-          <div className={hub.closingActions}>
-            {actions.map((action) => (
-              <AcademyAction key={action.label} action={action} />
-            ))}
-          </div>
+          {actions && actions.length > 0 && (
+            <div className={hub.closingActions}>
+              {actions.map((action) => (
+                <AcademyAction key={action.label} action={action} />
+              ))}
+            </div>
+          )}
         </div>
         <div className={hub.formSlot}>{form}</div>
       </Reveal>

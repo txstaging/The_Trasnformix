@@ -15,17 +15,21 @@ export { styles as cp };
 
 /** A section on the artboard's 1240px column. `compact` is the 104px rhythm of
     the capabilities; `subtle` is the grey band and `card` the cream one. */
-export function CpSection({ id, labelledBy, band, compact, children }: {
+export function CpSection({ id, labelledBy, band, compact, cards, snug, children }: {
   id?: string;
   labelledBy: string;
   band?: "subtle" | "card";
   compact?: boolean;
+  /** The service-card list: a 34px title, 48px above the first card. */
+  cards?: boolean;
+  /** 40px under the heading rather than 56px. */
+  snug?: boolean;
   children: ReactNode;
 }) {
   return (
     <section
       id={id}
-      className={cx(styles.section, compact && styles.compact, band === "subtle" && styles.subtle, band === "card" && styles.cream)}
+      className={cx(styles.section, compact && styles.compact, cards && styles.serviceCards, snug && styles.snug, band === "subtle" && styles.subtle, band === "card" && styles.cream)}
       aria-labelledby={labelledBy}
     >
       {children}

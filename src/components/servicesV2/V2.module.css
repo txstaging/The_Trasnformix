@@ -1,0 +1,1100 @@
+/* The V2 service-page pieces (Figma "V2" design system, as drawn on the GBS,
+   software-engineering and tourism frames): a photo banner, centred section
+   introductions, service rows, information cards with an icon chip,
+   engagement and comparison cards, the steps accordion, FAQ items and the
+   closing card. Everything is set in Noto Kufi Arabic; 1rem = 10px. */
+.main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.section {
+  width: 100%;
+  padding: 10rem 0;
+  scroll-margin-top: 6.4rem;
+}
+
+.tinted {
+  background: var(--bg-card);
+}
+
+.tight {
+  padding: 8rem 0;
+}
+
+/* A section introduction on its own pale band (80px above, a little below). */
+.band {
+  width: 100%;
+  padding: 8rem 0 2.5rem;
+}
+
+/* The tourism solutions band (Figma 5290:..., "مقدمة الحلول") is fixed at
+   203px: 80px above its introduction and nothing below. */
+.bandFlush {
+  height: 20.3rem;
+  padding-bottom: 0;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4.8rem;
+  width: 124rem;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  text-align: center;
+}
+
+.innerLoose {
+  gap: 6rem;
+}
+
+.innerSnug {
+  gap: 3.2rem;
+}
+
+.introLarge {
+  gap: 2.2rem;
+}
+
+.introSpaced {
+  gap: 4.8rem;
+}
+
+.introLarge .title {
+  font-size: 4rem;
+  line-height: 5.4rem;
+}
+
+.introLarge .lead {
+  font-size: 1.8rem;
+  line-height: 3.4rem;
+}
+
+.title {
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 4.8rem;
+  letter-spacing: -0.02rem;
+  color: var(--text-primary);
+}
+
+.titleBlue {
+  color: var(--primary);
+}
+
+.lead {
+  font-size: 2rem;
+  line-height: 3.8rem;
+  color: var(--text-secondary);
+}
+
+.leadStack {
+  display: flex;
+  flex-direction: column;
+}
+
+.arrow {
+  flex-shrink: 0;
+  transition: transform 250ms var(--ease-out);
+}
+
+/* ---- Buttons ---------------------------------------------------------------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.4rem 2.8rem;
+  border-radius: 2.4rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 2.4rem;
+  text-align: center;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.buttonPrimary {
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+
+.buttonPrimary:hover {
+  background: var(--blue-dark);
+}
+
+.buttonLight {
+  background: var(--bg-main);
+  color: var(--text-primary);
+}
+
+.buttonLight:hover {
+  background: var(--blue-light);
+}
+
+.buttonOutline {
+  border: 0.15rem solid var(--text-inverse);
+  color: var(--text-inverse);
+}
+
+.buttonOutline:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+/* The text link: a SemiBold blue label with the arrow after it. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding-block: 0.6rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 2.4rem;
+  color: var(--primary);
+}
+
+/* Hover: the arrow slides forward, which is leftwards in RTL. */
+.button:hover .arrow,
+.link:hover .arrow {
+  transform: translateX(-0.4rem);
+}
+
+.button:focus-visible,
+.link:focus-visible,
+.pauseButton:focus-visible,
+.stepButton:focus-visible,
+.faqButton:focus-visible {
+  outline: 0.2rem solid var(--primary);
+  outline-offset: 0.3rem;
+}
+
+.centered {
+  display: flex;
+  justify-content: center;
+}
+
+/* ---- Banner (700px, a photo under a blue wash) ------------------------------- */
+.hero {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 70rem;
+  overflow: hidden;
+  background: var(--primary);
+  /* The copy keeps the artboard's 100px right margin, inside a centred 1440
+     frame on wider screens. */
+  padding: 20rem max(10rem, calc(50% - 62rem)) 12rem;
+}
+
+.heroMedia {
+  position: absolute;
+  inset: 0;
+}
+
+.heroMedia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(28, 68, 153, 0.96) 0%,
+    rgba(28, 68, 153, 0.9) 40%,
+    rgba(28, 68, 153, 0.55) 60%,
+    rgba(28, 68, 153, 0) 82%,
+    rgba(28, 68, 153, 0) 100%
+  );
+}
+
+.heroImage {
+  object-fit: cover;
+}
+
+/* A photo the artboard crops: wider than the banner, as tall as it. */
+.heroCrop {
+  position: absolute;
+  height: 100%;
+  max-width: none;
+}
+
+.heroCopy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.8rem;
+  width: 71.1rem;
+  max-width: 100%;
+  margin-block: auto;
+  color: var(--text-inverse);
+}
+
+.heroTitle {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 5.6rem;
+  letter-spacing: -0.03rem;
+}
+
+.heroText {
+  font-size: 1.8rem;
+  line-height: 3.4rem;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  padding-top: 0.8rem;
+}
+
+.heroActions .button:focus-visible {
+  outline-color: var(--text-inverse);
+}
+
+/* ---- Service rows (a photo beside the scope) ---------------------------------- */
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  min-height: 50.5rem;
+  padding: 6rem 1.6rem;
+  border: 0.15rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-main);
+  box-shadow: 0 0.8rem 1.2rem rgba(31, 64, 153, 0.08);
+}
+
+.rowBody {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
+  min-width: 0;
+  padding-inline: 2.4rem 0.8rem;
+}
+
+.rowTitle {
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 4rem;
+  color: var(--text-primary);
+}
+
+.rowText {
+  font-size: 2rem;
+  line-height: 3.8rem;
+  color: var(--text-secondary);
+}
+
+.rowText p {
+  margin: 0;
+}
+
+.rowBody .button {
+  margin-top: 0.8rem;
+}
+
+/* Rows the artboard fixes in height: 18px above and below the copy, and the
+   button 22px under it (two 14px gaps around an 8px spacer). */
+.rowsFixed .row {
+  padding-block: 1.8rem;
+}
+
+.rowsFixed .rowBody .button {
+  margin-top: 2.2rem;
+}
+
+.rowMedia {
+  position: relative;
+  flex-shrink: 0;
+  width: 60rem;
+  height: 34rem;
+  overflow: hidden;
+  border-radius: 1.6rem;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+/* ---- Information cards (icon chip, title, text, link) ------------------------- */
+.infoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Rows the artboard fixes in height sit 48px apart. */
+.infoGridSpaced {
+  row-gap: 4.8rem;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.6rem;
+  padding: 3.2rem;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-card);
+}
+
+.infoWhite {
+  background: var(--bg-main);
+}
+
+.infoHead {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  width: 100%;
+}
+
+.chip {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 1.2rem;
+  background: var(--blue-light);
+}
+
+.infoHead .infoTitle {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.infoTitle {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.infoText {
+  font-size: 1.8rem;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
+.infoLabel {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--primary);
+}
+
+/* ---- Engagement models and the comparison ------------------------------------ */
+.models {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The frame's engagement-model cards (Figma 5290:27832) are inset 24px. */
+.models .info {
+  padding: 2.4rem;
+}
+
+.compare {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.2rem;
+}
+
+.compareCard {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  padding: 3.2rem;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-card);
+}
+
+.dimension {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-top: 2rem;
+  border-top: 0.1rem solid #e5e7eb;
+}
+
+/* ---- Steps accordion ----------------------------------------------------------- */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.stepsControls {
+  display: flex;
+}
+
+.pauseButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1.6rem;
+  line-height: 3rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.pauseIcon,
+.playIcon {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.pauseIcon {
+  background: linear-gradient(
+    90deg,
+    transparent 0.2rem,
+    var(--text-primary) 0.2rem,
+    var(--text-primary) 0.45rem,
+    transparent 0.45rem,
+    transparent 0.7rem,
+    var(--text-primary) 0.7rem,
+    var(--text-primary) 0.95rem,
+    transparent 0.95rem
+  );
+}
+
+.playIcon {
+  background: var(--text-primary);
+  clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+}
+
+.stepColumns {
+  display: flex;
+  min-height: 52rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepItem {
+  position: relative;
+  display: flex;
+  flex: 0 0 var(--step-w, 16rem);
+  flex-direction: column;
+  min-width: 0;
+  border-inline-end: 0.1rem solid #e5e7eb;
+  transition: flex-basis var(--dur) var(--ease-out);
+}
+
+.stepActive {
+  flex: 1 1 0;
+  border-inline-start: 0.1rem solid #e5e7eb;
+}
+
+.stepButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+  width: 100%;
+  padding: 2.4rem 1.9rem 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+
+.stepActive .stepButton {
+  padding-bottom: 3.9rem;
+}
+
+.stepNumber {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 6.6rem;
+  letter-spacing: -0.05rem;
+  color: var(--primary);
+}
+
+.stepTitle {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.stepText {
+  font-size: 1.8rem;
+  line-height: 3.4rem;
+  color: var(--text-secondary);
+}
+
+.stepActive .stepNumber {
+  font-size: 5.2rem;
+}
+
+.stepActive .stepTitle {
+  font-size: 2.2rem;
+}
+
+.stepMedia {
+  position: relative;
+  flex-shrink: 0;
+  height: 27.6rem;
+  margin: auto 1.9rem 2.4rem;
+  overflow: hidden;
+  border-radius: 1.6rem;
+}
+
+.stepProgress {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 0.2rem;
+  height: 15.6rem;
+  background: var(--primary);
+  transform-origin: bottom;
+  animation-name: stepProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes stepProgress {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ---- Questions (V2/FAQ Item) --------------------------------------------------- */
+.faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.faqItem {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  padding: 2.4rem;
+  border-bottom: 0.1rem solid #e5e7eb;
+  border-radius: 1.2rem;
+  background: var(--bg-card);
+}
+
+.faqButton {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+
+.faqQuestion {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 3.2rem;
+  color: var(--text-primary);
+}
+
+.faqToggle {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  border-radius: 1.8rem;
+  background: var(--primary);
+}
+
+.faqAnswer p {
+  font-size: 1.8rem;
+  line-height: 3.4rem;
+  color: var(--text-secondary);
+}
+
+/* ---- Technology cards (a drawn icon in a 64px slot) ---------------------------- */
+.techGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tech {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.6rem;
+  padding: 2.4rem;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 1.6rem;
+  background: var(--bg-card);
+}
+
+.techIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 6.4rem;
+  height: 6.4rem;
+}
+
+.techTitle {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+/* ---- Solution detail (copy beside a photo or a scope card) ---------------------- */
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.detailCopy {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.4rem;
+  min-width: 0;
+}
+
+.detailIntro {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.marker {
+  display: flex;
+  align-items: center;
+}
+
+.kicker {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--primary);
+}
+
+.detailTitle {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.detailText {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+}
+
+.detailText p {
+  font-size: 1.8rem;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
+/* The solid pill that ends a solution (no arrow, Bold label). */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem 2.4rem;
+  border-radius: 4.4rem;
+  background: var(--primary);
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 2.6rem;
+  color: var(--text-inverse);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.pill:hover {
+  background: var(--blue-dark);
+}
+
+.pill:focus-visible {
+  outline: 0.2rem solid var(--primary);
+  outline-offset: 0.3rem;
+}
+
+.panel {
+  position: relative;
+  flex-shrink: 0;
+  width: 60.6rem;
+  min-height: 56.5rem;
+  overflow: hidden;
+  border-radius: 2.4rem;
+}
+
+.scope {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 2.8rem;
+  border: 0.1rem solid #e5e7eb;
+  background: var(--bg-main);
+  align-self: stretch;
+}
+
+.scopeItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding-top: 1.6rem;
+  border-top: 0.1rem solid #e5e7eb;
+}
+
+.scopeLabel {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--primary);
+}
+
+/* ---- Project cards -------------------------------------------------------------- */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3.2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.project {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.6rem;
+  min-height: 34rem;
+  padding: 3.2rem;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-card);
+}
+
+.number {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--primary);
+}
+
+.miniLink {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--primary);
+}
+
+.miniLink:focus-visible {
+  outline: 0.2rem solid var(--primary);
+  outline-offset: 0.3rem;
+}
+
+/* ---- Closing: the request form beside the call --------------------------------- */
+.closing {
+  display: flex;
+  align-items: flex-start;
+  gap: 5.6rem;
+  padding: 5.6rem;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-card);
+}
+
+.closingCopy {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2rem;
+  min-width: 0;
+}
+
+.closingForm {
+  flex-shrink: 0;
+  width: 67.6rem;
+  max-width: 100%;
+}
+
+/* ---- Blog card ------------------------------------------------------------------ */
+.articles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-width: 0;
+  padding: 1.6rem;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-main);
+}
+
+.articleMedia {
+  position: relative;
+  height: 28rem;
+  overflow: hidden;
+  border-radius: 1.6rem;
+}
+
+.articleBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+  padding-inline: 1.2rem;
+}
+
+.articleCategory {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 2.6rem;
+  color: var(--primary);
+}
+
+.articleAuthor {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 1.6rem;
+  line-height: 3rem;
+  color: var(--text-secondary);
+}
+
+.articleTitle {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 3.2rem;
+  color: var(--text-primary);
+}
+
+.articleText {
+  font-size: 1.8rem;
+  line-height: 3.4rem;
+  color: var(--text-secondary);
+}
+
+.articleFooter {
+  display: flex;
+  margin-top: auto;
+  padding: 1.6rem 1.2rem 0.8rem;
+  border-top: 0.1rem solid #e5e7eb;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow,
+  .stepItem {
+    transition: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  .section {
+    padding: 6.4rem 0;
+  }
+
+  .hero {
+    min-height: 0;
+    padding: 14rem var(--gutter) 8rem;
+  }
+
+  .articles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .row {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 2.4rem;
+    min-height: 0;
+    padding: 1.6rem;
+  }
+
+  .rowBody {
+    padding: 0 0.8rem 0.8rem;
+  }
+
+  .rowMedia {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 600 / 340;
+  }
+
+  .models,
+  .techGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3.2rem;
+  }
+
+  .panel {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 606 / 565;
+  }
+
+  .scope {
+    align-self: auto;
+  }
+
+  .projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stepColumns {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .stepItem,
+  .stepActive {
+    flex: none;
+    border-inline: 0;
+    border-bottom: 0.1rem solid #e5e7eb;
+  }
+
+  .stepButton,
+  .stepActive .stepButton {
+    padding: 1.6rem 0;
+  }
+
+  .stepMedia {
+    height: auto;
+    margin: 0 0 1.6rem;
+    aspect-ratio: 600 / 276;
+  }
+
+  .stepProgress {
+    display: none;
+  }
+
+  .closing {
+    flex-direction: column;
+    padding: 2.4rem;
+    gap: 3.2rem;
+  }
+
+  .closingForm {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  /* The copy covers the photo here, so the shade runs top to bottom. */
+  .heroMedia::after {
+    background: linear-gradient(180deg, rgba(28, 68, 153, 0.75), rgba(28, 68, 153, 0.95));
+  }
+
+  .title {
+    font-size: 2.6rem;
+    line-height: 3.8rem;
+  }
+
+  .heroTitle,
+  .detailTitle {
+    font-size: 3.2rem;
+    line-height: 1.35;
+  }
+
+  .heroText,
+  .lead,
+  .rowText {
+    font-size: 1.6rem;
+    line-height: 3rem;
+  }
+
+  .heroActions,
+  .heroActions .button,
+  .rowBody .button {
+    width: 100%;
+  }
+
+  .infoGrid,
+  .models,
+  .techGrid,
+  .compare {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .info {
+    padding: 2.4rem;
+  }
+
+  .infoTitle {
+    font-size: 2.2rem;
+  }
+
+  .rowTitle {
+    font-size: 2.2rem;
+    line-height: 3.2rem;
+  }
+
+  .faqQuestion {
+    font-size: 1.8rem;
+    line-height: 2.8rem;
+  }
+}

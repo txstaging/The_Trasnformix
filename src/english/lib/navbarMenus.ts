@@ -1,4 +1,5 @@
 import { COMMUNITY_HREF, COMMUNITY_NAV, communityHref } from "@/english/lib/communityNav";
+import { CREATIVE_HREF } from "@/english/lib/creativeNav";
 import { INSIGHTS_HREF, INSIGHTS_LABEL } from "@/english/lib/insightsNav";
 import {
   AI_SUITE_WEBSITE,
@@ -84,7 +85,7 @@ const TECH_SOLUTIONS: NavBlock[][] = [
     links: [
       { label: "E-commerce & Multi-Vendor Marketplaces", href: "/en/services/ecommerce" },
       { label: "Reservations & Tourism Platforms", href: "/en/services/tourism" },
-      site("Creative & Omnichannel Digital Marketing", getServiceWebsite("marketing")),
+      { label: "Creative & Omnichannel Digital Marketing", href: CREATIVE_HREF },
     ],
   }],
 ];

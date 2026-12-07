@@ -40,6 +40,21 @@
   padding-block: 10.4rem;
 }
 
+/* Figma 5307:44790: the capability cards sit 48px under a 34px title. */
+.serviceCards {
+  gap: 4.8rem;
+}
+
+.serviceCards h2 {
+  font-size: 3.4rem;
+  line-height: 4.8rem;
+}
+
+/* Figma 5307:44855: the process draws 40px under its heading. */
+.snug {
+  gap: 4rem;
+}
+
 .subtle {
   background: #f5f5f5;
 }

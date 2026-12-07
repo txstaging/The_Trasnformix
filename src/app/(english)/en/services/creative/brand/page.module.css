@@ -1,0 +1,202 @@
+/* Figma 5307:45394 — استراتيجية العلامة التجارية والهوية: the V2 service cards,
+   the five-step accordion and the questions. Rem = px / 10. */
+.main {
+  display: block;
+}
+
+.section {
+  width: 100%;
+  padding: 12rem 0;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 5.6rem;
+  width: 124rem;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* Capabilities and engagement sit on 100px, not 120px. */
+.tight {
+  padding-block: 10rem;
+}
+
+.tightGap {
+  gap: 4.8rem;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  text-align: center;
+}
+
+.title {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 5.6rem;
+  letter-spacing: -0.03rem;
+  color: var(--text-primary);
+}
+
+.titleDark {
+  color: #11295c;
+}
+
+/* The capabilities heading is the 34px H2. */
+.titleSmall {
+  font-size: 3.4rem;
+  line-height: 4.8rem;
+  letter-spacing: -0.02rem;
+}
+
+.lead {
+  font-size: 2rem;
+  line-height: 3.8rem;
+  color: var(--text-secondary);
+}
+
+/* ---- Banner: the artboard's copy runs 711px wide, 600px tall -------------- */
+@media (min-width: 1025px) {
+  section.banner {
+    min-height: 60rem;
+    padding-block: 4.9rem;
+  }
+}
+
+/* ---- Service cards (Figma 5307:44965) -------------------------------------- */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  min-height: 50.5rem;
+  padding: 6rem 1.6rem;
+  border: 0.15rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-main);
+  box-shadow: 0 0.8rem 1.2rem rgba(31, 64, 153, 0.08);
+}
+
+.cardCopy {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
+  min-width: 0;
+  padding-inline: 2.4rem 0.8rem;
+}
+
+.cardTitle {
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 4rem;
+  color: var(--text-primary);
+}
+
+.cardText {
+  font-size: 2rem;
+  line-height: 3.8rem;
+  color: var(--text-secondary);
+}
+
+.cardMedia {
+  position: relative;
+  flex-shrink: 0;
+  width: 60rem;
+  height: 34rem;
+  overflow: hidden;
+  border-radius: 1.6rem;
+}
+
+.cover {
+  object-fit: cover;
+}
+
+/* The V2 primary button: the arrow follows the label, on the left. */
+.main .cardAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.8rem;
+  padding: 1.4rem 2.8rem;
+  border: 0;
+  border-radius: 2.4rem;
+  background: var(--primary);
+  color: var(--text-inverse);
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 2.4rem;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.main .cardAction:hover {
+  background: var(--blue-dark);
+}
+
+.faqTitle {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 5.6rem;
+  letter-spacing: -0.03rem;
+  color: var(--text-primary);
+}
+
+@media (max-width: 1024px) {
+  .section,
+  .tight {
+    padding: 6.4rem 0;
+  }
+
+  .card {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 2.4rem;
+    min-height: 0;
+    padding: 1.6rem;
+  }
+
+  .cardCopy {
+    padding: 0 0.8rem 0.8rem;
+  }
+
+  .cardMedia {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 600 / 340;
+  }
+}
+
+@media (max-width: 640px) {
+  .title,
+  .faqTitle {
+    font-size: 2.8rem;
+    line-height: 4rem;
+  }
+
+  .lead,
+  .cardText {
+    font-size: 1.6rem;
+    line-height: 3rem;
+  }
+
+  .cardTitle {
+    font-size: 2.2rem;
+    line-height: 3.2rem;
+  }
+}

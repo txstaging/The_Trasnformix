@@ -34,33 +34,22 @@ export type Engagement = {
   title: string;
   text: string;
   icon: string;
-  image: string;
-  alt: string;
 };
 
-/** The engagement models (Figma 4934:8564): a 2×2 grid of horizontal cards,
-    the photo on the near side, the outlined number and the icon tile above
-    the title and its note. */
+/** The engagement models (Figma 5307:44716): a 2 x 2 grid of plain cards, the
+    icon chip on the start edge beside the title, the note under it. */
 export function EngagementGrid({ items }: { items: readonly Engagement[] }) {
   return (
     <ul className={styles.grid}>
       {items.map((item, index) => (
         <Reveal as="li" key={item.title} className={styles.card} delay={(index % 2) * 80}>
-          <div className={styles.cardPhoto}>
-            <Image src={item.image} alt={item.alt} fill sizes="(max-width: 640px) 100vw, 220px" />
-          </div>
-          <div className={styles.cardBody}>
-            <div className={styles.cardHead}>
-              <span className={styles.cardIcon} aria-hidden>
-                <Image src={item.icon} alt="" width={24} height={24} />
-              </span>
-              <span className={styles.cardNumber} aria-hidden>
-                {String(index + 1).padStart(2, "0")}
-              </span>
-            </div>
+          <div className={styles.cardHead}>
+            <span className={styles.cardIcon} aria-hidden>
+              <Image src={item.icon} alt="" width={22} height={22} />
+            </span>
             <h3 className={styles.cardTitle}>{item.title}</h3>
-            <p className={styles.cardText}>{item.text}</p>
           </div>
+          <p className={styles.cardText}>{item.text}</p>
         </Reveal>
       ))}
     </ul>

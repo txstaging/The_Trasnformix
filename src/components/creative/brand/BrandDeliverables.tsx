@@ -8,11 +8,13 @@ import styles from "./Brand.module.css";
     beside a photo. The list is in reading order, so 01 is on the right; the
     chosen row takes the brand tint and its arrow.
 
-    The artboard draws one photo for the whole showcase, so choosing a row
-    moves the highlight only. */
-export function BrandDeliverables({ items, image, alt, label }: {
+    The component draws a photo for its first and its last row (Figma
+    5046:10025 and 5046:10410); the rows between keep the first one. */
+export function BrandDeliverables({ items, image, images, alt, label }: {
   items: readonly string[];
   image: string;
+  /** A different photo for particular rows, by their index. */
+  images?: Readonly<Record<number, string>>;
   alt: string;
   /** Names the list for assistive technology. */
   label: string;
@@ -42,7 +44,7 @@ export function BrandDeliverables({ items, image, alt, label }: {
       </ul>
       <div className={styles.preview}>
         <div className={styles.previewImage}>
-          <Image src={image} alt={alt} fill sizes="(max-width: 1024px) 100vw, 490px" />
+          <Image src={images?.[active] ?? image} alt={alt} fill sizes="(max-width: 1024px) 100vw, 490px" />
         </div>
       </div>
     </div>

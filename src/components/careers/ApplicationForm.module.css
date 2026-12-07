@@ -431,11 +431,16 @@
   line-height: 1.8;
 }
 
+/* The service request frames draw no required marks; the fields are still
+   checked and announced as required. */
 .soft .required {
-  color: inherit;
+  display: none;
 }
 
 .soft .input {
+  /* The frames' 56px field is its 25px line and two 16px insets, the outline
+     counted inside: 15px here, with the 1px border. */
+  padding-block: 1.5rem;
   border-radius: 1.2rem;
   font-size: 1.4rem;
   font-weight: 500;
@@ -445,12 +450,145 @@
 .soft .textarea {
   height: 14.4rem;
   min-height: 14.4rem;
+  padding-block: 1.6rem;
 }
 
 .soft .selectChevron {
   width: 2rem;
   height: 2rem;
   color: var(--primary);
+}
+
+/* ---- V2: the Tech for Good request (Figma 5313:54407) — a 24px-corner card
+   on a 40px inset, V2 form fields (16px label, a 52px field with a #cdd3de
+   outline and 12px corners, a primary chevron), a 100px consent row and the
+   V2 primary button at the reading-start edge. ----------------------------- */
+.v2 {
+  gap: 2.4rem;
+  padding: 4rem;
+  border-radius: 2.4rem;
+}
+
+.v2 .grid {
+  gap: 2.4rem;
+}
+
+.v2 .field {
+  gap: 0.8rem;
+}
+
+.v2 .label {
+  font-size: 1.6rem;
+  font-weight: 500;
+  line-height: 2.6rem;
+}
+
+.v2 .required {
+  display: none;
+}
+
+.v2 .input {
+  min-height: 5.2rem;
+  padding: 0 1.6rem;
+  border-color: #cdd3de;
+  border-radius: 1.2rem;
+  font-size: 1.6rem;
+  line-height: 3rem;
+}
+
+.v2 .textarea {
+  height: 14rem;
+  min-height: 14rem;
+  padding-block: 1.1rem;
+}
+
+.v2 .select {
+  padding-inline-end: 4.4rem;
+}
+
+.v2 .selectChevron {
+  inset-inline-end: 1.6rem;
+  width: 2rem;
+  height: 2rem;
+  color: var(--primary);
+}
+
+.v2 .consent {
+  min-height: 10rem;
+  gap: 1.2rem;
+  font-size: 1.6rem;
+  line-height: 3rem;
+}
+
+.v2 .checkbox {
+  width: 2rem;
+  height: 2rem;
+  border: 0.15rem solid #e5e7eb;
+}
+
+.v2 .actions {
+  padding-inline: 0;
+}
+
+.v2Submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.4rem 2.8rem;
+  border-radius: 2.4rem;
+  background: var(--primary);
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 2.4rem;
+  color: var(--text-inverse);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.v2Submit:hover {
+  background: var(--blue-dark);
+}
+
+.v2Submit:focus-visible {
+  outline: 0.2rem solid var(--primary);
+  outline-offset: 0.3rem;
+}
+
+.v2Submit:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+.v2Submit img {
+  transition: transform 250ms var(--ease-out);
+}
+
+.v2Submit:hover:not(:disabled) img {
+  transform: translateX(-0.4rem);
+}
+
+@media (max-width: 640px) {
+  .v2 {
+    padding: 2.4rem 1.6rem;
+    border-radius: 1.6rem;
+  }
+
+  .v2Submit {
+    width: 100%;
+    white-space: normal;
+  }
+}
+
+/* The frames set every hint, the email's and phone's included, on the right. */
+.soft .ltr:placeholder-shown,
+.v2 .ltr:placeholder-shown {
+  text-align: right;
+}
+
+.soft .ltr::placeholder,
+.v2 .ltr::placeholder {
+  text-align: right;
 }
 
 @media (prefers-reduced-motion: reduce) {

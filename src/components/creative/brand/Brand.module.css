@@ -15,6 +15,14 @@
   --banner-text-leading: 3.4rem;
 }
 
+/* The artboard's banner is 600px tall. */
+@media (min-width: 1025px) {
+  section.banner {
+    min-height: 60rem;
+    padding-block: 4.9rem;
+  }
+}
+
 /* A heading the artboard does not draw, kept for assistive technology. */
 .srOnly {
   position: absolute;

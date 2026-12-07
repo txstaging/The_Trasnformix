@@ -4,7 +4,8 @@ import { clean, FORMS, isFormId, validate, visibleFields, type FormId } from "@/
    "career"`, the careers page's dialog in components/careers/CareerApplication.tsx),
    the regional partner and ambassador application (`form: "partner"`, on
    /community/partners) and the TX Community interest form (`form:
-   "community"`, on the other /community pages). Each is checked against the
+   "community"`, on the other /community pages) and the technical-sponsorship
+   request (`form: "sponsorship"`, on /community/impact). Each is checked against the
    same spec the page renders from.
 
    Delivery: set CAREERS_WEBHOOK_URL to any endpoint that accepts a JSON POST
@@ -18,6 +19,7 @@ const WEBHOOK_FORM_NAMES: Record<FormId, string> = {
   career: "careers",
   partner: "careers-partner",
   community: "community",
+  sponsorship: "sponsorship",
 };
 
 export async function POST(request: Request) {

@@ -1,0 +1,27 @@
+/* The artboard's banner copy runs 817px wide (the sector pages' is 66rem), so
+   the title takes two lines and the two calls sit side by side. */
+@media (min-width: 1025px) {
+  .banner > div:last-child {
+    width: 81.7rem;
+  }
+}
+
+/* The artboard's 600px banner, and its sections' 100px padding. */
+section.banner {
+  min-height: 60rem;
+}
+
+section.compact {
+  padding-block: 10rem;
+  gap: 5.6rem;
+}
+
+/* Figma 5307:44625: the service cards sit 48px under a 34px title. */
+section.cardsSection {
+  gap: 4.8rem;
+}
+
+section.cardsSection h2 {
+  font-size: 3.4rem;
+  line-height: 4.8rem;
+}

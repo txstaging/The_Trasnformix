@@ -4,18 +4,17 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import styles from "./page.module.css";
 
-type Step = { title: string; text: string };
+type Step = { title: string; text: string; image: string };
 
 type StepsAccordionProps = {
   steps: Step[];
-  image: string;
 };
 
 const AUTOPLAY_MS = 6000;
 
-/* Figma 5226:32552 — four columns, the active one open with its copy and a
-   picture; it advances on its own until paused. */
-export function StepsAccordion({ steps, image }: StepsAccordionProps) {
+/* Figma 5225:14332 — four columns, the active one open with its copy and its
+   own picture; it advances on its own until paused. */
+export function StepsAccordion({ steps }: StepsAccordionProps) {
   const [active, setActive] = useState(1);
   const [paused, setPaused] = useState(false);
 
@@ -64,7 +63,7 @@ export function StepsAccordion({ steps, image }: StepsAccordionProps) {
                 <div className={styles.accordionMedia}>
                   <Image
                     className={styles.accordionImage}
-                    src={image}
+                    src={step.image}
                     alt=""
                     fill
                     sizes="(max-width: 1024px) 90vw, 660px"

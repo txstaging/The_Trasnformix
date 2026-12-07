@@ -3,7 +3,7 @@
    them from here and /api/careers validates against the same specs, so a
    field added here is shown, checked and forwarded everywhere. */
 
-export type FormId = "career" | "partner" | "community";
+export type FormId = "career" | "partner" | "community" | "sponsorship";
 
 export type Option = { value: string; label: string };
 
@@ -347,10 +347,87 @@ const community: FormSpec = {
   again: "إرسال طلب آخر",
 };
 
-export const FORMS: Record<FormId, FormSpec> = { career, partner, community };
+/* The technical-sponsorship request on /community/impact (Figma 5313:54403),
+   in reading order: the right column first. */
+const sponsorship: FormSpec = {
+  id: "sponsorship",
+  sections: [
+    {
+      fields: [
+        { name: "initiative", label: "اسم الجمعية أو المبادرة", kind: "text", required: true, autoComplete: "organization", placeholder: "اكتب اسم الجهة" },
+        {
+          name: "type",
+          label: "نوع الجهة",
+          kind: "select",
+          required: true,
+          placeholder: "اختر نوع الجهة",
+          options: [
+            { value: "nonprofit", label: "جمعية أو مؤسسة غير ربحية" },
+            { value: "education", label: "مبادرة تعليمية" },
+            { value: "environment", label: "مبادرة بيئية" },
+            { value: "youth", label: "مبادرة شبابية" },
+            { value: "community", label: "مشروع مجتمعي" },
+          ],
+        },
+        {
+          name: "country",
+          label: "الدولة",
+          kind: "select",
+          required: true,
+          placeholder: "اختر الدولة",
+          options: [
+            { value: "sa", label: "السعودية" },
+            { value: "eg", label: "مصر" },
+            { value: "ae", label: "الإمارات" },
+            { value: "other-arab", label: "دولة عربية أخرى" },
+            { value: "other", label: "دولة أخرى" },
+          ],
+        },
+        { name: "city", label: "المدينة", kind: "text", required: true, autoComplete: "address-level2", placeholder: "اكتب المدينة" },
+        { name: "registration", label: "رقم التسجيل أو الترخيص (اختياري)", kind: "text", placeholder: "إن كان مناسبًا" },
+        { name: "website", label: "الموقع الحالي (اختياري)", kind: "url", placeholder: "رابط الموقع إن وجد" },
+        { name: "fullName", label: "اسم مسؤول التواصل", kind: "text", required: true, autoComplete: "name", placeholder: "الاسم الكامل" },
+        { name: "email", label: "البريد الإلكتروني", kind: "email", required: true, autoComplete: "email", placeholder: "name@example.com" },
+        { name: "phone", label: "رقم الهاتف", kind: "tel", required: true, autoComplete: "tel", placeholder: "رقم الهاتف مع رمز الدولة" },
+        {
+          name: "support",
+          label: "نوع الدعم المطلوب",
+          kind: "select",
+          required: true,
+          placeholder: "اختر نوع الدعم",
+          options: [
+            { value: "mentoring", label: "إرشاد تقني متخصص" },
+            { value: "registration", label: "نموذج تسجيل ومتابعة" },
+            { value: "product-trial", label: "تجربة أحد منتجات الشركة" },
+            { value: "learning-platform", label: "منصة تعليمية" },
+            { value: "website", label: "موقع تعريفي" },
+            { value: "other", label: "دعم آخر" },
+          ],
+        },
+        { name: "beneficiaries", label: "عدد المستفيدين المتوقع (اختياري)", kind: "text", placeholder: "إن توفرت بيانات" },
+        { name: "profile", label: "رابط أو ملف تعريفي (اختياري)", kind: "url", placeholder: "أضف رابطًا أو ارفع ملفًا" },
+        {
+          name: "description",
+          label: "وصف المبادرة والفئات المستفيدة",
+          kind: "textarea",
+          required: true,
+          wide: true,
+          placeholder: "صف المبادرة وخدماتها والمرحلة الحالية وأهم ما تحتاجه",
+        },
+      ],
+    },
+  ],
+  consent: "أوافق على سياسة الخصوصية واستخدام البيانات لمراجعة الطلب والتواصل بشأنه.",
+  submit: "إرسال طلب الرعاية التقنية",
+  doneTitle: "شكرًا لتقديم طلب الرعاية التقنية",
+  doneText: "وصلنا طلبك، وسيمر بمراجعة الأهلية والتقييم الفني والتكلفة والقرار الإداري، وقد نطلب منك استيضاحًا إضافيًا قبل اتخاذ القرار.",
+  again: "إرسال طلب آخر",
+};
+
+export const FORMS: Record<FormId, FormSpec> = { career, partner, community, sponsorship };
 
 export const isFormId = (value: unknown): value is FormId =>
-  value === "career" || value === "partner" || value === "community";
+  value === "career" || value === "partner" || value === "community" || value === "sponsorship";
 
 const LIMITS: Record<Field["kind"], number> = {
   text: 200,

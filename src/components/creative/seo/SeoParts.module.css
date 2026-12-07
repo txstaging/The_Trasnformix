@@ -106,85 +106,54 @@
   margin-bottom: 0;
 }
 
-/* ---- Engagement: two columns of 260px cards (4934:8564). -------------------- */
+/* ---- Engagement: four plain cards, two across (Figma 5307:44716). ---------- */
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .card {
   display: flex;
-  align-items: stretch;
-  gap: 2.4rem;
-  min-height: 26rem;
-  padding: 1.2rem 2.8rem 1.2rem 1.2rem;
-  border: 0.1rem solid var(--line);
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 3.2rem;
+  border: 0.1rem solid #e5e7eb;
   border-radius: 2.4rem;
   background: var(--bg-card);
 }
 
-/* The photo sits on the near (right) side, the text on the far one. */
-.cardPhoto {
-  position: relative;
-  flex: none;
-  width: 22rem;
-  overflow: hidden;
-  border-radius: 1.6rem;
-}
-
-.cardPhoto img {
-  object-fit: cover;
-}
-
-.cardBody {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  gap: 1rem;
-  min-width: 0;
-  padding-block: 1.6rem;
-}
-
 .cardHead {
   display: flex;
-  flex: 1 1 auto;
-  align-items: flex-start;
-  justify-content: space-between;
+  align-items: center;
+  gap: 1.4rem;
 }
 
 .cardIcon {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: center;
-  width: 4.8rem;
-  height: 4.8rem;
-  border-radius: 50%;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 1.2rem;
   background: var(--blue-light);
-}
-
-/* An outlined numeral: the stroke only. */
-.cardNumber {
-  font-size: 5.6rem;
-  font-weight: 800;
-  line-height: 6.6rem;
-  letter-spacing: -0.05rem;
-  color: transparent;
-  -webkit-text-stroke: 0.15rem var(--primary);
-  opacity: 0.4;
 }
 
 .cardTitle {
   font-family: var(--heading-font, var(--tajawal));
-  font-size: 2.2rem;
+  font-size: 2.4rem;
   font-weight: 700;
-  line-height: 3.2rem;
+  line-height: 1.35;
   color: var(--text-primary);
 }
 
 .cardText {
-  font-size: 1.6rem;
-  line-height: 3rem;
+  font-size: 1.8rem;
+  line-height: 1.9;
   color: var(--text-secondary);
 }
 
@@ -210,22 +179,6 @@
   }
 
   .card {
-    flex-direction: column;
-    gap: 1.6rem;
-    padding: 1.2rem 1.2rem 2.4rem;
-  }
-
-  .cardPhoto {
-    width: 100%;
-    height: 20rem;
-    order: -1;
-  }
-
-  .cardBody {
-    padding: 0 1.2rem;
-  }
-
-  .cardHead {
-    flex: none;
+    padding: 2.4rem;
   }
 }

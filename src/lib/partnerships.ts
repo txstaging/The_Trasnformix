@@ -6,7 +6,7 @@ import type { Field, FormSpec, Option, Values } from "@/components/careers/forms
    two forms. /api/partnerships validates against the same specs and emails
    the request. */
 
-export type PartnershipFormId = "inquiry" | "proposal" | "contact" | "tourism" | "creative" | "mediaBuying";
+export type PartnershipFormId = "inquiry" | "proposal" | "contact" | "tourism" | "creative" | "mediaBuying" | "ecommerce" | "gbs" | "dataScience" | "creativeService" | "software" | "odoo";
 
 export type PartnershipPathId =
   | "business"
@@ -336,11 +336,13 @@ const tourism: PartnershipForm = {
   submit: "أرسل طلب المناقشة",
 };
 
-/* The creative and digital-marketing hub's request (Figma 4854:7820, the
-   closing form): who is asking, the service they want and a note on the
-   project. Each service page's calls drop to it with the service chosen.
-   It reaches the team on the business path and asks no consent, as the
-   artboard draws none. */
+/* The creative and digital-marketing hub's request (Figma 5331:58501, the
+   closing form): who is asking, their activity, the service they lean to and
+   the outcome they want, as on the other service pages. The artboard draws
+   the fields only; the choices behind its two selects are the page's own
+   (who it works with and its eight services). Each service page's calls drop
+   to it. It reaches the team on the business path and asks no consent, as
+   the artboard draws none. */
 const creative: PartnershipForm = {
   id: "creative",
   eyebrow: "Creative & Digital Marketing · Project Request",
@@ -348,16 +350,30 @@ const creative: PartnershipForm = {
   sections: [
     {
       fields: [
-        { name: "fullName", label: "الاسم الكامل", kind: "text", required: true, autoComplete: "name", placeholder: "اكتب اسمك" },
-        { name: "company", label: "الشركة أو النشاط", kind: "text", autoComplete: "organization", placeholder: "اسم الشركة" },
-        { name: "email", label: "البريد الإلكتروني", kind: "email", required: true, autoComplete: "email", placeholder: "بريدك الإلكتروني" },
-        { name: "phone", label: "رقم الجوال", kind: "tel", autoComplete: "tel", placeholder: "+966" },
+        { name: "fullName", label: "الاسم", kind: "text", required: true, autoComplete: "name", placeholder: "اكتب اسمك بالكامل" },
+        { name: "company", label: "الجهة", kind: "text", required: true, autoComplete: "organization", placeholder: "اسم الشركة أو المؤسسة" },
+        { name: "email", label: "البريد الإلكتروني", kind: "email", required: true, autoComplete: "email", placeholder: "name@organization.com" },
+        { name: "country", label: "الدولة", kind: "select", required: true, placeholder: "اختر الدولة", options: COUNTRIES },
         {
-          name: "service",
-          label: "الخدمة المطلوبة",
+          name: "activity",
+          label: "النشاط",
           kind: "select",
-          wide: true,
-          placeholder: "اختر الخدمة",
+          required: true,
+          placeholder: "اختر طبيعة نشاطك",
+          options: [
+            { value: "company", label: "شركة أو مؤسسة" },
+            { value: "startup", label: "شركة ناشئة" },
+            { value: "government", label: "جهة حكومية أو شبه حكومية" },
+            { value: "nonprofit", label: "جمعية أو جهة غير ربحية" },
+            { value: "education", label: "جهة تعليمية" },
+            { value: "other", label: "نشاط آخر" },
+          ],
+        },
+        {
+          name: "interest",
+          label: "الاهتمام الرئيسي",
+          kind: "select",
+          placeholder: "اختر مجال الحل المناسب",
           options: [
             { value: "brand", label: "استراتيجية العلامة التجارية والهوية" },
             { value: "media-buying", label: "الحملات الإعلانية والتسويق بالأداء" },
@@ -372,25 +388,26 @@ const creative: PartnershipForm = {
         },
         {
           name: "details",
-          label: "نبذة عن المشروع",
+          label: "الهدف المطلوب",
           kind: "textarea",
           required: true,
           wide: true,
-          placeholder: "أخبرنا بطبيعة نشاطك والجمهور الذي تستهدفه",
+          placeholder: "ما الذي تريد تطويره؟ شاركنا هدفك والأنظمة أو القنوات المستخدمة حاليًا…",
         },
       ],
     },
   ],
   ...COMMON,
   consent: "",
-  submit: "ناقش مشروعك",
+  submit: "أرسل طلب المناقشة",
 };
 
-/* The media-buying page's request (Figma 4973:8825, the closing form): who is
-   asking, where and on which platforms, the goal, the budget and the start.
-   The artboard draws the fields only; the choices behind its selects are the
-   page's own (the platforms and goals it lists). Reads in the same business
-   path as the creative hub's and asks no consent. */
+/* The media-buying page's request (Figma 5336:5375, the closing form): who is
+   asking, their activity, the campaign goal they lean to and the outcome
+   they want, as on the other service pages. The artboard draws the fields
+   only; the choices behind its two selects are the page's own (who it works
+   with and the goals it lists). Reads in the same business path as the
+   creative hub's and asks no consent. */
 const mediaBuying: PartnershipForm = {
   id: "mediaBuying",
   eyebrow: "Creative & Digital Marketing · Campaign Request",
@@ -398,15 +415,30 @@ const mediaBuying: PartnershipForm = {
   sections: [
     {
       fields: [
-        { name: "company", label: "اسم النشاط", kind: "text", required: true, autoComplete: "organization", placeholder: "اسم النشاط" },
-        { name: "fullName", label: "اسم جهة التواصل", kind: "text", required: true, autoComplete: "name", placeholder: "الاسم" },
-        { name: "contact", label: "البريد أو الهاتف", kind: "text", required: true, autoComplete: "email", placeholder: "بريدك الإلكتروني أو رقم الجوال" },
-        { name: "market", label: "الدولة أو السوق المستهدف", kind: "text", placeholder: "الدولة أو السوق" },
+        { name: "fullName", label: "الاسم", kind: "text", required: true, autoComplete: "name", placeholder: "اكتب اسمك بالكامل" },
+        { name: "company", label: "الجهة", kind: "text", required: true, autoComplete: "organization", placeholder: "اسم الشركة أو المؤسسة" },
+        { name: "email", label: "البريد الإلكتروني", kind: "email", required: true, autoComplete: "email", placeholder: "name@organization.com" },
+        { name: "country", label: "الدولة", kind: "select", required: true, placeholder: "اختر الدولة", options: COUNTRIES },
         {
-          name: "goal",
-          label: "هدف الحملة",
+          name: "activity",
+          label: "النشاط",
           kind: "select",
-          placeholder: "اختر الهدف",
+          required: true,
+          placeholder: "اختر طبيعة نشاطك",
+          options: [
+            { value: "company", label: "شركة أو مؤسسة" },
+            { value: "startup", label: "شركة ناشئة" },
+            { value: "government", label: "جهة حكومية أو شبه حكومية" },
+            { value: "nonprofit", label: "جمعية أو جهة غير ربحية" },
+            { value: "education", label: "جهة تعليمية" },
+            { value: "other", label: "نشاط آخر" },
+          ],
+        },
+        {
+          name: "interest",
+          label: "الاهتمام الرئيسي",
+          kind: "select",
+          placeholder: "اختر مجال الحل المناسب",
           options: [
             { value: "sales", label: "زيادة المبيعات والطلبات" },
             { value: "leads", label: "استقطاب عملاء للشركات" },
@@ -417,48 +449,386 @@ const mediaBuying: PartnershipForm = {
           ],
         },
         {
-          name: "platforms",
-          label: "المنصات المطلوبة",
-          kind: "select",
-          placeholder: "اختر المنصات",
-          options: [
-            { value: "google", label: "إعلانات جوجل" },
-            { value: "instagram", label: "إعلانات إنستجرام" },
-            { value: "facebook", label: "إعلانات فيسبوك" },
-            { value: "tiktok", label: "إعلانات تيك توك" },
-            { value: "snapchat", label: "إعلانات سناب شات" },
-            { value: "linkedin", label: "إعلانات لينكدإن" },
-            { value: "youtube", label: "إعلانات يوتيوب" },
-            { value: "multi", label: "أكثر من منصة" },
-            { value: "undecided", label: "أحتاج إلى توصية" },
-          ],
+          name: "details",
+          label: "الهدف المطلوب",
+          kind: "textarea",
+          required: true,
+          wide: true,
+          placeholder: "ما الذي تريد تطويره؟ شاركنا هدفك والأنظمة أو القنوات المستخدمة حاليًا…",
         },
-        { name: "budget", label: "الميزانية الإعلانية الشهرية التقريبية", kind: "text", placeholder: "المبلغ والعملة" },
-        {
-          name: "accounts",
-          label: "وجود حسابات إعلانية حالية",
-          kind: "select",
-          placeholder: "اختر",
-          options: [
-            { value: "yes", label: "نعم، لدينا حسابات إعلانية" },
-            { value: "no", label: "لا، نحتاج إلى إعدادها" },
-            { value: "unsure", label: "لست متأكدًا" },
-          ],
-        },
-        { name: "start", label: "موعد بدء الحملة", kind: "text", wide: true, placeholder: "التاريخ المتوقع" },
-        { name: "details", label: "تفاصيل إضافية", kind: "textarea", wide: true, placeholder: "أخبرنا بما تريد تحقيقه" },
       ],
     },
   ],
   ...COMMON,
   consent: "",
-  submit: "ناقش حملتك الإعلانية",
+  submit: "أرسل طلب المناقشة",
 };
 
-export const PARTNERSHIP_FORMS: Record<PartnershipFormId, PartnershipForm> = { inquiry, proposal, contact, tourism, creative, mediaBuying };
+/* The e-commerce service page's request (Figma 5336:4999, the closing form):
+   who is asking, their activity, the solution area they lean to and the
+   outcome they want, as on the tourism page. The artboard draws the fields
+   only; the choices behind its two selects are the page's own (its
+   business models and services). It reaches the team on the business path. */
+const ecommerce: PartnershipForm = {
+  id: "ecommerce",
+  eyebrow: "E-commerce & Marketplaces · Discussion Request",
+  title: "طلب مناقشة من صفحة التجارة الإلكترونية والأسواق متعددة البائعين",
+  sections: [
+    {
+      fields: [
+        { name: "fullName", label: "الاسم", kind: "text", required: true, autoComplete: "name", placeholder: "اكتب اسمك بالكامل" },
+        { name: "company", label: "الجهة", kind: "text", required: true, autoComplete: "organization", placeholder: "اسم الشركة أو المؤسسة" },
+        { name: "email", label: "البريد الإلكتروني", kind: "email", required: true, autoComplete: "email", placeholder: "name@organization.com" },
+        { name: "country", label: "الدولة", kind: "select", required: true, placeholder: "اختر الدولة", options: COUNTRIES },
+        {
+          name: "activity",
+          label: "النشاط",
+          kind: "select",
+          required: true,
+          placeholder: "اختر طبيعة نشاطك",
+          options: [
+            { value: "brand", label: "علامة تجارية أو شركة تبيع منتجاتها" },
+            { value: "retail", label: "تاجر تجزئة أو جملة" },
+            { value: "marketplace", label: "مشغّل سوق متعدد البائعين" },
+            { value: "services", label: "شركة خدمات رقمية" },
+            { value: "other", label: "نشاط آخر" },
+          ],
+        },
+        {
+          name: "interest",
+          label: "الاهتمام الرئيسي",
+          kind: "select",
+          placeholder: "اختر مجال الحل المناسب",
+          options: [
+            { value: "store", label: "تطوير المتاجر الإلكترونية" },
+            { value: "marketplace", label: "منصات الأسواق متعددة البائعين" },
+            { value: "orders", label: "إدارة الطلبات والمدفوعات" },
+            { value: "shipping", label: "الشحن والخدمات اللوجستية" },
+            { value: "integrations", label: "تكامل الأنظمة التجارية" },
+            { value: "undecided", label: "لم أحدد بعد" },
+          ],
+        },
+        {
+          name: "details",
+          label: "الهدف المطلوب",
+          kind: "textarea",
+          required: true,
+          wide: true,
+          placeholder: "ما الذي تريد تطويره؟ شاركنا هدفك والأنظمة أو القنوات المستخدمة حاليًا…",
+        },
+      ],
+    },
+  ],
+  ...COMMON,
+  consent: "",
+  submit: "أرسل طلب المناقشة",
+};
+
+/* The GBS service page's request (Figma 5336:5048, the closing form): who is
+   asking, their activity, the service they lean to and the outcome they want,
+   as on the tourism page. The artboard draws the fields only; the choices
+   behind its two selects are the page's own (who the services are for and
+   the five service groups). It reaches the team on the outsourcing path. */
+const gbs: PartnershipForm = {
+  id: "gbs",
+  eyebrow: "Transformix GBS · Discussion Request",
+  title: "طلب مناقشة من صفحة Transformix GBS",
+  sections: [
+    {
+      fields: [
+        { name: "fullName", label: "الاسم", kind: "text", required: true, autoComplete: "name", placeholder: "اكتب اسمك بالكامل" },
+        { name: "company", label: "الجهة", kind: "text", required: true, autoComplete: "organization", placeholder: "اسم الشركة أو المؤسسة" },
+        { name: "email", label: "البريد الإلكتروني", kind: "email", required: true, autoComplete: "email", placeholder: "name@organization.com" },
+        { name: "country", label: "الدولة", kind: "select", required: true, placeholder: "اختر الدولة", options: COUNTRIES },
+        {
+          name: "activity",
+          label: "النشاط",
+          kind: "select",
+          required: true,
+          placeholder: "اختر طبيعة نشاطك",
+          options: [
+            { value: "tech", label: "شركات التكنولوجيا والبرمجيات" },
+            { value: "enterprise", label: "الشركات والمؤسسات" },
+            { value: "inhouse", label: "المؤسسات ذات الفرق التقنية الداخلية" },
+            { value: "digital", label: "الأعمال الرقمية والتجارة الإلكترونية" },
+            { value: "other", label: "نشاط آخر" },
+          ],
+        },
+        {
+          name: "interest",
+          label: "الاهتمام الرئيسي",
+          kind: "select",
+          placeholder: "اختر مجال الحل المناسب",
+          options: [
+            { value: "projects", label: "تعهيد تنفيذ المشروعات التقنية" },
+            { value: "tech-ops", label: "إدارة وتشغيل التقنية" },
+            { value: "business-ops", label: "إدارة وتشغيل عمليات الأعمال" },
+            { value: "digital-ops", label: "تشغيل التجارة والأعمال الرقمية" },
+            { value: "leadership", label: "القيادة والاستشارات التقنية" },
+            { value: "undecided", label: "لم أحدد بعد" },
+          ],
+        },
+        {
+          name: "details",
+          label: "الهدف المطلوب",
+          kind: "textarea",
+          required: true,
+          wide: true,
+          placeholder: "ما الذي تريد تطويره؟ شاركنا هدفك والأنظمة أو القنوات المستخدمة حاليًا…",
+        },
+      ],
+    },
+  ],
+  ...COMMON,
+  consent: "",
+  submit: "أرسل طلب المناقشة",
+};
+
+/* The data-science service page's request (Figma 5336:4905, the closing
+   form): who is asking, their activity, the solution area they lean to and
+   the outcome they want, as on the tourism page. The artboard draws the
+   fields only; the choices behind its two selects are the page's own (its
+   four services). It reaches the team on the business path. */
+const dataScience: PartnershipForm = {
+  id: "dataScience",
+  eyebrow: "Data Science & Digital Intelligence · Discussion Request",
+  title: "طلب مناقشة من صفحة علوم البيانات والذكاء الرقمي",
+  sections: [
+    {
+      fields: [
+        { name: "fullName", label: "الاسم", kind: "text", required: true, autoComplete: "name", placeholder: "اكتب اسمك بالكامل" },
+        { name: "company", label: "الجهة", kind: "text", required: true, autoComplete: "organization", placeholder: "اسم الشركة أو المؤسسة" },
+        { name: "email", label: "البريد الإلكتروني", kind: "email", required: true, autoComplete: "email", placeholder: "name@organization.com" },
+        { name: "country", label: "الدولة", kind: "select", required: true, placeholder: "اختر الدولة", options: COUNTRIES },
+        {
+          name: "activity",
+          label: "النشاط",
+          kind: "select",
+          required: true,
+          placeholder: "اختر طبيعة نشاطك",
+          options: [
+            { value: "private", label: "شركة أو مؤسسة خاصة" },
+            { value: "industrial", label: "مؤسسة صناعية أو تشغيلية" },
+            { value: "services", label: "شركة تجارة أو خدمات" },
+            { value: "public", label: "جهة حكومية أو شبه حكومية" },
+            { value: "other", label: "نشاط آخر" },
+          ],
+        },
+        {
+          name: "interest",
+          label: "الاهتمام الرئيسي",
+          kind: "select",
+          placeholder: "اختر مجال الحل المناسب",
+          options: [
+            { value: "automation", label: "الأتمتة والكفاءة المدعومتان بالذكاء الاصطناعي" },
+            { value: "predictive", label: "الذكاء التنبؤي وذكاء الأعمال" },
+            { value: "customers", label: "التخصيص وذكاء العملاء" },
+            { value: "foundations", label: "البنية الأساسية للبيانات وحوكمتها" },
+            { value: "undecided", label: "لم أحدد بعد" },
+          ],
+        },
+        {
+          name: "details",
+          label: "الهدف المطلوب",
+          kind: "textarea",
+          required: true,
+          wide: true,
+          placeholder: "ما الذي تريد تطويره؟ شاركنا هدفك والأنظمة أو القنوات المستخدمة حاليًا…",
+        },
+      ],
+    },
+  ],
+  ...COMMON,
+  consent: "",
+  submit: "أرسل طلب المناقشة",
+};
+
+/* The request card that closes the UI/UX, SEO and creative-production service
+   pages (Figma 5336:5093, 5336:5281, 5336:5328): who is asking, their activity,
+   the service they lean to and the outcome they want. It reaches the team on
+   the business path and asks no consent, as the artboards draw none. */
+const creativeService: PartnershipForm = {
+  id: "creativeService",
+  eyebrow: "Creative & Digital Marketing · Discussion Request",
+  title: "طلب مناقشة من صفحات الإبداع والتسويق الرقمي",
+  sections: [
+    {
+      fields: [
+        { name: "fullName", label: "الاسم", kind: "text", required: true, autoComplete: "name", placeholder: "اكتب اسمك بالكامل" },
+        { name: "company", label: "الجهة", kind: "text", required: true, autoComplete: "organization", placeholder: "اسم الشركة أو المؤسسة" },
+        { name: "email", label: "البريد الإلكتروني", kind: "email", required: true, autoComplete: "email", placeholder: "name@organization.com" },
+        { name: "country", label: "الدولة", kind: "select", required: true, placeholder: "اختر الدولة", options: COUNTRIES },
+        {
+          name: "activity",
+          label: "النشاط",
+          kind: "select",
+          required: true,
+          placeholder: "اختر طبيعة نشاطك",
+          options: [
+            { value: "company", label: "شركة أو مؤسسة" },
+            { value: "startup", label: "شركة ناشئة" },
+            { value: "government", label: "جهة حكومية أو شبه حكومية" },
+            { value: "nonprofit", label: "جمعية أو جهة غير ربحية" },
+            { value: "education", label: "جهة تعليمية" },
+            { value: "other", label: "نشاط آخر" },
+          ],
+        },
+        {
+          name: "interest",
+          label: "الاهتمام الرئيسي",
+          kind: "select",
+          placeholder: "اختر مجال الحل المناسب",
+          options: [
+            { value: "uiux", label: "تصميم تجربة المستخدم والواجهات" },
+            { value: "seo", label: "تحسين الظهور في البحث والذكاء الاصطناعي" },
+            { value: "production", label: "التصميم الإبداعي والإنتاج الإعلامي" },
+            { value: "brand", label: "استراتيجية العلامة التجارية والهوية" },
+            { value: "media-buying", label: "الحملات الإعلانية والتسويق بالأداء" },
+            { value: "social", label: "إدارة منصات التواصل الاجتماعي" },
+            { value: "undecided", label: "لم أحدد بعد" },
+          ],
+        },
+        {
+          name: "details",
+          label: "الهدف المطلوب",
+          kind: "textarea",
+          required: true,
+          wide: true,
+          placeholder: "ما الذي تريد تطويره؟ شاركنا هدفك والأنظمة أو القنوات المستخدمة حاليًا…",
+        },
+      ],
+    },
+  ],
+  ...COMMON,
+  consent: "",
+  submit: "أرسل طلب المناقشة",
+};
+
+/* The software-engineering service page's request (Figma 5331:58923, the
+   closing form): who is asking, their activity, the service they lean to and
+   the outcome they want, as on the tourism page. The artboard draws the fields
+   only; the choices behind its two selects are the page's own (who it works
+   with and its six capabilities). It reaches the team on the technology path. */
+const software: PartnershipForm = {
+  id: "software",
+  eyebrow: "Software Engineering · Discussion Request",
+  title: "طلب مناقشة من صفحة هندسة البرمجيات",
+  sections: [
+    {
+      fields: [
+        { name: "fullName", label: "الاسم", kind: "text", required: true, autoComplete: "name", placeholder: "اكتب اسمك بالكامل" },
+        { name: "company", label: "الجهة", kind: "text", required: true, autoComplete: "organization", placeholder: "اسم الشركة أو المؤسسة" },
+        { name: "email", label: "البريد الإلكتروني", kind: "email", required: true, autoComplete: "email", placeholder: "name@organization.com" },
+        { name: "country", label: "الدولة", kind: "select", required: true, placeholder: "اختر الدولة", options: COUNTRIES },
+        {
+          name: "activity",
+          label: "النشاط",
+          kind: "select",
+          required: true,
+          placeholder: "اختر طبيعة نشاطك",
+          options: [
+            { value: "enterprise", label: "المؤسسات والشركات" },
+            { value: "tech", label: "شركات التقنية والبرمجيات" },
+            { value: "startup", label: "رواد الأعمال والمنتجات الناشئة" },
+            { value: "other", label: "نشاط آخر" },
+          ],
+        },
+        {
+          name: "interest",
+          label: "الاهتمام الرئيسي",
+          kind: "select",
+          placeholder: "اختر مجال الحل المناسب",
+          options: [
+            { value: "custom", label: "الأنظمة والبرمجيات المخصصة" },
+            { value: "mobile", label: "تطبيقات الهواتف الذكية" },
+            { value: "product", label: "هندسة المنتجات الرقمية" },
+            { value: "integration", label: "تكامل الأنظمة وتحديث التطبيقات" },
+            { value: "quality", label: "الاختبار والجودة والدعم المستمر" },
+            { value: "web", label: "المنصات وتطبيقات الويب" },
+            { value: "undecided", label: "لم أحدد بعد" },
+          ],
+        },
+        {
+          name: "details",
+          label: "الهدف المطلوب",
+          kind: "textarea",
+          required: true,
+          wide: true,
+          placeholder: "ما الذي تريد تطويره؟ شاركنا هدفك والأنظمة أو القنوات المستخدمة حاليًا…",
+        },
+      ],
+    },
+  ],
+  ...COMMON,
+  consent: "",
+  submit: "أرسل طلب المناقشة",
+};
+
+/* The Odoo service page's request (Figma 5336:4952, the closing form): who is
+   asking, their activity, the solution area they lean to and the outcome they
+   want, as on the tourism page. The artboard draws the fields only; the
+   choices behind its two selects are the page's own (its five services and
+   three sector foundations). It reaches the team on the business path. */
+const odoo: PartnershipForm = {
+  id: "odoo",
+  eyebrow: "Odoo Services · Discussion Request",
+  title: "طلب مناقشة من صفحة خدمات Odoo",
+  sections: [
+    {
+      fields: [
+        { name: "fullName", label: "الاسم", kind: "text", required: true, autoComplete: "name", placeholder: "اكتب اسمك بالكامل" },
+        { name: "company", label: "الجهة", kind: "text", required: true, autoComplete: "organization", placeholder: "اسم الشركة أو المؤسسة" },
+        { name: "email", label: "البريد الإلكتروني", kind: "email", required: true, autoComplete: "email", placeholder: "name@organization.com" },
+        { name: "country", label: "الدولة", kind: "select", required: true, placeholder: "اختر الدولة", options: COUNTRIES },
+        {
+          name: "activity",
+          label: "النشاط",
+          kind: "select",
+          required: true,
+          placeholder: "اختر طبيعة نشاطك",
+          options: [
+            { value: "tourism", label: "السياحة والضيافة" },
+            { value: "contracting", label: "المقاولات والإنشاءات" },
+            { value: "brokerage", label: "الوساطة" },
+            { value: "trade", label: "التجارة والتوزيع" },
+            { value: "other", label: "نشاط آخر" },
+          ],
+        },
+        {
+          name: "interest",
+          label: "الاهتمام الرئيسي",
+          kind: "select",
+          placeholder: "اختر مجال الحل المناسب",
+          options: [
+            { value: "implementation", label: "تنفيذ أنظمة ERP وإدارة علاقات العملاء" },
+            { value: "customization", label: "تطوير وتخصيص أودو" },
+            { value: "integration", label: "تكامل الأنظمة والأتمتة الذكية" },
+            { value: "migration", label: "تحديث الأنظمة وترحيلها" },
+            { value: "support", label: "الدعم والتطوير المستمر" },
+            { value: "industry", label: "حل قطاعي (سياحة، مقاولات، وساطة)" },
+            { value: "undecided", label: "لم أحدد بعد" },
+          ],
+        },
+        {
+          name: "details",
+          label: "الهدف المطلوب",
+          kind: "textarea",
+          required: true,
+          wide: true,
+          placeholder: "ما الذي تريد تطويره؟ شاركنا هدفك والأنظمة أو القنوات المستخدمة حاليًا…",
+        },
+      ],
+    },
+  ],
+  ...COMMON,
+  consent: "",
+  submit: "أرسل طلب المناقشة",
+};
+
+export const PARTNERSHIP_FORMS: Record<PartnershipFormId, PartnershipForm> = { creativeService, inquiry, proposal, contact, tourism, creative, mediaBuying, ecommerce, gbs, dataScience, software, odoo };
 
 /** The forms a page shows on its own rather than one a path leads to. */
-const PAGE_FORM_IDS: readonly PartnershipFormId[] = ["contact", "tourism", "creative", "mediaBuying"];
+const PAGE_FORM_IDS: readonly PartnershipFormId[] = ["creativeService", "contact", "tourism", "creative", "mediaBuying", "ecommerce", "gbs", "dataScience", "software", "odoo"];
 
 export const isPageFormId = (value: unknown): value is PartnershipFormId =>
   PAGE_FORM_IDS.includes(value as PartnershipFormId);

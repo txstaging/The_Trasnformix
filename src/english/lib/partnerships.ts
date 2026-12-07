@@ -6,7 +6,7 @@ import type { Field, FormSpec, Option, Values } from "@/english/components/caree
    two forms. /api/partnerships validates against the same specs and emails
    the request. */
 
-export type PartnershipFormId = "inquiry" | "proposal" | "contact" | "tourism";
+export type PartnershipFormId = "inquiry" | "proposal" | "contact" | "tourism" | "creative" | "mediaBuying" | "ecommerce" | "gbs" | "dataScience" | "creativeService" | "software" | "odoo";
 
 export type PartnershipPathId =
   | "business"
@@ -336,10 +336,499 @@ const tourism: PartnershipForm = {
   submit: "Send discussion request",
 };
 
-export const PARTNERSHIP_FORMS: Record<PartnershipFormId, PartnershipForm> = { inquiry, proposal, contact, tourism };
+/* The creative and digital-marketing hub's request (Figma 5331:58501, the
+   closing form): who is asking, their activity, the service they lean to and
+   the outcome they want, as on the other service pages. The artboard draws
+   the fields only; the choices behind its two selects are the page's own
+   (who it works with and its eight services). Each service page's calls drop
+   to it. It reaches the team on the business path and asks no consent, as
+   the artboard draws none. */
+const creative: PartnershipForm = {
+  id: "creative",
+  eyebrow: "Creative & Digital Marketing · Project Request",
+  title: "Request a discussion from the Creative & Digital Marketing page",
+  sections: [
+    {
+      fields: [
+        { name: "fullName", label: "Name", kind: "text", required: true, autoComplete: "name", placeholder: "Enter your full name" },
+        { name: "company", label: "Organization", kind: "text", required: true, autoComplete: "organization", placeholder: "Company or organization name" },
+        { name: "email", label: "Email", kind: "email", required: true, autoComplete: "email", placeholder: "name@organization.com" },
+        { name: "country", label: "Country", kind: "select", required: true, placeholder: "Choose a country", options: COUNTRIES },
+        {
+          name: "activity",
+          label: "Activity",
+          kind: "select",
+          required: true,
+          placeholder: "Choose your type of activity",
+          options: [
+            { value: "company", label: "Company or organization" },
+            { value: "startup", label: "Startup" },
+            { value: "government", label: "Government or semi-government entity" },
+            { value: "nonprofit", label: "Non-profit association or organization" },
+            { value: "education", label: "Educational institution" },
+            { value: "other", label: "Another activity" },
+          ],
+        },
+        {
+          name: "interest",
+          label: "Main interest",
+          kind: "select",
+          placeholder: "Choose the relevant solution area",
+          options: [
+            { value: "brand", label: "Brand strategy and identity" },
+            { value: "media-buying", label: "Advertising campaigns and performance marketing" },
+            { value: "social", label: "Social media platform management" },
+            { value: "seo", label: "Search visibility and digital discoverability" },
+            { value: "content", label: "Content marketing and digital PR" },
+            { value: "production", label: "Creative design and media production" },
+            { value: "uiux", label: "User experience and interface design" },
+            { value: "automation", label: "Marketing automation and performance analytics" },
+            { value: "undecided", label: "Not decided yet" },
+          ],
+        },
+        {
+          name: "details",
+          label: "Your goal",
+          kind: "textarea",
+          required: true,
+          wide: true,
+          placeholder: "What do you want to develop? Tell us your goal and the systems or channels you use today…",
+        },
+      ],
+    },
+  ],
+  ...COMMON,
+  consent: "",
+  submit: "Send discussion request",
+};
+
+/* The media-buying page's request (Figma 5336:5375, the closing form): who is
+   asking, their activity, the campaign goal they lean to and the outcome
+   they want, as on the other service pages. The artboard draws the fields
+   only; the choices behind its two selects are the page's own (who it works
+   with and the goals it lists). Reads in the same business path as the
+   creative hub's and asks no consent. */
+const mediaBuying: PartnershipForm = {
+  id: "mediaBuying",
+  eyebrow: "Creative & Digital Marketing · Campaign Request",
+  title: "Request a discussion about an advertising campaign",
+  sections: [
+    {
+      fields: [
+        { name: "fullName", label: "Name", kind: "text", required: true, autoComplete: "name", placeholder: "Enter your full name" },
+        { name: "company", label: "Organization", kind: "text", required: true, autoComplete: "organization", placeholder: "Company or organization name" },
+        { name: "email", label: "Email", kind: "email", required: true, autoComplete: "email", placeholder: "name@organization.com" },
+        { name: "country", label: "Country", kind: "select", required: true, placeholder: "Choose a country", options: COUNTRIES },
+        {
+          name: "activity",
+          label: "Activity",
+          kind: "select",
+          required: true,
+          placeholder: "Choose your type of activity",
+          options: [
+            { value: "company", label: "Company or organization" },
+            { value: "startup", label: "Startup" },
+            { value: "government", label: "Government or semi-government entity" },
+            { value: "nonprofit", label: "Non-profit association or organization" },
+            { value: "education", label: "Educational institution" },
+            { value: "other", label: "Another activity" },
+          ],
+        },
+        {
+          name: "interest",
+          label: "Main interest",
+          kind: "select",
+          placeholder: "Choose the relevant solution area",
+          options: [
+            { value: "sales", label: "Increase sales and orders" },
+            { value: "leads", label: "Generate B2B leads" },
+            { value: "launch", label: "Launch a brand or product" },
+            { value: "expansion", label: "Expand into a new market" },
+            { value: "events", label: "Promote events and programs" },
+            { value: "undecided", label: "Not decided yet" },
+          ],
+        },
+        {
+          name: "details",
+          label: "Your goal",
+          kind: "textarea",
+          required: true,
+          wide: true,
+          placeholder: "What do you want to develop? Tell us your goal and the systems or channels you use today…",
+        },
+      ],
+    },
+  ],
+  ...COMMON,
+  consent: "",
+  submit: "Send discussion request",
+};
+
+/* The e-commerce service page's request (Figma 5336:4999, the closing form):
+   who is asking, their activity, the solution area they lean to and the
+   outcome they want, as on the tourism page. The artboard draws the fields
+   only; the choices behind its two selects are the page's own (its
+   business models and services). It reaches the team on the business path. */
+const ecommerce: PartnershipForm = {
+  id: "ecommerce",
+  eyebrow: "E-commerce & Marketplaces · Discussion Request",
+  title: "Request a discussion from the E-commerce and Multi-Vendor Marketplaces page",
+  sections: [
+    {
+      fields: [
+        { name: "fullName", label: "Name", kind: "text", required: true, autoComplete: "name", placeholder: "Enter your full name" },
+        { name: "company", label: "Organization", kind: "text", required: true, autoComplete: "organization", placeholder: "Company or organization name" },
+        { name: "email", label: "Email", kind: "email", required: true, autoComplete: "email", placeholder: "name@organization.com" },
+        { name: "country", label: "Country", kind: "select", required: true, placeholder: "Choose a country", options: COUNTRIES },
+        {
+          name: "activity",
+          label: "Activity",
+          kind: "select",
+          required: true,
+          placeholder: "Choose your type of activity",
+          options: [
+            { value: "brand", label: "A brand or company selling its own products" },
+            { value: "retail", label: "Retailer or wholesaler" },
+            { value: "marketplace", label: "Multi-vendor marketplace operator" },
+            { value: "services", label: "Digital services company" },
+            { value: "other", label: "Another activity" },
+          ],
+        },
+        {
+          name: "interest",
+          label: "Main interest",
+          kind: "select",
+          placeholder: "Choose the relevant solution area",
+          options: [
+            { value: "store", label: "Online store development" },
+            { value: "marketplace", label: "Multi-vendor marketplace platforms" },
+            { value: "orders", label: "Order & payment management" },
+            { value: "shipping", label: "Shipping & logistics" },
+            { value: "integrations", label: "Commerce system integration" },
+            { value: "undecided", label: "Not decided yet" },
+          ],
+        },
+        {
+          name: "details",
+          label: "Your goal",
+          kind: "textarea",
+          required: true,
+          wide: true,
+          placeholder: "What do you want to develop? Tell us your goal and the systems or channels you use today…",
+        },
+      ],
+    },
+  ],
+  ...COMMON,
+  consent: "",
+  submit: "Send discussion request",
+};
+
+/* The GBS service page's request (Figma 5336:5048, the closing form): who is
+   asking, their activity, the service they lean to and the outcome they want,
+   as on the tourism page. The artboard draws the fields only; the choices
+   behind its two selects are the page's own (who the services are for and
+   the five service groups). It reaches the team on the outsourcing path. */
+const gbs: PartnershipForm = {
+  id: "gbs",
+  eyebrow: "Transformix GBS · Discussion Request",
+  title: "Request a discussion from the Transformix GBS page",
+  sections: [
+    {
+      fields: [
+        { name: "fullName", label: "Name", kind: "text", required: true, autoComplete: "name", placeholder: "Enter your full name" },
+        { name: "company", label: "Organization", kind: "text", required: true, autoComplete: "organization", placeholder: "Company or organization name" },
+        { name: "email", label: "Email", kind: "email", required: true, autoComplete: "email", placeholder: "name@organization.com" },
+        { name: "country", label: "Country", kind: "select", required: true, placeholder: "Choose a country", options: COUNTRIES },
+        {
+          name: "activity",
+          label: "Activity",
+          kind: "select",
+          required: true,
+          placeholder: "Choose your type of activity",
+          options: [
+            { value: "tech", label: "Technology and software companies" },
+            { value: "enterprise", label: "Companies and institutions" },
+            { value: "inhouse", label: "Organizations with in-house technology teams" },
+            { value: "digital", label: "Digital business and e-commerce" },
+            { value: "other", label: "Another activity" },
+          ],
+        },
+        {
+          name: "interest",
+          label: "Main interest",
+          kind: "select",
+          placeholder: "Choose the relevant solution area",
+          options: [
+            { value: "projects", label: "Outsourced technology project delivery" },
+            { value: "tech-ops", label: "Technology management and operations" },
+            { value: "business-ops", label: "Business process management and operations" },
+            { value: "digital-ops", label: "Commerce and digital business operations" },
+            { value: "leadership", label: "Technology leadership and advisory" },
+            { value: "undecided", label: "Not decided yet" },
+          ],
+        },
+        {
+          name: "details",
+          label: "Your goal",
+          kind: "textarea",
+          required: true,
+          wide: true,
+          placeholder: "What do you want to develop? Tell us your goal and the systems or channels you use today…",
+        },
+      ],
+    },
+  ],
+  ...COMMON,
+  consent: "",
+  submit: "Send discussion request",
+};
+
+/* The data-science service page's request (Figma 5336:4905, the closing
+   form): who is asking, their activity, the solution area they lean to and
+   the outcome they want, as on the tourism page. The artboard draws the
+   fields only; the choices behind its two selects are the page's own (its
+   four services). It reaches the team on the business path. */
+const dataScience: PartnershipForm = {
+  id: "dataScience",
+  eyebrow: "Data Science & Digital Intelligence · Discussion Request",
+  title: "Request a discussion from the Data Science and Digital Intelligence page",
+  sections: [
+    {
+      fields: [
+        { name: "fullName", label: "Name", kind: "text", required: true, autoComplete: "name", placeholder: "Enter your full name" },
+        { name: "company", label: "Organization", kind: "text", required: true, autoComplete: "organization", placeholder: "Company or organization name" },
+        { name: "email", label: "Email", kind: "email", required: true, autoComplete: "email", placeholder: "name@organization.com" },
+        { name: "country", label: "Country", kind: "select", required: true, placeholder: "Choose a country", options: COUNTRIES },
+        {
+          name: "activity",
+          label: "Activity",
+          kind: "select",
+          required: true,
+          placeholder: "Choose your type of activity",
+          options: [
+            { value: "private", label: "Private company or organization" },
+            { value: "industrial", label: "Industrial or operational organization" },
+            { value: "services", label: "Trading or services company" },
+            { value: "public", label: "Government or semi-government entity" },
+            { value: "other", label: "Another activity" },
+          ],
+        },
+        {
+          name: "interest",
+          label: "Main interest",
+          kind: "select",
+          placeholder: "Choose the relevant solution area",
+          options: [
+            { value: "automation", label: "AI-Powered Automation & Efficiency" },
+            { value: "predictive", label: "Predictive & Business Intelligence" },
+            { value: "customers", label: "Personalization & Customer Intelligence" },
+            { value: "foundations", label: "Data Foundations & Governance" },
+            { value: "undecided", label: "Not decided yet" },
+          ],
+        },
+        {
+          name: "details",
+          label: "Your goal",
+          kind: "textarea",
+          required: true,
+          wide: true,
+          placeholder: "What do you want to develop? Tell us your goal and the systems or channels you use today…",
+        },
+      ],
+    },
+  ],
+  ...COMMON,
+  consent: "",
+  submit: "Send discussion request",
+};
+
+/* The request card that closes the UI/UX, SEO and creative-production service
+   pages (Figma 5336:5093, 5336:5281, 5336:5328): who is asking, their activity,
+   the service they lean to and the outcome they want. It reaches the team on
+   the business path and asks no consent, as the artboards draw none. */
+const creativeService: PartnershipForm = {
+  id: "creativeService",
+  eyebrow: "Creative & Digital Marketing · Discussion Request",
+  title: "Request a discussion from the Creative & Digital Marketing pages",
+  sections: [
+    {
+      fields: [
+        { name: "fullName", label: "Name", kind: "text", required: true, autoComplete: "name", placeholder: "Enter your full name" },
+        { name: "company", label: "Organization", kind: "text", required: true, autoComplete: "organization", placeholder: "Company or organization name" },
+        { name: "email", label: "Email", kind: "email", required: true, autoComplete: "email", placeholder: "name@organization.com" },
+        { name: "country", label: "Country", kind: "select", required: true, placeholder: "Choose a country", options: COUNTRIES },
+        {
+          name: "activity",
+          label: "Activity",
+          kind: "select",
+          required: true,
+          placeholder: "Choose your type of activity",
+          options: [
+            { value: "company", label: "Company or organization" },
+            { value: "startup", label: "Startup" },
+            { value: "government", label: "Government or semi-government entity" },
+            { value: "nonprofit", label: "Non-profit association or organization" },
+            { value: "education", label: "Educational institution" },
+            { value: "other", label: "Another activity" },
+          ],
+        },
+        {
+          name: "interest",
+          label: "Main interest",
+          kind: "select",
+          placeholder: "Choose the relevant solution area",
+          options: [
+            { value: "uiux", label: "User experience and interface design" },
+            { value: "seo", label: "Visibility in search and AI" },
+            { value: "production", label: "Creative design and media production" },
+            { value: "brand", label: "Brand strategy and identity" },
+            { value: "media-buying", label: "Advertising campaigns and performance marketing" },
+            { value: "social", label: "Social media platform management" },
+            { value: "undecided", label: "Not decided yet" },
+          ],
+        },
+        {
+          name: "details",
+          label: "Your goal",
+          kind: "textarea",
+          required: true,
+          wide: true,
+          placeholder: "What do you want to develop? Tell us your goal and the systems or channels you use today…",
+        },
+      ],
+    },
+  ],
+  ...COMMON,
+  consent: "",
+  submit: "Send discussion request",
+};
+
+/* The software-engineering service page's request (Figma 5331:58923, the
+   closing form): who is asking, their activity, the service they lean to and
+   the outcome they want, as on the tourism page. The artboard draws the fields
+   only; the choices behind its two selects are the page's own (who it works
+   with and its six capabilities). It reaches the team on the technology path. */
+const software: PartnershipForm = {
+  id: "software",
+  eyebrow: "Software Engineering · Discussion Request",
+  title: "Request a discussion from the Software Engineering page",
+  sections: [
+    {
+      fields: [
+        { name: "fullName", label: "Name", kind: "text", required: true, autoComplete: "name", placeholder: "Enter your full name" },
+        { name: "company", label: "Organization", kind: "text", required: true, autoComplete: "organization", placeholder: "Company or organization name" },
+        { name: "email", label: "Email", kind: "email", required: true, autoComplete: "email", placeholder: "name@organization.com" },
+        { name: "country", label: "Country", kind: "select", required: true, placeholder: "Choose a country", options: COUNTRIES },
+        {
+          name: "activity",
+          label: "Activity",
+          kind: "select",
+          required: true,
+          placeholder: "Choose your type of activity",
+          options: [
+            { value: "enterprise", label: "Organizations and enterprises" },
+            { value: "tech", label: "Technology and software companies" },
+            { value: "startup", label: "Entrepreneurs and emerging products" },
+            { value: "other", label: "Another activity" },
+          ],
+        },
+        {
+          name: "interest",
+          label: "Main interest",
+          kind: "select",
+          placeholder: "Choose the relevant solution area",
+          options: [
+            { value: "custom", label: "Custom systems and software" },
+            { value: "mobile", label: "Mobile applications" },
+            { value: "product", label: "Digital product engineering" },
+            { value: "integration", label: "System integration and application modernization" },
+            { value: "quality", label: "Testing, quality and ongoing support" },
+            { value: "web", label: "Platforms and web applications" },
+            { value: "undecided", label: "Not decided yet" },
+          ],
+        },
+        {
+          name: "details",
+          label: "Your goal",
+          kind: "textarea",
+          required: true,
+          wide: true,
+          placeholder: "What do you want to develop? Tell us your goal and the systems or channels you use today…",
+        },
+      ],
+    },
+  ],
+  ...COMMON,
+  consent: "",
+  submit: "Send discussion request",
+};
+
+/* The Odoo service page's request (Figma 5336:4952, the closing form): who is
+   asking, their activity, the solution area they lean to and the outcome they
+   want, as on the tourism page. The artboard draws the fields only; the
+   choices behind its two selects are the page's own (its five services and
+   three sector foundations). It reaches the team on the business path. */
+const odoo: PartnershipForm = {
+  id: "odoo",
+  eyebrow: "Odoo Services · Discussion Request",
+  title: "Request a discussion from the Odoo Services page",
+  sections: [
+    {
+      fields: [
+        { name: "fullName", label: "Name", kind: "text", required: true, autoComplete: "name", placeholder: "Enter your full name" },
+        { name: "company", label: "Organization", kind: "text", required: true, autoComplete: "organization", placeholder: "Company or organization name" },
+        { name: "email", label: "Email", kind: "email", required: true, autoComplete: "email", placeholder: "name@organization.com" },
+        { name: "country", label: "Country", kind: "select", required: true, placeholder: "Choose a country", options: COUNTRIES },
+        {
+          name: "activity",
+          label: "Activity",
+          kind: "select",
+          required: true,
+          placeholder: "Choose your type of activity",
+          options: [
+            { value: "tourism", label: "Tourism and hospitality" },
+            { value: "contracting", label: "Contracting and construction" },
+            { value: "brokerage", label: "Brokerage" },
+            { value: "trade", label: "Trade and distribution" },
+            { value: "other", label: "Another activity" },
+          ],
+        },
+        {
+          name: "interest",
+          label: "Main interest",
+          kind: "select",
+          placeholder: "Choose the relevant solution area",
+          options: [
+            { value: "implementation", label: "ERP and CRM implementation" },
+            { value: "customization", label: "Odoo development and customization" },
+            { value: "integration", label: "System integration and intelligent automation" },
+            { value: "migration", label: "System upgrades and migration" },
+            { value: "support", label: "Ongoing support and development" },
+            { value: "industry", label: "Sector solution (tourism, contracting, brokerage)" },
+            { value: "undecided", label: "Not decided yet" },
+          ],
+        },
+        {
+          name: "details",
+          label: "Your goal",
+          kind: "textarea",
+          required: true,
+          wide: true,
+          placeholder: "What do you want to develop? Tell us your goal and the systems or channels you use today…",
+        },
+      ],
+    },
+  ],
+  ...COMMON,
+  consent: "",
+  submit: "Send discussion request",
+};
+
+export const PARTNERSHIP_FORMS: Record<PartnershipFormId, PartnershipForm> = { creativeService, inquiry, proposal, contact, tourism, creative, mediaBuying, ecommerce, gbs, dataScience, software, odoo };
 
 /** The forms a page shows on its own rather than one a path leads to. */
-const PAGE_FORM_IDS: readonly PartnershipFormId[] = ["contact", "tourism"];
+const PAGE_FORM_IDS: readonly PartnershipFormId[] = ["creativeService", "contact", "tourism", "creative", "mediaBuying", "ecommerce", "gbs", "dataScience", "software", "odoo"];
 
 export const isPageFormId = (value: unknown): value is PartnershipFormId =>
   PAGE_FORM_IDS.includes(value as PartnershipFormId);

@@ -1,18 +1,16 @@
 import type { Metadata } from "next";
-import { academies } from "@/components/academies/AcademiesKit";
-import { AcademyAction } from "@/components/academies/AcademyAction";
-import { AcademyFaq } from "@/components/academies/AcademyFaq";
+import { CreativeIntro, CreativeNav, creativePage, SectorBanner } from "@/components/creative/CreativeKit";
 import {
-  CreativeIntro,
-  CreativeNav,
-  creativePage,
-  ProcessCards,
-  SectorBanner,
-  StickyScrollReveal,
-  WorkGrid,
-  type StickyItem,
-} from "@/components/creative/CreativeKit";
-import { ChannelsVisual, hub, HubClosing, LabsSplit, SectorCards } from "@/components/creative/hub/HubKit";
+  ChannelsVisual,
+  hub,
+  HubClosing,
+  HubServices,
+  LabsSplit,
+  SectorCards,
+  type HubService,
+} from "@/components/creative/hub/HubKit";
+import { FaqAccordion } from "@/components/impact/FaqAccordion";
+import { StepsAccordion } from "@/components/impact/StepsAccordion";
 import { Footer } from "@/components/sections/Footer";
 import { Navbar } from "@/components/sections/Navbar";
 import { ServiceRequestForm } from "@/components/services/ServiceRequestForm";
@@ -27,56 +25,56 @@ export const metadata: Metadata = {
     "نجمع في ترانسفورمكس بين التفكير الإبداعي والخبرة التسويقية وفهم سلوك الجمهور، لتطوير حضور رقمي يعكس شخصية علامتك التجارية ويخدم أهداف أعمالك، من الهوية والحملات الإعلانية إلى المحتوى والإنتاج وتجربة المستخدم.",
 };
 
-/* Figma 4854:7820 — الإبداع والتسويق عبر القنوات الرقمية (desktop 1440). */
+/* Figma 5331:58326 — الإبداع والتسويق الرقمي متعدد القنوات (desktop 1440). */
 
-const SERVICES: readonly StickyItem[] = [
+const SERVICES: readonly HubService[] = [
   {
     title: "استراتيجية العلامة التجارية والهوية",
     text: "بناء استراتيجية واضحة للعلامة التجارية، وتطوير شخصيتها ورسائلها وهويتها البصرية، مع إعداد التطبيقات والأدلة التي تساعد على تقديمها بصورة متسقة.",
-    image: "/images/creative/sticky/01.jpg",
-    action: { label: "استكشف خدمات الهوية التجارية", href: creativeHref("brand") },
+    image: "/images/creative/hub/service-1.png",
+    href: creativeHref("brand"),
   },
   {
     title: "الحملات الإعلانية والتسويق بالأداء",
     text: "تخطيط الحملات الإعلانية المدفوعة وإدارتها وفق الجمهور المستهدف وأهداف النشاط وميزانيته، مع متابعة مؤشرات الأداء وتحسين القرارات الإعلانية.",
-    image: "/images/creative/sticky/02.jpg",
-    action: { label: "استكشف الحملات الإعلانية", href: creativeHref("marketing") },
+    image: "/images/creative/hub/service-2.png",
+    href: creativeHref("marketing"),
   },
   {
     title: "إدارة منصات التواصل الاجتماعي",
     text: "تطوير خطط المحتوى وإدارة النشر والتفاعل ومتابعة الحسابات، بما يحافظ على صوت العلامة التجارية ويوثق علاقتها بجمهورها. وتبقى إدارة الإعلانات المدفوعة خدمة مستقلة.",
-    image: "/images/creative/sticky/03.jpg",
-    action: { label: "استكشف إدارة التواصل الاجتماعي", href: creativeHref("social") },
+    image: "/images/creative/hub/service-3.png",
+    href: creativeHref("social"),
   },
   {
     title: "تحسين الظهور والبحث الرقمي",
     text: "تطوير حضور المواقع والتطبيقات عبر تحسين محركات البحث، ووضوح المحتوى في بيئات البحث المدعوم بالذكاء الاصطناعي، وتحسين صفحات متاجر التطبيقات. يشمل النطاق أيضًا تحسين ملف النشاط التجاري على جوجل والظهور المحلي وإدارة التقييمات وفق سياسات المنصة.",
-    image: "/images/creative/sticky/04.jpg",
-    action: { label: "استكشف تحسين الظهور الرقمي", href: creativeHref("seo") },
+    image: "/images/creative/hub/service-4.png",
+    href: creativeHref("seo"),
   },
   {
     title: "التسويق بالمحتوى والعلاقات العامة الرقمية",
     text: "تطوير الاستراتيجية التحريرية والمحتوى المؤسسي والأخبار والبيانات الصحفية والمواد المتخصصة، ودعم الاتصال الرقمي مع الجمهور والجهات الإعلامية.",
-    image: "/images/creative/sticky/05.jpg",
-    action: { label: "استكشف المحتوى والعلاقات العامة", href: creativeHref("content") },
+    image: "/images/creative/hub/service-5.png",
+    href: creativeHref("content"),
   },
   {
     title: "التصميم الإبداعي والإنتاج الإعلامي",
     text: "إنتاج المحتوى المرئي والمسموع والتفاعلي، بما يشمل الفيديو والتصوير والتحريك والرسوم والقصص المصورة والإنفوجرافيك، إلى جانب التحرير الفني والمونتاج والمؤثرات وما بعد الإنتاج.",
-    image: "/images/creative/sticky/06.jpg",
-    action: { label: "استكشف الإنتاج الإبداعي", href: creativeHref("creative") },
+    image: "/images/creative/hub/service-6.png",
+    href: creativeHref("creative"),
   },
   {
     title: "تصميم تجربة المستخدم والواجهات",
     text: "تصميم تجارب المواقع والتطبيقات والمنصات المؤسسية، وتطوير رحلات المستخدم والواجهات والنماذج التفاعلية وأنظمة التصميم، مع اختبار سهولة الاستخدام.",
-    image: "/images/creative/sticky/07.jpg",
-    action: { label: "استكشف تصميم التجارب الرقمية", href: creativeHref("uiux") },
+    image: "/images/creative/hub/service-7.jpg",
+    href: creativeHref("uiux"),
   },
   {
     title: "أتمتة التسويق وتحليل الأداء",
     text: "تنظيم العمليات التسويقية المتكررة، وتنسيق بيانات القنوات التسويقية، وتطوير التقارير ولوحات المؤشرات التي تدعم تحسين الحملات وفهم رحلة العميل.",
-    image: "/images/creative/sticky/08.jpg",
-    action: { label: "استكشف التحليلات وأتمتة التسويق", href: creativeHref("automation") },
+    image: "/images/creative/hub/service-8.png",
+    href: creativeHref("automation"),
   },
 ];
 
@@ -101,36 +99,28 @@ const SECTORS = [
   { label: "المبادرات المجتمعية", icon: `${SECTOR_ICON}community.svg` },
 ] as const;
 
+/* 01 sits at the right, each step with its own photo. */
 const STEPS = [
   {
-    icon: { src: "/icons/academies/users.svg", size: 26 },
     title: "تحديد الهدف والجمهور",
     text: "الاتفاق على النتائج المطلوبة وطبيعة المشروع والرسائل والقنوات ذات الصلة.",
+    image: "/images/creative/hub/step-1.jpg",
   },
   {
-    icon: { src: "/icons/creative/lightbulb.svg", size: 26 },
     title: "تطوير التصور والخطة",
     text: "إعداد اتجاه إبداعي ونطاق إنتاج أو تسويق واضح، مع تحديد المخرجات ومسؤوليات التنفيذ.",
+    image: "/images/creative/hub/step-2.jpg",
   },
   {
-    icon: { src: "/icons/creative/sparkles.svg", size: 26 },
     title: "الإنتاج والتشغيل",
     text: "تنفيذ الأعمال المشمولة بالتعاون بين التخصصات المطلوبة ومراجعة الجودة في مراحلها المناسبة.",
+    image: "/images/creative/hub/step-3.jpg",
   },
   {
-    icon: { src: "/icons/academies/trending.svg", size: 26 },
     title: "التقييم والتطوير",
     text: "مراجعة المخرجات ومتابعة المؤشرات المتاحة وتحسين الأعمال الدورية عند الاتفاق على ذلك.",
+    image: "/images/creative/hub/step-4.jpg",
   },
-] as const;
-
-/* Reading order, row by row: the artboard draws each row's first work on the
-   right. The film's tile is an unfilled placeholder in the design. */
-const WORKS = [
-  { title: "CHE ACADEMY", href: "/works", image: "/images/creative/works/che-academy.jpg", alt: "واجهة موقع CHE ACADEMY على جهاز لوحي", height: 415 },
-  { title: "MY HORIZON", href: "/works", image: "/images/creative/works/my-horizon.jpg", alt: "واجهة موقع MY HORIZON على جهاز لوحي", height: 415 },
-  { title: "انتاج و صناعة الفديوهات", href: "/works", alt: "", height: 394, video: true },
-  { title: "GUIDE", href: "/works", image: "/images/creative/works/guide.jpg", alt: "واجهة موقع GUIDE", height: 394 },
 ] as const;
 
 /* The artboard draws the first answer only; the others are collapsed. */
@@ -192,14 +182,11 @@ export default function CreativeHubPage() {
         <SectorBanner
           id="creative-banner-heading"
           className={hub.banner}
-          image="/images/creative/hub/banner.jpg"
+          image="/images/creative/hub/banner-v2.png"
           focus="12% 30%"
           title="الإبداع والتسويق عبر القنوات الرقمية"
           text="إبداع يمنح علامتك حضورًا مميزًا، وتسويق يفهم جمهور كل قناة. تختلف طبيعة الجمهور واهتماماته وأساليب تفاعله باختلاف نشاط الشركة و نوع المنتجات و الخدمات و المنصات الرقمية المختارة. وما يحقق التأثير في إحدى القنوات قد يحتاج إلى رسالة مختلفة أو معالجة إبداعية جديدة في قناة أخرى."
-          actions={[
-            { label: "ناقش مشروعك", tone: "inverse" },
-            { label: "استكشف خدماتنا", href: "#services", tone: "outlineInverse" },
-          ]}
+          actions={[{ label: "ناقش مشروعك", tone: "inverse" }]}
         />
 
         <section className={hub.overview} aria-labelledby="creative-overview-heading">
@@ -223,9 +210,7 @@ export default function CreativeHubPage() {
 
         <section id="services" className={hub.band} aria-labelledby="creative-services-heading">
           <CreativeIntro id="creative-services-heading" title="خدماتنا الإبداعية والتسويقية" />
-          <Reveal>
-            <StickyScrollReveal label="خدماتنا الإبداعية والتسويقية" items={SERVICES} />
-          </Reveal>
+          <HubServices items={SERVICES} />
         </section>
 
         <LabsSplit
@@ -236,50 +221,36 @@ export default function CreativeHubPage() {
           labs={LABS}
         />
 
-        <section className={academies.section} aria-labelledby="creative-sectors-heading">
-          <CreativeIntro id="creative-sectors-heading" title="تطبيقات عملية لقطاعات مختلفة" />
+        <section className={`${hub.band} ${hub.bandWide}`} aria-labelledby="creative-sectors-heading">
+          <Reveal as="h2" id="creative-sectors-heading" className={`${hub.heading} ${hub.headingCentre}`}>
+            تطبيقات عملية لقطاعات مختلفة
+          </Reveal>
           <SectorCards items={SECTORS} />
         </section>
 
-        <section className={academies.section} aria-labelledby="creative-approach-heading">
-          <CreativeIntro id="creative-approach-heading" title="كيف نعمل معك؟" blue />
-          <ProcessCards steps={STEPS} />
-        </section>
-
-        <section id="works" className={hub.band} aria-labelledby="creative-works-heading">
-          <div className={hub.workHead}>
-            <CreativeIntro
-              id="creative-works-heading"
-              title="أعمال وتجارب يمكن استكشافها"
-              text="يقدم معرض الأعمال نماذج فعلية من التصميم والإنتاج والحملات والتجارب الرقمية المصرح بنشرها، مع توضيح دور ترانسفورمكس في كل مشروع. وتُعرض النماذج التجريبية بصفتها أعمالًا توضيحية، لا مشروعات عملاء أو نتائج محققة."
-              blue
-            />
-            <div className={hub.workActions}>
-              <AcademyAction action={{ label: "استكشف أعمالنا", href: "/works" }} />
-              <AcademyAction action={{ label: "اقرأ دراسات الحالة", href: "/works", tone: "outline" }} />
-            </div>
-          </div>
-          <WorkGrid items={WORKS} />
-        </section>
-
-        <section className={hub.band} aria-labelledby="creative-faq-heading">
-          <Reveal className={`${academies.intro} ${academies.introStart}`}>
-            <h2 id="creative-faq-heading" className={academies.title}>
-              الأسئلة الشائعة
-            </h2>
+        <section className={`${hub.band} ${hub.bandWide}`} aria-labelledby="creative-approach-heading">
+          <Reveal
+            as="h2"
+            id="creative-approach-heading"
+            className={`${hub.heading} ${hub.headingBlue} ${hub.headingCentre}`}
+          >
+            كيف نعمل معك؟
           </Reveal>
-          <AcademyFaq items={QUESTIONS} />
+          <StepsAccordion steps={STEPS} />
+        </section>
+
+        <section className={`${hub.band} ${hub.bandWide}`} aria-labelledby="creative-faq-heading">
+          <Reveal as="h2" id="creative-faq-heading" className={hub.heading}>
+            الأسئلة الشائعة
+          </Reveal>
+          <FaqAccordion items={QUESTIONS} />
         </section>
 
         <HubClosing
           id="creative-closing-heading"
           title="لنعمل على ما يحتاجه مشروعك"
           text="أخبرنا بطبيعة نشاطك، والجمهور الذي تستهدفه، والخدمات التي ترغب في تطويرها. سنناقش معك القدرات المناسبة ونطاق العمل والمخرجات المتوقعة بصورة واضحة."
-          actions={[
-            { label: "اطلب عرض خدمة", href: "#request" },
-            { label: "استكشف أعمالنا", href: "/works", tone: "outline" },
-          ]}
-          form={<ServiceRequestForm id="request" title="ناقش مشروعك" form="creative" path="business" />}
+          form={<ServiceRequestForm id="request" title="بيانات الطلب" form="creative" path="business" />}
         />
       </main>
       <Footer />

@@ -14,3 +14,15 @@ html[lang="en"] :is(input, select, textarea) {
   direction: ltr;
 }
 
+/* The redesigned pages' arrow icons are drawn pointing left, which is forward
+   in Arabic. Turn them to point forward in English. `scale` composes with the
+   hover `transform: translateX(…)` rules, so those slide forward too. */
+html[lang="en"] :is(
+  img[src*="/images/ecommerce/icon-arrow-"],
+  img[src*="/images/sustainability/icon-arrow-"],
+  img[src*="/images/services/v2-icons/arrow-"],
+  img[src="/icons/creative/work-arrow.svg"]
+) {
+  scale: -1 1;
+}
+

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useId, useRef, useState, type FormEvent } from "react";
 import { PillButton } from "@/components/ui/PillButton";
 import { ConsentField, FormFields } from "./FormFields";
@@ -22,12 +23,15 @@ type ApplicationFormProps = {
   labelledBy: string;
   /** Answers the form starts with, and returns to after a send. */
   initial?: Values;
+  /** `v2` draws the Tech for Good request's card, fields and button (Figma
+      5313:54407); the careers and community pages keep the default. */
+  variant?: "default" | "v2";
 };
 
 /** One of the site's application forms. Picking a path reveals the fields
     that belong to it; only the fields on screen are checked and sent to
     /api/careers. */
-export function ApplicationForm({ form: formId, labelledBy, initial }: ApplicationFormProps) {
+export function ApplicationForm({ form: formId, labelledBy, initial, variant = "default" }: ApplicationFormProps) {
   const spec = FORMS[formId];
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
@@ -85,7 +89,7 @@ export function ApplicationForm({ form: formId, labelledBy, initial }: Applicati
 
   if (sent) {
     return (
-      <div className={cx(styles.card, styles.done)} role="status">
+      <div className={cx(styles.card, variant === "v2" && styles.v2, styles.done)} role="status">
         <h3 className={styles.doneTitle}>{spec.doneTitle}</h3>
         <p className={styles.doneText}>{spec.doneText}</p>
         <button type="button" className={styles.again} onClick={() => setSent(false)}>
@@ -98,7 +102,7 @@ export function ApplicationForm({ form: formId, labelledBy, initial }: Applicati
   return (
     <form
       ref={formRef}
-      className={styles.card}
+      className={cx(styles.card, variant === "v2" && styles.v2)}
       onSubmit={onSubmit}
       aria-labelledby={labelledBy}
       noValidate
@@ -123,9 +127,16 @@ export function ApplicationForm({ form: formId, labelledBy, initial }: Applicati
       )}
 
       <div className={styles.actions}>
-        <PillButton type="submit" className={styles.submit} disabled={submitting}>
-          {submitting ? "جارٍ الإرسال…" : spec.submit}
-        </PillButton>
+        {variant === "v2" ? (
+          <button type="submit" className={styles.v2Submit} disabled={submitting}>
+            {submitting ? "جارٍ الإرسال…" : spec.submit}
+            <Image src="/images/ecommerce/icon-arrow-light.svg" alt="" width={20} height={20} />
+          </button>
+        ) : (
+          <PillButton type="submit" className={styles.submit} disabled={submitting}>
+            {submitting ? "جارٍ الإرسال…" : spec.submit}
+          </PillButton>
+        )}
       </div>
     </form>
   );

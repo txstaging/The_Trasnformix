@@ -1,0 +1,403 @@
+/* The parts the 2026-11 creative service frames share (Figma 5307:44298 UI/UX,
+   5307:44604 SEO/GEO/ASO, 5307:44783 creative production): the stacked service
+   cards, the steps accordion with a photo for each step, and the closing
+   request card. 1rem = 10px. Breakpoints match the academies: 1024 and 640. */
+
+/* ---- Service cards (V2 "Service Card", e.g. 5307:44363) --------------------- */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  min-height: var(--card-h, 50.5rem);
+  padding: 1.6rem;
+  border: 0.15rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-main);
+  box-shadow: 0 0.8rem 1.2rem rgba(31, 64, 153, 0.08);
+}
+
+.cardBody {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
+  min-width: 0;
+  padding-inline: 2.4rem 0.8rem;
+}
+
+.cardTitle {
+  font-family: var(--heading-font, var(--tajawal));
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 4rem;
+  color: var(--text-primary);
+}
+
+.cardText {
+  font-size: 2rem;
+  line-height: 3.8rem;
+  color: var(--text-secondary);
+}
+
+.cardMedia {
+  position: relative;
+  flex-shrink: 0;
+  width: 60rem;
+  height: 34rem;
+  overflow: hidden;
+  border-radius: 1.6rem;
+}
+
+.photo {
+  object-fit: cover;
+}
+
+/* The SectorButton keeps its own shadow and hover unless the rule is stronger. */
+.cards .cardButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.8rem;
+  padding: 1.4rem 2.8rem;
+  border-radius: 2.4rem;
+  background: var(--primary);
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 2.4rem;
+  color: var(--text-inverse);
+  filter: none;
+  transform: none;
+}
+
+.cards .cardButton:hover {
+  background: var(--blue-dark);
+  transform: none;
+}
+
+.cards .cardButton:focus-visible {
+  outline: 0.2rem solid var(--primary);
+  outline-offset: 0.3rem;
+}
+
+.arrow {
+  flex-shrink: 0;
+  transition: transform 250ms var(--ease-out);
+}
+
+.cardButton:hover .arrow {
+  transform: translateX(-0.4rem);
+}
+
+/* ---- Steps accordion (V2/Steps Accordion, e.g. 5318:4815) ------------------- */
+.steps {
+  --collapsed: 18rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.stepsControls {
+  display: flex;
+}
+
+.pauseButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 1.6rem;
+  line-height: 3rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.pauseButton:focus-visible,
+.stepButton:focus-visible {
+  outline: 0.2rem solid var(--primary);
+  outline-offset: 0.2rem;
+}
+
+.pauseIcon,
+.playIcon {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.pauseIcon {
+  background: linear-gradient(
+    90deg,
+    transparent 0.2rem,
+    var(--text-primary) 0.2rem,
+    var(--text-primary) 0.45rem,
+    transparent 0.45rem,
+    transparent 0.7rem,
+    var(--text-primary) 0.7rem,
+    var(--text-primary) 0.95rem,
+    transparent 0.95rem
+  );
+}
+
+.playIcon {
+  background: var(--text-primary);
+  clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+}
+
+.columns {
+  display: flex;
+  min-height: 52rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  display: flex;
+  flex: 0 0 var(--collapsed);
+  flex-direction: column;
+  min-width: 0;
+  border-inline-end: 0.1rem solid #e5e7eb;
+  transition: flex-basis var(--dur) var(--ease-out);
+}
+
+.stepActive {
+  flex: 1 1 0;
+  border-inline-start: 0.1rem solid #e5e7eb;
+}
+
+.stepButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+  width: 100%;
+  padding: 2.4rem 1.9rem 0;
+  border: 0;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+}
+
+.stepActive .stepButton {
+  padding-bottom: 3.9rem;
+}
+
+.stepNumber {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 6.6rem;
+  letter-spacing: -0.05rem;
+  color: var(--primary);
+}
+
+.stepTitle {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.stepText {
+  font-size: 1.8rem;
+  line-height: 3.4rem;
+  color: var(--text-secondary);
+}
+
+.stepActive .stepNumber {
+  font-size: 5.2rem;
+}
+
+.stepActive .stepTitle {
+  font-size: 2.2rem;
+}
+
+.stepMedia {
+  position: relative;
+  flex-shrink: 0;
+  height: 27.6rem;
+  margin: auto 1.9rem 2.4rem;
+  overflow: hidden;
+  border-radius: 1.6rem;
+}
+
+.stepProgress {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 0.2rem;
+  height: 15.6rem;
+  background: var(--primary);
+  transform-origin: bottom;
+  animation-name: stepProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes stepProgress {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ---- Closing request card (e.g. 5336:5093) ---------------------------------- */
+.request {
+  display: flex;
+  align-items: center;
+  gap: 5.6rem;
+  padding: 5.6rem;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-card);
+}
+
+.requestCopy {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-self: flex-start;
+  gap: 2rem;
+  min-width: 0;
+}
+
+.requestTitle {
+  font-family: var(--heading-font, var(--tajawal));
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 4.8rem;
+  letter-spacing: -0.02rem;
+  color: var(--primary);
+}
+
+.requestText {
+  font-size: 2rem;
+  line-height: 3.8rem;
+  color: var(--text-secondary);
+}
+
+.requestForm {
+  flex: 0 0 67.6rem;
+  min-width: 0;
+}
+
+.requestText p {
+  margin: 0;
+}
+
+/* The frames' "Closing" band: the card alone, 100px in. */
+section.closingSection {
+  padding: 10rem max(4rem, calc((100% - 124rem) / 2));
+  scroll-margin-top: 8rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow,
+  .step {
+    transition: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  section.closingSection {
+    padding-block: 6.4rem;
+  }
+
+  .card {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 2.4rem;
+    min-height: 0;
+    padding: 1.6rem;
+  }
+
+  .cardBody {
+    padding: 0 0.8rem 0.8rem;
+  }
+
+  .cardMedia {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 600 / 340;
+  }
+
+  .columns {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .step,
+  .stepActive {
+    flex: none;
+    border-inline: 0;
+    border-bottom: 0.1rem solid #e5e7eb;
+  }
+
+  .stepButton,
+  .stepActive .stepButton {
+    padding: 1.6rem 0;
+  }
+
+  .stepMedia {
+    height: auto;
+    margin: 0 0 1.6rem;
+    aspect-ratio: 660 / 276;
+  }
+
+  .stepProgress {
+    display: none;
+  }
+
+  .request {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3.2rem;
+    padding: 2.4rem;
+  }
+
+  .requestForm {
+    flex-basis: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  section.closingSection {
+    padding-inline: 2rem;
+  }
+
+  .cardTitle {
+    font-size: 2.2rem;
+    line-height: 3.2rem;
+  }
+
+  .cardText,
+  .requestText {
+    font-size: 1.6rem;
+    line-height: 3rem;
+  }
+
+  .cards .cardButton {
+    width: 100%;
+    justify-content: center;
+    white-space: normal;
+  }
+
+  .requestTitle {
+    font-size: 2.6rem;
+    line-height: 3.8rem;
+  }
+}

@@ -1,204 +1,824 @@
-/* Figma 4473:8787 — علوم البيانات والذكاء الرقمي. The shared parts live in
-   components/services/ServiceKit.module.css; these are the page's own. */
-
-/* ---- The team and its principle (Figma 4473:8835) --------------------------- */
-.team {
-  display: flex;
-  align-items: flex-start;
-  gap: 3.2rem;
-}
-
-.teamIntro {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 1.6rem;
-  min-width: 0;
-  padding: 2.4rem;
-}
-
-.principle {
-  display: flex;
-  flex: 0 0 38rem;
-  flex-direction: column;
-  gap: 1.6rem;
-  padding: 2.8rem;
-  border-radius: 2.4rem;
-  background: var(--blue-light);
-}
-
-/* ---- The RADAR loop (Figma 4473:8885) ---------------------------------------- */
-.radar {
+/* Figma 5287:23510 — data science and digital intelligence: a photo banner,
+   the four services as full-width cards, the principles and value flow, the
+   RADAR loop with its three-step accordion, and a closing call with its
+   request form. Everything is set in Noto Kufi Arabic (V2 type styles). */
+.main {
   display: flex;
   flex-direction: column;
-  gap: 2.4rem;
-  padding: 3.2rem;
-  border: 0.1rem solid var(--line);
-  border-radius: 2.4rem;
-  background: var(--bg-main);
+  align-items: center;
 }
 
-.radarTitle {
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 4.8rem;
+  width: 124rem;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.section,
+.services,
+.stages {
+  width: 100%;
+  padding-block: 10rem;
+}
+
+.services {
+  scroll-margin-top: 6.4rem;
+}
+
+.title,
+.servicesTitle,
+.heroTitle,
+.ctaTitle {
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 4.8rem;
+  letter-spacing: -0.02rem;
+}
+
+.title {
+  color: var(--text-primary);
   text-align: center;
 }
 
-/* The turn from the first row's last step down into the second row. */
-.radarTurn {
-  font-family: var(--tajawal);
-  font-size: 2.4rem;
-  font-weight: 700;
-  line-height: 1.35;
-  color: var(--primary);
-  text-align: end;
+.servicesTitle {
+  font-size: 4rem;
+  line-height: 5.6rem;
+  letter-spacing: -0.03rem;
+  color: var(--text-primary);
+  text-align: center;
 }
 
-/* ---- Capabilities (Figma 4473:8911) ------------------------------------------ */
-.overview {
+.ctaTitle {
+  color: var(--primary);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4rem;
+  text-align: center;
+}
+
+.lead {
+  font-size: 2rem;
+  line-height: 3.8rem;
+  color: var(--text-secondary);
+}
+
+.leadNarrow {
+  max-width: 96.8rem;
+}
+
+.buttonIcon {
+  flex-shrink: 0;
+  margin-inline-start: 1rem;
+}
+
+.cover {
+  object-fit: cover;
+}
+
+/* ---- Banner (Figma 5287:23513) --------------------------------------------- */
+.hero {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 60rem;
+  overflow: hidden;
+  background: var(--primary);
+  /* The copy keeps the artboard's 100px right margin, inside a centred 1440
+     frame on wider screens. */
+  padding: 15rem max(10rem, calc(50% - 62rem)) 8rem;
+}
+
+.heroMedia {
+  position: absolute;
+  inset: 0;
+}
+
+.heroMedia::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(28, 68, 153, 0.96) 0%,
+    rgba(28, 68, 153, 0.9) 40%,
+    rgba(28, 68, 153, 0.55) 60%,
+    rgba(28, 68, 153, 0) 82%,
+    rgba(28, 68, 153, 0) 100%
+  );
+}
+
+.heroImage {
+  object-fit: cover;
+}
+
+.heroCopy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2.8rem;
+  width: 71.1rem;
+  max-width: 100%;
+  margin-block: auto;
+  color: var(--text-inverse);
+}
+
+.heroTitle {
+  font-size: 4rem;
+  line-height: 5.6rem;
+  letter-spacing: -0.03rem;
+}
+
+.heroText {
+  font-size: 1.8rem;
+  line-height: 3.4rem;
+}
+
+.heroActions {
+  padding-top: 0.8rem;
+}
+
+/* The SectorButton, drawn as the artboard's white primary pill. */
+.heroActions .heroButton {
+  padding: 1.4rem 2.8rem;
+  border-radius: 2.4rem;
+  background: var(--bg-main);
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 2.4rem;
+  color: var(--text-primary);
+  filter: none;
+}
+
+.heroActions .heroButton:hover {
+  background: var(--blue-light);
+}
+
+.heroActions .heroButton:focus-visible,
+.service .serviceButton:focus-visible {
+  outline: 0.2rem solid var(--primary);
+  outline-offset: 0.3rem;
+}
+
+/* ---- Services (Figma 5287:23607) -------------------------------------------- */
+.serviceList {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.service {
   display: flex;
   align-items: center;
-  gap: 3.2rem;
+  gap: 4rem;
+  min-height: 50.5rem;
+  padding: 6rem 1.6rem;
+  border: 0.15rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-main);
+  box-shadow: 0 0.8rem 1.2rem rgba(31, 64, 153, 0.08);
 }
 
-.overviewCard {
-  flex: 1;
+.serviceBody {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
   min-width: 0;
-  min-height: 34rem;
+  padding-inline: 2.4rem 0.8rem;
 }
 
-.overviewCard > :first-child {
-  align-self: flex-start;
+.serviceTitle {
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 4rem;
+  color: var(--text-primary);
 }
 
-.overviewMedia {
+.serviceText {
+  font-size: 2rem;
+  line-height: 3.8rem;
+  color: var(--text-secondary);
+}
+
+.service .serviceButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.8rem;
+  padding: 1.4rem 2.8rem;
+  border: 0;
+  border-radius: 2.4rem;
+  background: var(--primary);
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 2.4rem;
+  color: var(--text-inverse);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.service .serviceButton:hover {
+  background: var(--blue-dark);
+}
+
+.serviceMedia {
   position: relative;
   flex-shrink: 0;
-  width: 33rem;
-  height: 28rem;
+  width: 60rem;
+  height: 34rem;
   overflow: hidden;
   border-radius: 1.6rem;
 }
 
-.overviewImage {
-  object-fit: cover;
-}
-
-/* "When does an organisation need this?" (Figma 4473:8933) */
-.need {
+/* ---- Approach (Figma 5287:23514) -------------------------------------------- */
+.principles {
   display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  padding: 2.4rem;
-  border-radius: 1.6rem;
-  background: var(--blue-light);
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.label {
-  font-family: var(--tajawal);
+.principle {
+  display: flex;
+  flex: 1 1 0;
+  align-items: flex-start;
+  gap: 2rem;
+  min-width: 0;
+  padding: 3.2rem;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-card);
+}
+
+.principleIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 50%;
+  background: var(--primary);
+}
+
+.principleBody {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.principleTitle {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 3.2rem;
+  color: var(--text-primary);
+}
+
+.principleText {
+  font-size: 1.8rem;
+  line-height: 3.4rem;
+  color: var(--text-secondary);
+}
+
+.valueFlow {
+  padding: 2rem;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-card);
+}
+
+.valueFlowRow {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.valueStep {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+  padding: 1.6rem 1.8rem;
+  border-radius: 1.6rem;
+  background: var(--primary);
   font-size: 1.6rem;
   font-weight: 700;
-  line-height: 1.35;
+  line-height: 2.6rem;
+  color: var(--text-inverse);
+}
+
+.valueNumber {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 1.4rem;
+  background: var(--blue-light);
   color: var(--primary);
 }
 
-.scopeTitle {
-  scroll-margin-top: 12rem;
+.valueArrow {
+  display: flex;
+  flex-shrink: 0;
 }
 
-/* Two to a row, 16px apart; an odd last one takes the whole row. */
-.scope {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.6rem;
-}
-
-.scopeItem {
+/* ---- Stages: the RADAR loop and the steps (Figma 5287:23547) ----------------- */
+.stagesInner {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  padding: 2.4rem;
-  border: 0.1rem solid var(--line);
-  border-radius: 1.6rem;
+  gap: 8rem;
+  width: 124.3rem;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+.stagesSteps {
+  display: flex;
+  flex-direction: column;
+  gap: 3.7rem;
+}
+
+.radar {
+  display: flex;
+  align-items: center;
+  gap: 4.8rem;
+  min-height: 50.2rem;
+  padding: 4rem 4.8rem;
+  overflow: hidden;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 2.4rem;
   background: var(--bg-main);
 }
 
-.scopeItem:last-child:nth-child(odd) {
-  grid-column: 1 / -1;
+.radarCopy {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 1.4rem;
+  min-width: 0;
 }
 
-.applications {
+.radarTitle {
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 4rem;
+  color: var(--text-primary);
+}
+
+.radarText {
+  font-size: 2rem;
+  line-height: 3.8rem;
+  color: var(--text-secondary);
+}
+
+/* The diagram is drawn on a 648 × 420 artboard; every size inside is a share
+   of its own width, so it scales as one piece. */
+.radarDiagram {
+  position: relative;
+  flex-shrink: 0;
+  width: 64.8rem;
+  max-width: 100%;
+  aspect-ratio: 648 / 420;
+  container-type: inline-size;
+}
+
+.radarRing {
+  position: absolute;
+  top: 11.9%;
+  left: 13.3%;
+  width: 49.38cqw;
+  height: auto;
+  opacity: 0.5;
+}
+
+.radarCenter {
+  position: absolute;
+  top: 32.14%;
+  left: 26.41%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 23.15cqw;
+  height: 23.15cqw;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #15377f 14.286%, #2c5ec4 85.714%);
+  box-shadow: 0 2.16cqw 4.63cqw -1.23cqw rgba(28, 68, 153, 0.3);
+}
+
+.radarCenter img {
+  width: 13.14cqw;
+  height: auto;
+}
+
+.radarNode {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 1.23cqw;
+  padding: 1.54cqw 2.16cqw;
+  border: 0.15cqw solid #e5e7eb;
+  border-radius: 99rem;
+  background: var(--bg-main);
+  box-shadow: 0 1.23cqw 3.09cqw -0.93cqw rgba(28, 68, 153, 0.1);
+  font-size: 2.47cqw;
+  font-weight: 700;
+  line-height: 4.01cqw;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.radarNode b {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 4.01cqw;
+  height: 4.01cqw;
+  border-radius: 50%;
+  background: var(--primary);
+  font-weight: 700;
+  color: var(--text-inverse);
+}
+
+.radarNode1 { top: 6.19%; left: 28.19%; }
+.radarNode2 { top: 32.51%; left: 0.62%; }
+.radarNode3 { top: 75.11%; left: 10.67%; }
+.radarNode4 { top: 69.29%; left: 50%; }
+.radarNode5 { top: 32.62%; left: 53.09%; }
+
+/* ---- Steps accordion (Figma 5311:6322) --------------------------------------- */
+.accordion {
   display: flex;
   flex-direction: column;
+  gap: 1.6rem;
+}
+
+.accordionControls {
+  display: flex;
+}
+
+.pauseButton {
+  display: inline-flex;
+  align-items: center;
   gap: 0.8rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.6rem;
+  line-height: 3rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.pauseButton:focus-visible,
+.accordionButton:focus-visible {
+  outline: 0.2rem solid var(--primary);
+  outline-offset: 0.2rem;
+}
+
+.pauseIcon,
+.playIcon {
+  display: block;
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.pauseIcon {
+  background: linear-gradient(
+    90deg,
+    transparent 0.2rem,
+    var(--text-primary) 0.2rem,
+    var(--text-primary) 0.45rem,
+    transparent 0.45rem,
+    transparent 0.7rem,
+    var(--text-primary) 0.7rem,
+    var(--text-primary) 0.95rem,
+    transparent 0.95rem
+  );
+}
+
+.playIcon {
+  background: var(--text-primary);
+  clip-path: polygon(15% 0, 100% 50%, 15% 100%);
+}
+
+.accordionColumns {
+  display: flex;
+  min-height: 54.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.accordionItem {
+  position: relative;
+  display: flex;
+  flex: 0 0 22rem;
+  flex-direction: column;
+  min-width: 0;
+  border-inline-end: 0.1rem solid #e5e7eb;
+  transition: flex-basis var(--dur) var(--ease-out);
+}
+
+.accordionActive {
+  flex: 1 1 0;
+  border-inline-start: 0.1rem solid #e5e7eb;
+}
+
+.accordionButton {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+  width: 100%;
+  padding: 2.4rem 1.9rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.accordionActive .accordionButton {
+  padding-bottom: 2.8rem;
+}
+
+.accordionNumber {
+  font-size: 4rem;
+  font-weight: 800;
+  line-height: 6.6rem;
+  letter-spacing: -0.05rem;
+  color: var(--primary);
+}
+
+.accordionTitle {
+  font-size: 1.7rem;
+  line-height: 1.5;
+  color: var(--text-primary);
+}
+
+.accordionText {
+  font-size: 1.8rem;
+  line-height: 3.4rem;
+  color: var(--text-secondary);
+}
+
+.accordionActive .accordionNumber {
+  font-size: 5.2rem;
+}
+
+.accordionActive .accordionTitle {
+  font-size: 2.2rem;
+}
+
+.accordionMedia {
+  position: relative;
+  flex-shrink: 0;
+  height: 27.6rem;
+  margin: auto 1.9rem 2.4rem;
+  overflow: hidden;
+  border-radius: 1.6rem;
+}
+
+.accordionImage {
+  object-fit: cover;
+}
+
+.accordionProgress {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 0;
+  width: 0.2rem;
+  height: 15.6rem;
+  background: var(--primary);
+  transform-origin: bottom;
+  animation-name: accordionProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+
+@keyframes accordionProgress {
+  from {
+    transform: scaleY(0);
+  }
+
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* ---- Closing call with its request form (Figma 5336:4905) -------------------- */
+.cta {
+  width: 100%;
+  padding: 10rem;
+}
+
+.ctaCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 5.6rem;
+  width: 100%;
+  max-width: 124rem;
+  margin-inline: auto;
+  padding: 5.6rem;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-card);
+}
+
+.ctaCopy {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2rem;
+  min-width: 0;
+}
+
+.ctaText {
+  font-size: 2rem;
+  line-height: 3.8rem;
+  color: var(--text-secondary);
+}
+
+.ctaForm {
+  flex-shrink: 0;
+  width: 67.6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordionItem {
+    transition: none;
+  }
 }
 
 @media (max-width: 1024px) {
-  .principle {
-    flex-basis: 32rem;
+  .hero {
+    min-height: 0;
+    padding: 14rem var(--gutter) 8rem;
   }
 
-  .overviewMedia {
-    width: 28rem;
-    height: 24rem;
-  }
-}
-
-@media (max-width: 900px) {
-  .team {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1.6rem;
+  .section,
+  .services,
+  .stages {
+    padding-block: 6.4rem;
   }
 
-  .teamIntro {
-    padding: 0;
+  .cta {
+    padding: 6.4rem var(--gutter);
   }
 
-  .principle {
-    flex-basis: auto;
-  }
-
-  .overview {
+  .service {
     flex-direction: column-reverse;
     align-items: stretch;
     gap: 2.4rem;
+    min-height: 0;
+    padding: 1.6rem;
   }
 
-  .overviewCard {
+  .serviceBody {
+    padding: 0 0.8rem 0.8rem;
+  }
+
+  .serviceMedia {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 600 / 340;
+  }
+
+  .principles {
+    flex-direction: column;
+  }
+
+  .valueFlowRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .valueArrow {
+    align-self: center;
+    transform: rotate(-90deg);
+  }
+
+  .radar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 2.4rem;
+  }
+
+  .radarDiagram {
+    align-self: center;
+    width: 100%;
+  }
+
+  .accordionColumns {
+    flex-direction: column;
     min-height: 0;
   }
 
-  .overviewMedia {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 330 / 280;
+  .accordionItem,
+  .accordionActive {
+    flex: none;
+    border-inline: 0;
+    border-bottom: 0.1rem solid #e5e7eb;
   }
 
-  /* The flow runs down the page here, so the turn sits in its line. */
-  .radarTurn {
-    text-align: center;
+  .accordionButton,
+  .accordionActive .accordionButton {
+    padding: 1.6rem 0;
+  }
+
+  .accordionMedia {
+    height: auto;
+    margin: 0 0 1.6rem;
+    aspect-ratio: 760 / 276;
+  }
+
+  .accordionProgress {
+    display: none;
+  }
+
+  .ctaCard {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3.2rem;
+    padding: 2.4rem;
+  }
+
+  .ctaForm {
+    width: 100%;
   }
 }
 
 @media (max-width: 640px) {
-  .principle,
-  .radar {
+  /* The copy covers the photo here, so the shade runs top to bottom. */
+  .heroMedia::after {
+    background: linear-gradient(180deg, rgba(28, 68, 153, 0.75), rgba(28, 68, 153, 0.95));
+  }
+
+  .title,
+  .ctaTitle {
+    font-size: 2.6rem;
+    line-height: 3.8rem;
+  }
+
+  .servicesTitle,
+  .heroTitle {
+    font-size: 3.2rem;
+    line-height: 4.4rem;
+  }
+
+  .heroText,
+  .lead,
+  .serviceText,
+  .radarText,
+  .ctaText {
+    font-size: 1.6rem;
+    line-height: 3rem;
+  }
+
+  .heroActions,
+  .heroActions .heroButton,
+  .service .serviceButton {
+    width: 100%;
+    white-space: normal;
+  }
+
+  .serviceTitle,
+  .radarTitle {
+    font-size: 2.2rem;
+    line-height: 3.2rem;
+  }
+
+  .principle {
     padding: 2.4rem;
-    border-radius: 1.6rem;
-  }
-
-  .radar {
-    padding-inline: 1.6rem;
-  }
-
-  .scope {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .scopeItem:last-child:nth-child(odd) {
-    grid-column: auto;
-  }
-
-  .need {
-    padding: 2rem;
   }
 }
+
+/* The copy sits on the left in English, so the photo and its shade turn with it. */
+.heroMedia { transform: scaleX(-1); }
+
+/* The value flow reads left to right in English; stacked, its arrows still point down. */
+@media (min-width: 1025px) { .valueArrow { transform: scaleX(-1); } }

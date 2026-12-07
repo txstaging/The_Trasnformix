@@ -3,9 +3,10 @@ import Image from "next/image";
 import { Footer } from "@/components/sections/Footer";
 import { Navbar } from "@/components/sections/Navbar";
 import { SectorButton } from "@/components/sections/sectors/SectorButton";
+import { ServiceRequestForm } from "@/components/services/ServiceRequestForm";
 import { Reveal } from "@/components/ui/Reveal";
 import flow from "@/components/ui/SectionFlow.module.css";
-import { StepsAccordion } from "./StepsAccordion";
+import { StepsAccordion } from "@/components/impact/StepsAccordion";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -14,30 +15,30 @@ export const metadata: Metadata = {
     "نطوّر متاجر إلكترونية وأسواقًا رقمية متعددة البائعين، تجمع عمليات البيع وإدارة المنتجات والطلبات والمدفوعات في منصة واحدة.",
 };
 
-/* Figma 5226:32488 — five full-width service cards. */
+/* Figma 5287:24711 — five full-width service cards. */
 const SERVICES = [
   {
-    image: "/images/ecommerce/service-stores-v2.jpg",
+    image: "/images/ecommerce/service-stores-v3.jpg",
     title: "تطوير المتاجر الإلكترونية",
     text: "إنشاء متاجر إلكترونية تشمل عرض المنتجات، وإدارة التصنيفات، وسلة الشراء، والدفع، ومتابعة الطلبات.",
   },
   {
-    image: "/images/ecommerce/service-marketplaces-v2.jpg",
+    image: "/images/ecommerce/service-marketplaces-v3.jpg",
     title: "منصات الأسواق متعددة البائعين",
     text: "تطوير منصات تجمع عدة تجار، مع لوحات تحكم لإدارة المتاجر والمنتجات والطلبات والصلاحيات والعمولات وفق نموذج المنصة.",
   },
   {
-    image: "/images/ecommerce/service-orders-v2.jpg",
+    image: "/images/ecommerce/service-orders-v3.png",
     title: "إدارة الطلبات والمدفوعات",
     text: "تنظيم دورة الطلب من الشراء حتى التنفيذ، وربط بوابات الدفع والخدمات المرتبطة بالمعاملات.",
   },
   {
-    image: "/images/ecommerce/service-shipping-v2.jpg",
+    image: "/images/ecommerce/service-shipping-v3.png",
     title: "الشحن والخدمات اللوجستية",
     text: "تكاملات مع خدمات الشحن والتوصيل، ومتابعة حالات الطلبات، وتنظيم إجراءات التجهيز والتسليم.",
   },
   {
-    image: "/images/ecommerce/service-integrations-v2.jpg",
+    image: "/images/ecommerce/service-integrations-v3.png",
     title: "تكامل الأنظمة التجارية",
     text: "ربط المنصة بأنظمة المخزون والمحاسبة وتخطيط موارد المؤسسات (ERP) لتقليل تكرار البيانات وتحسين متابعة العمليات.",
   },
@@ -70,12 +71,13 @@ const MODELS = [
   },
 ];
 
-/* 01 sits at the right. */
+/* 01 sits at the right, each step with its own photo
+   (Figma 5225:14332 — V2/Steps Accordion — E-commerce). */
 const STEPS = [
-  { title: "نفهم نموذج تجارتك", text: "نحدد العملاء والمنتجات واحتياجات التشغيل." },
-  { title: "نصمم تجربة الشراء", text: "نرتّب رحلة العميل وإدارة المنصة." },
-  { title: "نطوّر ونربط الأنظمة", text: "نبني الحل ونختبر الدفع والشحن والتكاملات." },
-  { title: "نطلق ونتابع التطوير", text: "نهيئ فريقك ونتابع فرص التحسين والتوسع." },
+  { title: "نفهم نموذج تجارتك", text: "نحدد العملاء والمنتجات واحتياجات التشغيل.", image: "/images/ecommerce/step-1.jpg" },
+  { title: "نصمم تجربة الشراء", text: "نرتّب رحلة العميل وإدارة المنصة.", image: "/images/ecommerce/step-2.jpg" },
+  { title: "نطوّر ونربط الأنظمة", text: "نبني الحل ونختبر الدفع والشحن والتكاملات.", image: "/images/ecommerce/step-3.jpg" },
+  { title: "نطلق ونتابع التطوير", text: "نهيئ فريقك ونتابع فرص التحسين والتوسع.", image: "/images/ecommerce/step-4.jpg" },
 ];
 
 /** The artboard's arrow-forward icon: dark on the white button, white on blue. */
@@ -91,7 +93,7 @@ function ArrowIcon({ dark = false }: { dark?: boolean }) {
   );
 }
 
-/** /services/ecommerce (Figma 5226:32488) — e-commerce stores and multi-vendor
+/** /services/ecommerce (Figma 5287:24711) — e-commerce stores and multi-vendor
     marketplaces. The page's own navbar and footer are the site's. */
 export default function EcommercePage() {
   return (
@@ -102,7 +104,7 @@ export default function EcommercePage() {
           <div className={styles.heroMedia} aria-hidden="true">
             <Image
               className={styles.heroImage}
-              src="/images/ecommerce/banner-v2.jpg"
+              src="/images/ecommerce/banner-v3.png"
               alt=""
               fill
               priority
@@ -126,33 +128,15 @@ export default function EcommercePage() {
           </div>
         </section>
 
-        <section className={styles.intro} aria-labelledby="ecommerce-intro-heading">
-          <div className={styles.introCopy}>
-            <Reveal as="h2" id="ecommerce-intro-heading" className={styles.introTitle}>
-              تجربة تسوّق أسهل.
-              <br />
-              عمليات أكثر ترابطًا.
-            </Reveal>
-            <Reveal as="p" className={styles.introText} delay={80}>
-              نصمم الحلول وفق نموذج العمل، سواء لمتجر تابع لشركة واحدة أو سوق يضم عددًا من
-              التجار، مع الاهتمام بتجربة العملاء وسهولة إدارة العمليات.
-            </Reveal>
-          </div>
-          <Reveal className={styles.introVisual} delay={80}>
-            <Image
-              className={styles.introImage}
-              src="/images/ecommerce/overview-v2.jpg"
-              alt=""
-              fill
-              sizes="(max-width: 1024px) 90vw, 540px"
-            />
-          </Reveal>
-        </section>
-
         <section id="services" className={styles.services} aria-labelledby="ecommerce-services-heading">
           <div className={styles.inner}>
             <Reveal as="h2" id="ecommerce-services-heading" className={styles.title}>
               كل ما تحتاجه تجارتك، في منصة واحدة
+            </Reveal>
+            <Reveal as="p" className={styles.subtitle} delay={60}>
+              {/* The frame reads "صمم الحلول" (no leading ن); kept as drawn. */}
+              صمم الحلول وفق نموذج العمل، سواء لمتجر تابع لشركة واحدة أو سوق يضم عددًا من
+              التجار، مع الاهتمام بتجربة العملاء وسهولة إدارة العمليات.
             </Reveal>
             <ul className={styles.serviceGrid}>
               {SERVICES.map((service) => (
@@ -222,13 +206,15 @@ export default function EcommercePage() {
             <Reveal as="p" className={styles.subtitle} delay={60}>
               خطوات واضحة لبناء منصة تناسب تشغيلك اليوم، وتدعم نموك غدًا.
             </Reveal>
-            <StepsAccordion steps={STEPS} image="/images/ecommerce/service-stores-v2.jpg" />
+            <div className={styles.accordionCard}>
+              <StepsAccordion steps={STEPS} />
+            </div>
           </div>
         </section>
 
         <section className={styles.cta} aria-labelledby="ecommerce-cta-heading">
-          <Reveal className={styles.ctaCard}>
-            <div className={styles.ctaCopy}>
+          <div className={styles.ctaCard}>
+            <Reveal className={styles.ctaCopy}>
               <h2 id="ecommerce-cta-heading" className={styles.ctaTitle}>
                 حلول تناسب نموذج تجارتك
               </h2>
@@ -236,21 +222,11 @@ export default function EcommercePage() {
                 سواء كنت تطلق متجرًا جديدًا أو تبني سوقًا متعدد البائعين، نطوّر المنصة وفق
                 احتياجات التشغيل والتوسع.
               </p>
-              <SectorButton className={styles.ctaButton}>
-                استكشف حلول التجارة الإلكترونية
-                <ArrowIcon />
-              </SectorButton>
-            </div>
-            <div className={styles.ctaMedia}>
-              <Image
-                className={styles.ctaImage}
-                src="/images/ecommerce/service-marketplaces-v2.jpg"
-                alt=""
-                fill
-                sizes="(max-width: 1024px) 90vw, 460px"
-              />
-            </div>
-          </Reveal>
+            </Reveal>
+            <Reveal className={styles.ctaForm} delay={80}>
+              <ServiceRequestForm id="ecommerce-request" title="بيانات الطلب" form="ecommerce" path="business" />
+            </Reveal>
+          </div>
         </section>
       </main>
       <Footer />

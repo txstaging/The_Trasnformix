@@ -1,26 +1,16 @@
 import type { Metadata } from "next";
-import { academies, SectionIntro } from "@/components/academies/AcademiesKit";
-import { AcademyAction } from "@/components/academies/AcademyAction";
-import { AcademyFaq } from "@/components/academies/AcademyFaq";
-import {
-  CreativeIntro,
-  CreativeNav,
-  creativePage,
-  ProcessCards,
-  SectorBanner,
-  SectorStory,
-} from "@/components/creative/CreativeKit";
-import { EngagementGrid, GoalCards, PlatformsLayout } from "@/components/creative/media-buying/MediaParts";
 import Image from "next/image";
-import { ServiceAction } from "@/components/services/ServiceAction";
+import { CreativeNav, creativePage, SectorBanner } from "@/components/creative/CreativeKit";
 import styles from "@/components/creative/media-buying/MediaBuying.module.css";
-import { Reveal } from "@/components/ui/Reveal";
-import { ServiceRequestForm } from "@/components/services/ServiceRequestForm";
+import { RequestSection } from "@/components/creative/redesign/RequestClosing";
+import { FaqAccordion } from "@/components/impact/FaqAccordion";
+import { StepsAccordion } from "@/components/impact/StepsAccordion";
 import { Footer } from "@/components/sections/Footer";
 import { Navbar } from "@/components/sections/Navbar";
+import { ServiceAction } from "@/components/services/ServiceAction";
+import { Reveal } from "@/components/ui/Reveal";
 import flow from "@/components/ui/SectionFlow.module.css";
 import { tajawal } from "@/lib/fonts";
-import { sector } from "@/components/sectors/SectorKit";
 import page from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -29,10 +19,10 @@ export const metadata: Metadata = {
     "سواء كانت شركتك تطلق منتجًا جديدًا، أو تسعى إلى زيادة المبيعات، أو تستهدف عملاء في سوق جديد، نساعدك على اختيار المنصات المناسبة وإدارة ميزانيتك الإعلانية وفق أهداف واضحة ومؤشرات قابلة للقياس.",
 };
 
-const IMG = "/images/creative/media-buying";
+const IMG = "/images/creative/media-buying/v2";
 const ICON = "/icons/creative";
 
-/* Figma 4989:9383, in reading order. */
+/* Figma 5307:44978, in reading order. */
 const PLATFORMS = [
   {
     icon: `${ICON}/media-globe-22.svg`,
@@ -71,41 +61,41 @@ const PLATFORMS = [
   },
 ] as const;
 
-/* Figma 4973:8630 (the items of the sticky list 4974:8970). */
+/* Figma 5307:44964 — the seven service cards. */
 const CAPABILITIES = [
   {
     title: "استراتيجية الإعلان وتخطيط الميزانية",
-    image: `${IMG}/capability-1.jpg`,
+    image: `${IMG}/service-1.png`,
     text: "نحدد معك هدف الحملة والجمهور والسوق والميزانية، ثم نضع خطة توضح القنوات المقترحة، والرسائل الإعلانية، وتوزيع الإنفاق، ومؤشرات نجاح قابلة للمتابعة.",
   },
   {
     title: "إدارة إعلانات محركات البحث",
-    image: `${IMG}/capability-2.jpg`,
+    image: `${IMG}/service-2.png`,
     text: "نعد الحملات على جوجل ومحركات البحث الملائمة، بما يشمل دراسة عبارات البحث، وكتابة الإعلانات، وتنظيم المجموعات الإعلانية، وإدارة الإنفاق، وقياس الاستجابة.",
   },
   {
     title: "إدارة إعلانات وسائل التواصل",
-    image: `${IMG}/capability-3.jpg`,
+    image: `${IMG}/service-3.png`,
     text: "نجهز إعلانات إنستجرام وفيسبوك وتيك توك وسناب شات ولينكدإن وفق طبيعة جمهور كل منصة، ونختبر الرسائل والتصاميم، ونتابع الإنفاق والنتائج.",
   },
   {
     title: "حملات جذب العملاء المحتملين",
-    image: `${IMG}/capability-4.jpg`,
+    image: `${IMG}/service-4.png`,
     text: "نطور حملات ونماذج تواصل تساعد على جذب استفسارات مرتبطة بنشاطك، مع متابعة جودة الطلبات وتكلفتها وإمكانية تحويلها إلى فرص مبيعات، وليس عددها فقط.",
   },
   {
     title: "حملات إعادة الاستهداف",
-    image: `${IMG}/capability-5.jpg`,
+    image: `${IMG}/service-5.png`,
     text: "نواصل التواصل مع الجمهور الذي سبق أن تفاعل مع علامتك أو زار موقعك، عندما تتوافر بيانات صالحة وموافقات مناسبة، برسائل تتوافق مع مرحلة اهتمامه.",
   },
   {
     title: "تحسين الإعلانات والتحويلات",
-    image: `${IMG}/capability-6.jpg`,
+    image: `${IMG}/service-6.png`,
     text: "نراجع الاستهداف والإعلانات والميزانيات وصفحات الوصول. نوضح ما نجح، وما يحتاج إلى تغيير، وكيف يمكن توجيه الإنفاق على أساس النتائج الفعلية.",
   },
   {
     title: "تحليلات الأداء والتقارير",
-    image: `${IMG}/capability-7.jpg`,
+    image: `${IMG}/service-7.png`,
     text: "نقدم تقارير واضحة عن الإنفاق والوصول والطلبات والتحويلات ومؤشرات العائد عند إمكان قياسها بدقة، مع توصيات عملية للمرحلة التالية.",
   },
 ] as const;
@@ -139,27 +129,31 @@ const GOALS = [
   },
 ] as const;
 
-/* Figma 4973:8647. */
+/* Figma 5311:5643 — each step has its own photo. */
 const STEPS = [
   {
     icon: { src: `${ICON}/media-users-26.svg`, size: 26 },
     title: "الفهم والتخطيط",
     text: "نتعرف على نشاطك، وجمهورك، وميزانيتك، وحساباتك الحالية، والنتائج التي تريد قياسها.",
+    image: `${IMG}/step-1.jpg`,
   },
   {
     icon: { src: `${ICON}/media-megaphone-26.svg`, size: 26 },
     title: "التجهيز والإطلاق",
     text: "نحدد القنوات والرسائل، ونعد الإعلانات والاستهداف وأدوات القياس، ونراجع جاهزية الحسابات وصفحات الوصول.",
+    image: `${IMG}/step-2.jpg`,
   },
   {
     icon: { src: `${ICON}/media-trending-26.svg`, size: 26 },
     title: "المتابعة والتحسين",
     text: "نتابع الإنفاق والأداء، ونختبر التعديلات المناسبة على الرسائل والجمهور والميزانية.",
+    image: `${IMG}/step-3.jpg`,
   },
   {
     icon: { src: `${ICON}/media-chart-26.svg`, size: 26 },
     title: "التقارير والقرارات",
     text: "نشاركك النتائج وما تعنيه، والإجراءات التي نُفذت، والفرص المقترحة للفترة التالية.",
+    image: `${IMG}/step-4.jpg`,
   },
 ] as const;
 
@@ -169,29 +163,21 @@ const ENGAGEMENTS = [
     icon: `${ICON}/media-calendar-check-24.svg`,
     title: "حملة محددة",
     text: "تخطيط وتنفيذ ومتابعة حملة مرتبطة بهدف أو فترة زمنية محددة.",
-    image: `${IMG}/banner.jpg`,
-    alt: "مختص يتابع لوحات بيانات حملة إعلانية على شاشة",
   },
   {
     icon: `${ICON}/media-calendar-24.svg`,
     title: "إدارة شهرية",
     text: "إدارة مستمرة للحملات ومراجعة الميزانيات وتحسين الأداء والتقارير.",
-    image: `${IMG}/monthly.jpg`,
-    alt: "زميلان يراجعان عملًا على جهاز محمول",
   },
   {
     icon: `${ICON}/media-shield-check-24.svg`,
     title: "مراجعة الحسابات والاستشارات",
     text: "تقييم الحملات الحالية وتقديم خطة للتحسين، مع أو دون تولي التنفيذ.",
-    image: `${IMG}/audit.jpg`,
-    alt: "يدان على لوحة مفاتيح أمام لوحة تحليلات الإعلانات",
   },
   {
     icon: `${ICON}/media-layers-24.svg`,
     title: "برنامج تسويقي متكامل",
     text: "ربط إدارة الإعلان بإنتاج المحتوى والتصميم والتحليلات وفق اتفاق واضح.",
-    image: `${IMG}/program.jpg`,
-    alt: "فريق تسويق يناقش خطة حول طاولة",
   },
 ] as const;
 
@@ -237,18 +223,23 @@ const QUESTIONS = [
 
 const REQUEST = "media-request";
 
-/** Figma 4973:8579 — إدارة الحملات الإعلانية والتسويق بالأداء (Media Buying). */
+/** The V2 button's arrow, white on the blue pill. */
+function Arrow() {
+  return <Image src="/images/ecommerce/icon-arrow-light.svg" alt="" width={20} height={20} />;
+}
+
+/** Figma 5307:44959 — إدارة الحملات الإعلانية والتسويق بالأداء (Media Buying). */
 export default function MediaBuyingPage() {
   return (
     <>
       <Navbar variant="slim" />
-      <main className={`${flow.flow} ${creativePage} ${tajawal.variable}`}>
+      <main className={`${flow.flow} ${creativePage} ${tajawal.variable} ${page.main}`}>
         <CreativeNav current="marketing" />
 
         <SectorBanner
           id="media-banner-heading"
-          className={styles.banner}
-          image={`${IMG}/banner.jpg`}
+          className={`${styles.banner} ${page.banner}`}
+          image={`${IMG}/banner.png`}
           focus="30% 30%"
           title="إدارة الحملات الإعلانية والتسويق بالأداء"
           text={
@@ -263,92 +254,156 @@ export default function MediaBuyingPage() {
               </p>
             </>
           }
-          actions={[
-            { label: "ناقش حملتك الإعلانية", tone: "inverse" },
-            { label: "اطلب مراجعة حساباتك الإعلانية", tone: "outlineInverse" },
-          ]}
+          actions={[{ label: "ناقش حملتك الإعلانية", tone: "inverse" }]}
         />
 
-        <section className={academies.section} aria-labelledby="media-capabilities-heading">
-          <CreativeIntro id="media-capabilities-heading" title="قدراتنا في إدارة الحملات" />
-          <ul className={page.cards}>
-            {CAPABILITIES.map((item) => (
-              <li key={item.title} className={page.card}>
-                <div className={page.cardCopy}>
-                  <h3 className={page.cardTitle}>{item.title}</h3>
-                  <p className={page.cardText}>{item.text}</p>
-                  <ServiceAction className={page.cardAction}>تعرّف على الخدمة</ServiceAction>
-                </div>
-                <div className={page.cardMedia}>
-                  <Image className={page.cardImage} src={item.image} alt="" fill sizes="(max-width: 1024px) 100vw, 620px" />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section id="platforms" className={`${academies.section} ${styles.grey}`} aria-labelledby="media-platforms-heading">
-          <CreativeIntro
-            id="media-platforms-heading"
-            title="المنصات الإعلانية التي نعمل من خلالها"
-            text="لكل منصة جمهورها وطبيعة استخدامها. نحدد القنوات وفق المنتج والسوق والميزانية وهدف الحملة، وقد نوصي بمنصة واحدة أو بخطة متعددة القنوات."
-          />
-          <PlatformsLayout platforms={PLATFORMS} image={`${IMG}/banner.jpg`} alt="مختص يتابع لوحات بيانات الحملات الإعلانية على شاشة" />
-        </section>
-
-        <section className={academies.section} aria-labelledby="media-goals-heading">
-          <CreativeIntro id="media-goals-heading" title="حملات تناسب ما تريد تحقيقه" />
-          <GoalCards goals={GOALS} />
-        </section>
-
-        <section className={`${academies.section} ${styles.grey}`} aria-labelledby="media-approach-heading">
-          <CreativeIntro id="media-approach-heading" title="كيف ندير حملتك؟" blue />
-          <ProcessCards steps={STEPS} />
-        </section>
-
-        <SectorStory
-          story={{
-            id: "media-integrated",
-            title: "الإبداع والتصميم والبيانات في خدمة إعلانك",
-            paragraphs: [
-              "قد تحتاج حملتك إلى أكثر من إدارة الحسابات الإعلانية. لذلك يمكن الاستفادة من قدرات ترانسفورمكس في تصميم الإعلانات وإنتاج الفيديو، وتطوير هوية الرسائل، وتحسين صفحات الوصول، وتهيئة التحليلات، وربط طلبات العملاء بأنظمة المتابعة. تُحدد هذه الخدمات ضمن نطاق التعاون، ولا تُعد إضافات مشمولة تلقائيًا في إدارة الإعلانات.",
-            ],
-            photo: {
-              src: `${IMG}/creative.jpg`,
-              alt: "فريق تصوير يسجل مقابلة في استوديو بإطلالة على المدينة",
-              height: 400,
-              shade: 0,
-            },
-            far: true,
-          }}
-        />
-
-        <section className={`${academies.section} ${sector.tinted}`} aria-labelledby="media-engagement-heading">
-          <CreativeIntro id="media-engagement-heading" title="طرق التعاون" />
-          <EngagementGrid items={ENGAGEMENTS} />
-        </section>
-
-        <section className={academies.section} aria-labelledby="media-faq-heading">
-          <SectionIntro id="media-faq-heading" title="الأسئلة الشائعة" start />
-          <AcademyFaq items={QUESTIONS} />
-        </section>
-
-        <section className={`${academies.section} ${academies.closing}`} aria-labelledby="media-request-heading">
-          <Reveal className={styles.request}>
-            <div className={styles.requestCopy}>
-              <h2 id="media-request-heading" className={styles.requestTitle}>
-                لنخطط لحملتك القادمة
+        <section className={`${page.section} ${page.tight}`} aria-labelledby="media-capabilities-heading">
+          <div className={`${page.inner} ${page.tightGap}`}>
+            <Reveal className={page.intro}>
+              <h2 id="media-capabilities-heading" className={page.title}>
+                قدراتنا في إدارة الحملات
               </h2>
-              <p className={styles.requestText}>
-                أخبرنا بطبيعة نشاطك، وما تريد تحقيقه، والمنصات التي تستخدمها، والميزانية التقريبية. سنناقش معك نطاق الإدارة والقنوات والقدرات الإبداعية التي يحتاجها مشروعك.
-              </p>
-              <div className={styles.requestActions}>
-                <AcademyAction action={{ label: "اطلب مراجعة حساباتك الإعلانية" }} />
-              </div>
-            </div>
-            <ServiceRequestForm id={REQUEST} title="بيانات الطلب" form="mediaBuying" path="business" />
-          </Reveal>
+            </Reveal>
+            <ul className={page.cards}>
+              {CAPABILITIES.map((item) => (
+                <Reveal as="li" key={item.title} className={page.card}>
+                  <div className={page.cardCopy}>
+                    <h3 className={page.cardTitle}>{item.title}</h3>
+                    <p className={page.cardText}>{item.text}</p>
+                    <ServiceAction className={page.cardAction}>
+                      تعرّف على الخدمة
+                      <Arrow />
+                    </ServiceAction>
+                  </div>
+                  <div className={page.cardMedia}>
+                    <Image className={page.cover} src={item.image} alt="" fill sizes="(max-width: 1024px) 100vw, 600px" />
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
         </section>
+
+        <section id="platforms" className={page.section} aria-labelledby="media-platforms-heading">
+          <div className={page.inner}>
+            <Reveal className={page.intro}>
+              <h2 id="media-platforms-heading" className={`${page.title} ${page.titleDark}`}>
+                المنصات الإعلانية التي نعمل من خلالها
+              </h2>
+              <p className={page.lead}>
+                لكل منصة جمهورها وطبيعة استخدامها. نحدد القنوات وفق المنتج والسوق والميزانية وهدف الحملة، وقد نوصي بمنصة واحدة أو بخطة متعددة القنوات.
+              </p>
+            </Reveal>
+            <div className={page.platforms}>
+              <ul className={page.platformList}>
+                {PLATFORMS.map((platform, index) => (
+                  <Reveal as="li" key={platform.title} className={page.platform} delay={index * 40}>
+                    <span className={page.platformIcon}>
+                      <Image src={platform.icon} alt="" width={22} height={22} />
+                    </span>
+                    <div className={page.platformCopy}>
+                      <h3 className={page.platformTitle}>{platform.title}</h3>
+                      <p className={page.platformText}>{platform.text}</p>
+                    </div>
+                  </Reveal>
+                ))}
+              </ul>
+              <Reveal className={page.platformPhoto} delay={80}>
+                <Image className={page.cover} src={`${IMG}/platforms.png`} alt="" fill sizes="(max-width: 1024px) 90vw, 480px" />
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        <section className={page.section} aria-labelledby="media-goals-heading">
+          <div className={page.inner}>
+            <Reveal className={page.intro}>
+              <h2 id="media-goals-heading" className={`${page.title} ${page.titleDark}`}>
+                حملات تناسب ما تريد تحقيقه
+              </h2>
+            </Reveal>
+            <ul className={page.goals}>
+              {GOALS.map((goal, index) => (
+                <Reveal as="li" key={goal.title} className={page.goal} delay={(index % 3) * 80}>
+                  <span className={page.goalIcon}>
+                    <Image src={goal.icon.src} alt="" width={goal.icon.size} height={goal.icon.size} />
+                  </span>
+                  <h3 className={page.goalTitle}>{goal.title}</h3>
+                  <p className={page.goalText}>{goal.text}</p>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className={page.section} aria-labelledby="media-approach-heading">
+          <div className={page.inner}>
+            <Reveal className={page.intro}>
+              <h2 id="media-approach-heading" className={`${page.title} ${page.titleBlue}`}>
+                كيف ندير حملتك؟
+              </h2>
+            </Reveal>
+            <StepsAccordion steps={STEPS} />
+          </div>
+        </section>
+
+        <section className={page.integrated} aria-labelledby="media-integrated-heading">
+          <div className={page.inner}>
+            <div className={page.split}>
+              <Reveal className={page.splitCopy}>
+                <h2 id="media-integrated-heading" className={page.splitTitle}>
+                  الإبداع والتصميم والبيانات في خدمة إعلانك
+                </h2>
+                <p className={page.splitText}>
+                  قد تحتاج حملتك إلى أكثر من إدارة الحسابات الإعلانية. لذلك يمكن الاستفادة من قدرات ترانسفورمكس في تصميم الإعلانات وإنتاج الفيديو، وتطوير هوية الرسائل، وتحسين صفحات الوصول، وتهيئة التحليلات، وربط طلبات العملاء بأنظمة المتابعة. تُحدد هذه الخدمات ضمن نطاق التعاون، ولا تُعد إضافات مشمولة تلقائيًا في إدارة الإعلانات.
+                </p>
+              </Reveal>
+              <Reveal className={page.splitMedia} delay={80}>
+                <Image className={page.cover} src={`${IMG}/integrated.png`} alt="" fill sizes="(max-width: 1024px) 90vw, 540px" />
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        <section className={`${page.section} ${page.tight}`} aria-labelledby="media-engagement-heading">
+          <div className={page.inner}>
+            <Reveal className={page.intro}>
+              <h2 id="media-engagement-heading" className={page.title}>
+                طرق التعاون
+              </h2>
+            </Reveal>
+            <ul className={page.engagements}>
+              {ENGAGEMENTS.map((item, index) => (
+                <Reveal as="li" key={item.title} className={page.engagement} delay={(index % 2) * 80}>
+                  <div className={page.engagementHead}>
+                    <span className={page.engagementIcon}>
+                      <Image src={item.icon} alt="" width={22} height={22} />
+                    </span>
+                    <h3 className={page.engagementTitle}>{item.title}</h3>
+                  </div>
+                  <p className={page.engagementText}>{item.text}</p>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className={page.section} aria-labelledby="media-faq-heading">
+          <div className={page.inner}>
+            <Reveal as="h2" id="media-faq-heading" className={page.faqTitle}>
+              الأسئلة الشائعة
+            </Reveal>
+            <FaqAccordion items={QUESTIONS} />
+          </div>
+        </section>
+
+        <RequestSection
+          id="media-request-heading"
+          formId={REQUEST}
+          form="mediaBuying"
+          title="لنخطط لحملتك القادمة"
+          text="أخبرنا بطبيعة نشاطك، وما تريد تحقيقه، والمنصات التي تستخدمها، والميزانية التقريبية. سنناقش معك نطاق الإدارة والقنوات والقدرات الإبداعية التي يحتاجها مشروعك."
+        />
       </main>
       <Footer />
     </>

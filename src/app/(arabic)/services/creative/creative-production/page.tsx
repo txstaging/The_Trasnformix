@@ -1,21 +1,25 @@
 import type { Metadata } from "next";
-import { AcademyFaq } from "@/components/academies/AcademyFaq";
-import { ClosingCard, SectionIntro } from "@/components/academies/AcademiesKit";
+import { SectionIntro } from "@/components/academies/AcademiesKit";
 import { CreativeIntro, CreativeNav, creativePage, SectorBanner } from "@/components/creative/CreativeKit";
-import { StickyScrollReveal, type StickyItem } from "@/components/creative/StickyScrollReveal";
 import {
   CpSection,
   InfoCards,
-  ProcessSix,
   SplitLayout,
   Callout,
   cp,
   type Info,
 } from "@/components/creative/creative-production/CreativeProduction";
+import { RequestSection } from "@/components/creative/redesign/RequestClosing";
+import { ServiceCards } from "@/components/creative/redesign/ServiceCards";
+import { StepsAccordion } from "@/components/impact/StepsAccordion";
+import { FaqAccordion } from "@/components/impact/FaqAccordion";
 import { Footer } from "@/components/sections/Footer";
 import { Navbar } from "@/components/sections/Navbar";
+import { Reveal } from "@/components/ui/Reveal";
 import flow from "@/components/ui/SectionFlow.module.css";
 import { tajawal } from "@/lib/fonts";
+
+const IMAGES = "/images/creative/redesign";
 
 export const metadata: Metadata = {
   title: "التصميم الإبداعي والإنتاج الإعلامي | Transformix",
@@ -59,8 +63,7 @@ const FORMS: readonly Info[] = [
   },
 ];
 
-/* Figma 4850:8020, the nine items of its sticky scroll reveal; the artboard
-   gives the card one photo for all of them. */
+/* Figma 5307:44785: nine service cards, each with its own photo. */
 const CAPABILITIES_RAW = [
   {
     title: "إنتاج الفيديو والأفلام الرقمية",
@@ -101,20 +104,20 @@ const CAPABILITIES_RAW = [
 ] as const;
 
 const CAPABILITY_IMAGES = [
-  "cap-1.png",
-  "cap-2.jpg",
-  "cap-3.png",
-  "cap-4.jpg",
-  "cap-5.png",
-  "cap-6.png",
-  "cap-7.jpg",
-  "cap-8.jpg",
-  "cap-9.png",
+  "6d787.jpg",
+  "a87a5.jpg",
+  "3182b.jpg",
+  "9f934.jpg",
+  "b2129.jpg",
+  "be6df.jpg",
+  "1dc84.jpg",
+  "462ed.jpg",
+  "61828.jpg",
 ] as const;
 
-const CAPABILITIES: readonly StickyItem[] = CAPABILITIES_RAW.map((item, i) => ({
+const CAPABILITIES = CAPABILITIES_RAW.map((item, i) => ({
   ...item,
-  image: `/images/creative/creative-production/${CAPABILITY_IMAGES[i]}`,
+  image: `${IMAGES}/${CAPABILITY_IMAGES[i]}`,
 }));
 
 /* Figma 4851:7509, in reading order. */
@@ -151,38 +154,15 @@ const SECTORS: readonly Info[] = [
   },
 ];
 
-/* Figma 4850:8103, steps 01 to 06. */
+/* Figma 5311:5056 (V2/Steps Accordion — Creative production): six steps, 01 at
+   the start edge, each with its own photo. */
 const STEPS = [
-  {
-    icon: { src: icon("media-users-26"), size: 26 },
-    title: "الهدف والجمهور",
-    text: "موجز العمل وقنوات الاستخدام والمخرجات",
-  },
-  {
-    icon: { src: icon("lightbulb"), size: 26 },
-    title: "الفكرة والمعالجة",
-    text: "سيناريو واتجاه فني ومراجع",
-  },
-  {
-    icon: { src: icon("sparkles"), size: 26 },
-    title: "الإنتاج",
-    text: "تصميم وتصوير وتحريك ومونتاج",
-  },
-  {
-    icon: { src: icon("ux-shield-check"), size: 26 },
-    title: "المراجعة",
-    text: "دقة وحقوق وجودة وملاحظات",
-  },
-  {
-    icon: { src: icon("cp-truck"), size: 26 },
-    title: "التسليم",
-    text: "الصيغ واللغات والمقاسات المتفق عليها",
-  },
-  {
-    icon: { src: icon("cp-repeat"), size: 26 },
-    title: "إعادة الاستخدام",
-    text: "نسخ وقنوات إضافية عند الحاجة",
-  },
+  { title: "الهدف والجمهور", text: "موجز العمل وقنوات الاستخدام والمخرجات", image: `${IMAGES}/df08e.jpg` },
+  { title: "الفكرة والمعالجة", text: "سيناريو واتجاه فني ومراجع", image: `${IMAGES}/529f1.jpg` },
+  { title: "الإنتاج", text: "تصميم وتصوير وتحريك ومونتاج", image: `${IMAGES}/4a6bf.jpg` },
+  { title: "المراجعة", text: "دقة وحقوق وجودة وملاحظات", image: `${IMAGES}/e6fc2.jpg` },
+  { title: "التسليم", text: "الصيغ واللغات والمقاسات المتفق عليها", image: `${IMAGES}/fe0b6.jpg` },
+  { title: "إعادة الاستخدام", text: "نسخ وقنوات إضافية عند الحاجة", image: `${IMAGES}/063e9.jpg` },
 ] as const;
 
 /* Figma 4850:8118, in reading order. */
@@ -248,7 +228,7 @@ export default function CreativeProductionPage() {
         <SectorBanner
           id="cp-banner-heading"
           className={cp.banner}
-          image="/images/creative/creative-production/banner.jpg"
+          image={`${IMAGES}/c5f52.jpg`}
           title="التصميم الإبداعي والإنتاج الإعلامي"
           text={
             <p>
@@ -257,15 +237,12 @@ export default function CreativeProductionPage() {
               لا يكتشف الجمهور المعلومات بالطريقة نفسها؛ فالبعض يفضّل مشاهدة فيديو قصير، وآخر يتفاعل مع قصة مصورة أو شرح بصري، بينما يحتاج جمهور متخصص إلى عرض دقيق أو تجربة تفاعلية. المحتوى الفعّال يختار الوسيلة التي تناسب الرسالة والناس الذين يتلقونها. في مختبر الإبداع بترانسفورمكس، تتكامل الكتابة والتصميم والرسم والتصوير والتحريك والمونتاج مع تقنيات الإنتاج الرقمي لتقديم محتوى تجاري وتعليمي ومؤسسي ذي غرض واضح ومخرجات قابلة للاستخدام.
             </p>
           }
-          actions={[
-            { label: "ناقش مشروعك الإبداعي", tone: "inverse" },
-            { label: "استكشف الأعمال", href: "/works", tone: "outlineInverse" },
-          ]}
+          actions={[{ label: "ناقش مشروعك الإبداعي", tone: "inverse" }]}
         />
 
-        <CpSection compact labelledBy="cp-capabilities-heading">
+        <CpSection compact cards labelledBy="cp-capabilities-heading">
           <CreativeIntro id="cp-capabilities-heading" title="قدراتنا الإبداعية والإنتاجية" />
-          <StickyScrollReveal label="قدراتنا الإبداعية والإنتاجية" items={CAPABILITIES} />
+          <ServiceCards items={CAPABILITIES} />
         </CpSection>
 
         <CpSection band="subtle" labelledBy="cp-forms-heading">
@@ -297,9 +274,11 @@ export default function CreativeProductionPage() {
           <InfoCards items={SECTORS} columns={3} />
         </CpSection>
 
-        <CpSection labelledBy="cp-process-heading">
+        <CpSection snug labelledBy="cp-process-heading">
           <CreativeIntro id="cp-process-heading" title="كيف يُدار مشروعك الإبداعي؟" blue />
-          <ProcessSix steps={STEPS} />
+          <Reveal>
+            <StepsAccordion steps={STEPS} collapsed={140} />
+          </Reveal>
         </CpSection>
 
         <CpSection band="card" labelledBy="cp-engagement-heading">
@@ -307,19 +286,16 @@ export default function CreativeProductionPage() {
           <InfoCards items={ENGAGEMENTS} columns={4} />
         </CpSection>
 
-        <CpSection band="subtle" labelledBy="cp-faq-heading">
+        <CpSection labelledBy="cp-faq-heading">
           <SectionIntro id="cp-faq-heading" title="الأسئلة الشائعة" start />
-          <AcademyFaq items={FAQ} />
+          <FaqAccordion items={FAQ} />
         </CpSection>
 
-        <ClosingCard
+        <RequestSection
           id="cp-closing-heading"
+          formId="production-request"
           title="لننتج محتوى يليق بفكرتك"
           text="فيلم قصير، قصة مصورة، محتوى تعليمي، عرض بصري أو تجربة تفاعلية؛ نحدد المعالجة الإبداعية المناسبة لرسالتك وجمهورك والقنوات التي تستخدمها، ونقدم مخرجات واضحة يمكن اعتمادها وتسليمها."
-          actions={[
-            { label: "ناقش مشروعك الإبداعي" },
-            { label: "استكشف نماذج الإنتاج", href: "/works", tone: "outline" },
-          ]}
         />
       </main>
       <Footer />

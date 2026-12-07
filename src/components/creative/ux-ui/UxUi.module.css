@@ -10,6 +10,16 @@
   --banner-text-leading: 3.4rem;
 }
 
+/* The artboard's 600px banner, and the 100px sections of the new frame. */
+section.banner {
+  min-height: 60rem;
+}
+
+section.compact {
+  padding-block: 10rem;
+  gap: 4.8rem;
+}
+
 /* ---- Overview: the subtitle over the two paragraphs (4945:40247) ----------- */
 .subtitle {
   font-family: var(--heading-font, var(--tajawal));
@@ -22,6 +32,50 @@
 .valueLabel {
   font-weight: 700;
   color: var(--text-primary);
+}
+
+/* Figma 5307:44299: the copy on the start edge, a 580 x 532 photo beside it. */
+.overview {
+  display: flex;
+  align-items: center;
+  gap: 6.4rem;
+}
+
+.overviewCopy {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 3.2rem;
+  min-width: 0;
+}
+
+.overviewCopy .subtitle {
+  max-width: 51.4rem;
+}
+
+.overviewText p {
+  font-size: 2rem;
+  line-height: 3.8rem;
+  color: var(--text-primary);
+}
+
+.overviewMedia {
+  position: relative;
+  flex: 0 0 58rem;
+  height: 53.2rem;
+  overflow: hidden;
+  border-radius: 2.4rem;
+}
+
+.overviewImage {
+  object-fit: cover;
+}
+
+.overviewTint {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 42rem;
+  background: linear-gradient(180deg, rgba(11, 19, 36, 0) 30%, rgba(21, 55, 127, 0.75));
 }
 
 /* ---- Framework: smaller heading and lead over three cards (4845:7043) ------- */
@@ -148,43 +202,6 @@
   color: var(--text-secondary);
 }
 
-/* ---- Callout (V2/Callout 4845:7030): tint, with a 4px blue rule at the start - */
-.callout {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-  width: 100%;
-  padding: 2.8rem 3.2rem;
-  padding-inline-start: 5.2rem;
-  border-radius: 1.6rem;
-  background: var(--blue-light);
-}
-
-.callout::before {
-  content: "";
-  position: absolute;
-  inset-block: 2.8rem;
-  inset-inline-start: 2.4rem;
-  width: 0.4rem;
-  border-radius: 0.2rem;
-  background: var(--primary);
-}
-
-.calloutLabel {
-  font-family: var(--heading-font, var(--tajawal));
-  font-size: 2.2rem;
-  font-weight: 700;
-  line-height: 3.2rem;
-  color: var(--primary);
-}
-
-.calloutText {
-  font-size: 1.8rem;
-  line-height: 3.4rem;
-  color: var(--text-primary);
-}
-
 /* ---- Engagement: the cream band and its 2 x 2 cards (4846:7237) ------------- */
 .band {
   background: var(--bg-card);
@@ -198,8 +215,9 @@
 
 .engagement {
   display: flex;
-  gap: 2rem;
-  padding: 1.2rem;
+  gap: 2.4rem;
+  padding: 1.2rem 1.2rem 1.2rem 1.2rem;
+  padding-inline-start: 2.8rem;
   border: 0.1rem solid var(--line);
   border-radius: 2.4rem;
   background: var(--bg-main);
@@ -213,6 +231,12 @@
   min-width: 0;
   padding: 1.2rem 0 1.2rem 0;
   padding-inline-start: 1.2rem;
+}
+
+.engagementHead .numeral {
+  font-size: 5.6rem;
+  font-weight: 800;
+  line-height: 6.6rem;
 }
 
 .engagementIcon {
@@ -267,6 +291,18 @@
     font-size: 2.4rem;
     line-height: 3.6rem;
   }
+
+  .overview {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3.2rem;
+  }
+
+  .overviewMedia {
+    flex-basis: auto;
+    height: auto;
+    aspect-ratio: 580 / 532;
+  }
 }
 
 /* ---- Phone ----------------------------------------------------------------- */
@@ -287,7 +323,8 @@
   }
 
   .engagement {
-    flex-direction: column-reverse;
+    flex-direction: column;
+    padding: 1.2rem;
   }
 
   .engagementMedia {

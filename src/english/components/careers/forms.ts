@@ -3,7 +3,7 @@
    them from here and /api/careers validates against the same specs, so a
    field added here is shown, checked and forwarded everywhere. */
 
-export type FormId = "career" | "partner" | "community";
+export type FormId = "career" | "partner" | "community" | "sponsorship";
 
 export type Option = { value: string; label: string };
 
@@ -347,10 +347,87 @@ const community: FormSpec = {
   again: "Send another application",
 };
 
-export const FORMS: Record<FormId, FormSpec> = { career, partner, community };
+/* The technical-sponsorship request on /community/impact (Figma 5313:54403),
+   in reading order: the right column first. */
+const sponsorship: FormSpec = {
+  id: "sponsorship",
+  sections: [
+    {
+      fields: [
+        { name: "initiative", label: "Name of the association or initiative", kind: "text", required: true, autoComplete: "organization", placeholder: "Enter the organization's name" },
+        {
+          name: "type",
+          label: "Type of organization",
+          kind: "select",
+          required: true,
+          placeholder: "Select the type of organization",
+          options: [
+            { value: "nonprofit", label: "Non-profit association or organization" },
+            { value: "education", label: "Educational initiative" },
+            { value: "environment", label: "Environmental initiative" },
+            { value: "youth", label: "Youth initiative" },
+            { value: "community", label: "Community project" },
+          ],
+        },
+        {
+          name: "country",
+          label: "Country",
+          kind: "select",
+          required: true,
+          placeholder: "Choose a country",
+          options: [
+            { value: "sa", label: "Saudi Arabia" },
+            { value: "eg", label: "Egypt" },
+            { value: "ae", label: "United Arab Emirates" },
+            { value: "other-arab", label: "Another Arab country" },
+            { value: "other", label: "Another country" },
+          ],
+        },
+        { name: "city", label: "City", kind: "text", required: true, autoComplete: "address-level2", placeholder: "Enter the city" },
+        { name: "registration", label: "Registration or license number (optional)", kind: "text", placeholder: "If applicable" },
+        { name: "website", label: "Current website (optional)", kind: "url", placeholder: "Website link, if any" },
+        { name: "fullName", label: "Contact person's name", kind: "text", required: true, autoComplete: "name", placeholder: "Full name" },
+        { name: "email", label: "Email", kind: "email", required: true, autoComplete: "email", placeholder: "name@example.com" },
+        { name: "phone", label: "Phone number", kind: "tel", required: true, autoComplete: "tel", placeholder: "Phone number with country code" },
+        {
+          name: "support",
+          label: "Support needed",
+          kind: "select",
+          required: true,
+          placeholder: "Select the type of support",
+          options: [
+            { value: "mentoring", label: "Specialized technical mentoring" },
+            { value: "registration", label: "Registration and follow-up form" },
+            { value: "product-trial", label: "Trial of one of the company's products" },
+            { value: "learning-platform", label: "Learning platform" },
+            { value: "website", label: "Informational website" },
+            { value: "other", label: "Other support" },
+          ],
+        },
+        { name: "beneficiaries", label: "Expected number of beneficiaries (optional)", kind: "text", placeholder: "If data is available" },
+        { name: "profile", label: "Profile link or file (optional)", kind: "url", placeholder: "Add a link or upload a file" },
+        {
+          name: "description",
+          label: "Description of the initiative and its beneficiaries",
+          kind: "textarea",
+          required: true,
+          wide: true,
+          placeholder: "Describe the initiative, its services, its current stage and what it needs most",
+        },
+      ],
+    },
+  ],
+  consent: "I agree to the privacy policy and to the use of my data to review the request and contact me about it.",
+  submit: "Submit technical sponsorship request",
+  doneTitle: "Thank you for submitting your technical sponsorship request",
+  doneText: "We have received your request. It will go through an eligibility review, a technical assessment, a cost review and a management decision, and we may ask you for further clarification before a decision is made.",
+  again: "Send another application",
+};
+
+export const FORMS: Record<FormId, FormSpec> = { career, partner, community, sponsorship };
 
 export const isFormId = (value: unknown): value is FormId =>
-  value === "career" || value === "partner" || value === "community";
+  value === "career" || value === "partner" || value === "community" || value === "sponsorship";
 
 const LIMITS: Record<Field["kind"], number> = {
   text: 200,

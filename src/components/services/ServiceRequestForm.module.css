@@ -1,5 +1,6 @@
-/* A service page's request card (Figma 4473:9612): cream, 24px corners and
-   a 32px inset, the title over the fields and the send centred under them.
+/* A service page's request card (Figma 4473:9612, and the "Request form" of
+   the 2026-11 service frames, e.g. 5331:58501): cream, 24px corners and a
+   32px inset, the title over the fields and the send at the start edge.
    The fields come from careers/ApplicationForm.module.css (.soft). */
 .card {
   display: flex;
@@ -44,9 +45,10 @@
   text-align: center;
 }
 
+/* The frames set the send at the reading-start edge (the right, in RTL). */
 .actions {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
 }
 
 .submit {

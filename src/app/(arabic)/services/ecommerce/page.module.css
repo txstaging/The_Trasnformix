@@ -1,7 +1,7 @@
-/* Figma 5226:32488 — e-commerce and multi-vendor marketplaces: a photo banner,
-   an overview, five full-width service cards, the two business models, a
-   four-step accordion and a closing call. Everything is set in Noto Kufi
-   Arabic (V2 type styles). */
+/* Figma 5287:24711 — e-commerce and multi-vendor marketplaces: a photo banner,
+   five full-width service cards, the two business models, a four-step
+   accordion and a closing call with its request form. Everything is set in
+   Noto Kufi Arabic (V2 type styles). */
 .main {
   display: flex;
   flex-direction: column;
@@ -16,7 +16,6 @@
 
 .title,
 .heroTitle,
-.introTitle,
 .ctaTitle {
   font-size: 3.4rem;
   font-weight: 700;
@@ -29,7 +28,6 @@
   text-align: center;
 }
 
-.introTitle,
 .ctaTitle {
   color: var(--primary);
 }
@@ -52,7 +50,7 @@
   position: relative;
   display: flex;
   width: 100%;
-  min-height: 60rem;
+  min-height: 70rem;
   overflow: hidden;
   background: var(--primary);
   /* The copy keeps the artboard's 100px right margin, inside a centred 1440
@@ -127,49 +125,12 @@
 }
 
 .heroActions .heroButton:focus-visible,
-.ctaCard .ctaButton:focus-visible,
 .service .serviceButton:focus-visible {
   outline: 0.2rem solid var(--primary);
   outline-offset: 0.3rem;
 }
 
-/* ---- Overview (Figma 5226:32490) ------------------------------------------- */
-.intro {
-  display: flex;
-  align-items: center;
-  gap: 6.4rem;
-  width: 100%;
-  padding: 10rem;
-}
-
-.introCopy {
-  display: flex;
-  flex: 1 1 0;
-  flex-direction: column;
-  gap: 2rem;
-  min-width: 0;
-}
-
-.introText {
-  font-size: 2rem;
-  line-height: 3.8rem;
-  color: var(--text-secondary);
-}
-
-.introVisual {
-  position: relative;
-  flex-shrink: 0;
-  width: 54rem;
-  height: 38rem;
-  overflow: hidden;
-  border-radius: 2.4rem;
-}
-
-.introImage {
-  object-fit: cover;
-}
-
-/* ---- Services (Figma 5246:22297) ------------------------------------------- */
+/* ---- Services (Figma 5287:24719) ------------------------------------------- */
 .services {
   width: 100%;
   padding-block: 10rem;
@@ -189,7 +150,8 @@
   display: flex;
   align-items: center;
   gap: 4rem;
-  padding: 1.6rem;
+  min-height: 50.5rem;
+  padding: 6rem 1.6rem;
   border: 0.15rem solid #e5e7eb;
   border-radius: 2.4rem;
   background: var(--bg-main);
@@ -360,6 +322,16 @@
   margin-inline: auto;
 }
 
+/* The frame's accordion card (Figma 5287:24780): 1280 wide, a 24px inset, the
+   columns 1232 across. */
+.accordionCard {
+  width: calc(100% + 4rem);
+  margin: 4.8rem -2rem 0;
+  padding: 2.4rem;
+  border-radius: 2.4rem;
+  background: #fcfbfa;
+}
+
 .accordion {
   display: flex;
   flex-direction: column;
@@ -469,9 +441,8 @@
 }
 
 .accordionTitle {
-  font-size: 2.2rem;
-  font-weight: 700;
-  line-height: 3.2rem;
+  font-size: 1.7rem;
+  line-height: 1.5;
   color: var(--text-primary);
 }
 
@@ -486,8 +457,7 @@
 }
 
 .accordionActive .accordionTitle {
-  font-size: 2.8rem;
-  line-height: 4rem;
+  font-size: 2.2rem;
 }
 
 .accordionMedia {
@@ -526,7 +496,7 @@
   }
 }
 
-/* ---- Closing call (Figma 5226:32553) --------------------------------------- */
+/* ---- Closing call with its request form (Figma 5336:4999) ------------------ */
 .cta {
   width: 100%;
   padding: 10rem;
@@ -534,10 +504,13 @@
 
 .ctaCard {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 5.6rem;
+  width: 100%;
+  max-width: 124rem;
+  margin-inline: auto;
   padding: 5.6rem;
-  border: 0.1rem solid #fcfbfa;
+  border: 0.1rem solid #e5e7eb;
   border-radius: 2.4rem;
   background: #fcfbfa;
 }
@@ -557,32 +530,9 @@
   color: var(--text-secondary);
 }
 
-.ctaCard .ctaButton {
-  padding: 1.4rem 2.8rem;
-  border-radius: 2.4rem;
-  background: var(--primary);
-  font-size: 1.8rem;
-  font-weight: 600;
-  line-height: 2.4rem;
-  color: var(--text-inverse);
-  filter: none;
-}
-
-.ctaCard .ctaButton:hover {
-  background: var(--blue-dark);
-}
-
-.ctaMedia {
-  position: relative;
+.ctaForm {
   flex-shrink: 0;
-  width: 46rem;
-  height: 32rem;
-  overflow: hidden;
-  border-radius: 2.4rem;
-}
-
-.ctaImage {
-  object-fit: cover;
+  width: 67.6rem;
 }
 
 @media (max-width: 1024px) {
@@ -591,21 +541,8 @@
     padding: 14rem var(--gutter) 8rem;
   }
 
-  .intro,
   .cta {
     padding: 6.4rem var(--gutter);
-  }
-
-  .intro {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 3.2rem;
-  }
-
-  .introVisual {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 540 / 380;
   }
 
   .services,
@@ -617,6 +554,8 @@
     flex-direction: column-reverse;
     align-items: stretch;
     gap: 2.4rem;
+    min-height: 0;
+    padding: 1.6rem;
   }
 
   .serviceBody {
@@ -635,6 +574,11 @@
 
   .process {
     padding: 6.4rem var(--gutter);
+  }
+
+  .accordionCard {
+    width: 100%;
+    margin: 4.8rem 0 0;
   }
 
   .accordionColumns {
@@ -667,16 +611,14 @@
   }
 
   .ctaCard {
-    flex-direction: column-reverse;
+    flex-direction: column;
     align-items: stretch;
     gap: 3.2rem;
     padding: 2.4rem;
   }
 
-  .ctaMedia {
+  .ctaForm {
     width: 100%;
-    height: auto;
-    aspect-ratio: 460 / 320;
   }
 }
 
@@ -687,7 +629,6 @@
   }
 
   .title,
-  .introTitle,
   .ctaTitle {
     font-size: 2.6rem;
     line-height: 3.8rem;
@@ -699,7 +640,6 @@
   }
 
   .heroText,
-  .introText,
   .ctaText,
   .serviceText,
   .subtitle {
@@ -709,8 +649,7 @@
 
   .heroActions,
   .heroActions .heroButton,
-  .service .serviceButton,
-  .ctaCard .ctaButton {
+  .service .serviceButton {
     width: 100%;
     white-space: normal;
   }

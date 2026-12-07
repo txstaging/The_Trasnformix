@@ -1,31 +1,27 @@
 import type { Metadata } from "next";
-import { AcademyAction } from "@/components/academies/AcademyAction";
-import { AcademyFaq } from "@/components/academies/AcademyFaq";
-import { SectionIntro } from "@/components/academies/AcademiesKit";
-import {
-  CreativeIntro,
-  CreativeNav,
-  creativePage,
-  ProcessCards,
-  SectorBanner,
-} from "@/components/creative/CreativeKit";
-import {
-  Connected,
-  Engagement,
-  InfoCards,
-  RequestClosing,
-  SocialSection,
-  social,
-  type Info,
-  type Linked,
-  type Model,
-} from "@/components/creative/social-media/SocialMedia";
-import { SocialSticky, type SocialStickyItem } from "@/components/creative/social-media/SocialSticky";
+import Image from "next/image";
+import Link from "next/link";
+import { CreativeNav, creativePage, SectorBanner } from "@/components/creative/CreativeKit";
+import { PlatformTabs, type PlatformTab } from "@/components/creative/social-media/PlatformTabs";
+import { social } from "@/components/creative/social-media/SocialMedia";
+import { RequestSection } from "@/components/creative/redesign/RequestClosing";
+import v2 from "@/components/creative/social-media/SocialV2.module.css";
+import { FaqAccordion } from "@/components/impact/FaqAccordion";
+import { StepsAccordion } from "@/components/impact/StepsAccordion";
 import { Footer } from "@/components/sections/Footer";
 import { Navbar } from "@/components/sections/Navbar";
+import { ServiceAction } from "@/components/services/ServiceAction";
+import { Reveal } from "@/components/ui/Reveal";
 import flow from "@/components/ui/SectionFlow.module.css";
 import { tajawal } from "@/lib/fonts";
 import { creativeHref } from "@/lib/creativeNav";
+
+type Info = { icon: string; title: string; text: string };
+type Linked = Info;
+type Model = Info & { number: string };
+
+const IMG = "/images/creative/social-media/v2";
+const icon = (name: string) => `/icons/creative/${name}.svg`;
 
 export const metadata: Metadata = {
   title: "إدارة منصات التواصل الاجتماعي | Transformix",
@@ -33,86 +29,90 @@ export const metadata: Metadata = {
     "تساعدك ترانسفورمكس على إدارة حضور علامتك التجارية عبر منصات التواصل الاجتماعي، من تطوير استراتيجية المحتوى وإنتاج المواد الإبداعية إلى النشر وإدارة التفاعل وتحليل الأداء.",
 };
 
-const image = (name: string) => `/images/creative/social-media/${name}.jpg`;
-const icon = (name: string) => `/icons/creative/${name}.svg`;
-
-/* Figma 4984:9685, the seven variants, top to bottom. */
-const CAPABILITIES: readonly SocialStickyItem[] = [
+/* Figma 5307:45189 — the seven service cards. */
+const CAPABILITIES = [
   {
     title: "استراتيجية التواصل الاجتماعي",
-    paragraphs: [
-      "نساعدك على تحديد دور منصات التواصل في نشاطك التجاري، والجمهور الذي ترغب في الوصول إليه، والموضوعات التي تستحق اهتمامه.",
-      "تشمل الخدمة مراجعة الحسابات الحالية، ودراسة الجمهور والمنافسين، واختيار القنوات المناسبة، وتحديد أسلوب التواصل وأهداف المحتوى ومؤشرات الأداء.",
-      "والنتيجة خطة واضحة تساعد فريقك على إدارة المحتوى بصورة منظمة، بدل الاعتماد على منشورات متفرقة لا ترتبط بأهداف محددة.",
-    ],
-    image: image("strategy"),
+    text: "نساعدك على تحديد دور منصات التواصل في نشاطك التجاري، والجمهور الذي ترغب في الوصول إليه، والموضوعات التي تستحق اهتمامه.",
+    image: `${IMG}/card-1.jpg`,
   },
   {
     title: "تخطيط المحتوى وإدارته",
-    paragraphs: [
-      "نطور خطة محتوى تتناسب مع طبيعة نشاطك ومناسباتك التجارية والمنتجات والخدمات التي ترغب في إبرازها.",
-      "تشمل خدماتنا إعداد التقويم التحريري، واختيار الموضوعات، وكتابة المنشورات، وتحديد الصيغ المناسبة، وتنظيم مراحل المراجعة والاعتماد والنشر.",
-      "ويمكن تنسيق المحتوى مع فرق التسويق والمبيعات والعلاقات العامة داخل مؤسستك، بما يساعد على تقديم رسائل واضحة للجمهور.",
-    ],
-    image: image("planning"),
+    text: "نطور خطة محتوى تتناسب مع طبيعة نشاطك ومناسباتك التجارية والمنتجات والخدمات التي ترغب في إبرازها.",
+    image: `${IMG}/card-2.png`,
   },
   {
     title: "التصميم وإنتاج المحتوى",
-    paragraphs: [
-      "ننتج محتوى بصريًا وتحريريًا يناسب شخصية علامتك التجارية وطبيعة القنوات المستخدمة.",
-      "تشمل المخرجات التصاميم الإبداعية، والمنشورات، والقصص، والفيديوهات القصيرة، والريلز، والرسوم التوضيحية، والإنفوجرافيك، والمحتوى التفاعلي.",
-      "وللمشروعات التي تحتاج إلى إنتاج متخصص، يمكن الاستفادة من قدرات مختبر الإبداع في تطوير الفيديو والموشن جرافيك والوسائط المتعددة.",
-    ],
-    image: image("production"),
+    text: "ننتج محتوى بصريًا وتحريريًا يناسب شخصية علامتك التجارية وطبيعة القنوات المستخدمة.",
+    image: `${IMG}/card-3.png`,
   },
   {
     title: "إدارة الحسابات والنشر",
-    paragraphs: [
-      "نتولى تنظيم النشر وإدارة المحتوى على حساباتك وفق خطة متفق عليها، مع الحفاظ على هوية علامتك التجارية وطريقة تواصلها مع الجمهور.",
-      "نعمل بجدول واضح للمحتوى، ومراحل محددة للمراجعة والاعتماد، وصلاحيات مناسبة لإدارة الحسابات.",
-      "وتظل حسابات المؤسسة وملكيتها تحت سيطرتها، مع تنظيم صلاحيات الوصول بما يتناسب مع نطاق الخدمة.",
-    ],
-    image: image("publishing"),
+    text: "نتولى تنظيم النشر وإدارة المحتوى على حساباتك وفق خطة متفق عليها، مع الحفاظ على هوية علامتك التجارية وطريقة تواصلها مع الجمهور.",
+    image: `${IMG}/card-4.png`,
   },
   {
     title: "إدارة التفاعل والمجتمع الرقمي",
-    paragraphs: [
-      "تمثل التعليقات والرسائل والتفاعلات فرصة لفهم جمهورك والتواصل معه بصورة مباشرة.",
-      "نساعدك على إدارة هذه التفاعلات، وإعداد أسلوب مناسب للردود، وتنظيم متابعة الاستفسارات وتحويل الطلبات التجارية أو شكاوى العملاء إلى الفرق المسؤولة داخل مؤسستك.",
-      "وتُحدد أوقات المتابعة ونطاق الردود وآليات التصعيد ضمن اتفاق العمل، بما يضمن وضوح المسؤوليات.",
-    ],
-    image: image("community"),
+    text: "تمثل التعليقات والرسائل والتفاعلات فرصة لفهم جمهورك والتواصل معه بصورة مباشرة.",
+    image: `${IMG}/card-5.png`,
   },
   {
     title: "متابعة السمعة الرقمية وتحليل الجمهور",
-    paragraphs: [
-      "نتابع ما يُنشر عن علامتك التجارية والموضوعات المرتبطة بنشاطك، باستخدام المعلومات المتاحة وأدوات المتابعة المناسبة.",
-      "يساعد ذلك على التعرف على اهتمامات الجمهور، وفهم طبيعة التفاعل، ورصد الملاحظات المتكررة والموضوعات التي تستحق اهتمام المؤسسة.",
-      "ونستخدم هذه المعرفة لتطوير المحتوى وتحسين طريقة التواصل مع الجمهور.",
-    ],
-    image: image("reputation"),
+    text: "نتابع ما يُنشر عن علامتك التجارية والموضوعات المرتبطة بنشاطك، باستخدام المعلومات المتاحة وأدوات المتابعة المناسبة.",
+    image: `${IMG}/card-6.jpg`,
   },
   {
     title: "تحليل الأداء وتطوير المحتوى",
-    paragraphs: [
-      "لا يقتصر تقييم المحتوى على عدد الإعجابات أو المتابعين.",
-      "نراجع مؤشرات مثل الوصول والمشاهدات والتفاعل ونمو الجمهور والزيارات والطلبات القابلة للتتبع، بحسب أهداف الحسابات والبيانات المتاحة.",
-      "ونقدم تقارير تساعدك على معرفة المحتوى الذي يلقى اهتمام جمهورك، والموضوعات التي تحتاج إلى تطوير، والفرص التي يمكن الاستفادة منها في الفترات المقبلة.",
-    ],
-    image: image("analytics"),
+    text: "لا يقتصر تقييم المحتوى على عدد الإعجابات أو المتابعين.",
+    image: `${IMG}/card-7.png`,
   },
-];
+] as const;
 
-/* Figma 4977:9002, in reading order (the first sits on the right). */
-const PLATFORMS: readonly Info[] = [
-  { icon: icon("social-message"), title: "إنستجرام", text: "المحتوى البصري والريلز والقصص." },
-  { icon: "/icons/academies/users-sector.svg", title: "فيسبوك", text: "الصفحات والمحتوى والتفاعل المجتمعي." },
-  { icon: "/icons/academies/briefcase.svg", title: "لينكدإن", text: "الحضور المهني والمحتوى المؤسسي والتواصل بين الشركات." },
-  { icon: icon("social-tiktok"), title: "تيك توك", text: "الفيديوهات القصيرة والمحتوى الإبداعي." },
-  { icon: icon("social-megaphone"), title: "سناب شات", text: "القصص والمحتوى المرئي والتغطيات." },
-  { icon: icon("social-message"), title: "إكس", text: "الأخبار والتحديثات والتواصل المباشر." },
-  { icon: "/icons/academies/layers.svg", title: "يوتيوب", text: "محتوى الفيديو وإدارة القنوات." },
-];
+/* Figma 5074:10127 — the seven tabs, in reading order. */
+const PLATFORMS: readonly PlatformTab[] = [
+  {
+    title: "إنستجرام",
+    text: "المحتوى البصري والريلز والقصص.",
+    icon: "/images/sustainability/icon-heart.svg",
+    image: `${IMG}/platform-1.png`,
+  },
+  {
+    title: "فيسبوك",
+    text: "الصفحات والمحتوى والتفاعل المجتمعي.",
+    icon: "/images/sustainability/icon-users.svg",
+    image: `${IMG}/platform-2.jpg`,
+  },
+  {
+    title: "لينكدإن",
+    text: "الحضور المهني والمحتوى المؤسسي والتواصل بين الشركات.",
+    icon: "/images/sustainability/icon-briefcase.svg",
+    image: `${IMG}/platform-3.jpg`,
+  },
+  {
+    title: "تيك توك",
+    text: "الفيديوهات القصيرة والمحتوى الإبداعي.",
+    icon: "/icons/creative/sparkles.svg",
+    image: `${IMG}/platform-4.png`,
+  },
+  {
+    title: "سناب شات",
+    text: "القصص والمحتوى المرئي والتغطيات.",
+    icon: "/icons/creative/social-megaphone.svg",
+    image: `${IMG}/platform-5.png`,
+  },
+  {
+    title: "إكس",
+    text: "الأخبار والتحديثات والتواصل المباشر.",
+    icon: "/icons/creative/social-message.svg",
+    image: `${IMG}/platform-6.png`,
+  },
+  {
+    title: "يوتيوب",
+    text: "محتوى الفيديو وإدارة القنوات.",
+    icon: "/images/sustainability/icon-layers.svg",
+    image: `${IMG}/platform-7.png`,
+  },
+]
 
 /* Figma 4977:9020. */
 const INDUSTRIES: readonly Info[] = [
@@ -148,27 +148,27 @@ const INDUSTRIES: readonly Info[] = [
   },
 ];
 
-/* Figma 4977:9031, steps 01 to 04. */
+/* Figma 5311:5867 — each step has its own photo. */
 const STEPS = [
   {
-    icon: { src: icon("social-users-26"), size: 26 },
     title: "فهم علامتك التجارية",
     text: "نتعرف على نشاطك وجمهورك وأهدافك وحساباتك الحالية، ونراجع المحتوى المنشور وفرص تطويره.",
+    image: `${IMG}/step-1.jpg`,
   },
   {
-    icon: { src: icon("sparkles"), size: 26 },
     title: "التخطيط والإنتاج",
     text: "نضع استراتيجية المحتوى والتقويم التحريري، ونجهز النصوص والتصاميم والمواد المطلوبة وفق أولوياتك.",
+    image: `${IMG}/step-2.jpg`,
   },
   {
-    icon: { src: icon("social-calendar-check-26"), size: 26 },
     title: "المراجعة والنشر",
     text: "نقدم المحتوى للاعتماد، ثم ننشره وفق المواعيد المتفق عليها، مع تنظيم التفاعل والمتابعة حسب نطاق العمل.",
+    image: `${IMG}/step-3.jpg`,
   },
   {
-    icon: { src: icon("social-trending-26"), size: 26 },
     title: "التحليل والتطوير",
     text: "نراجع النتائج معك، ونوضح أداء المحتوى، ونستخدم البيانات والملاحظات لتحسين الخطة التالية.",
+    image: `${IMG}/step-4.jpg`,
   },
 ] as const;
 
@@ -208,32 +208,24 @@ const MODELS: readonly Model[] = [
     icon: icon("social-calendar-24"),
     title: "إدارة شهرية للحسابات",
     text: "خدمة مستمرة تشمل التخطيط والمحتوى والنشر والمتابعة والتقارير، وفق عدد الحسابات والمخرجات المتفق عليها.",
-    image: image("publishing"),
-    alt: "مديرة محتوى تصوّر منشورًا على هاتفها أمام حلقة إضاءة",
   },
   {
     number: "02",
     icon: icon("social-shield-check-24"),
     title: "استراتيجية ومراجعة الحسابات",
     text: "تقييم الحضور الحالي وتطوير استراتيجية المحتوى والقنوات، مع تقديم خطة يستطيع فريقك تنفيذها داخليًا.",
-    image: image("engagement-review"),
-    alt: "فريق يراجع تقرير أداء الحسابات حول طاولة اجتماعات",
   },
   {
     number: "03",
     icon: icon("social-sparkles-24"),
     title: "إنتاج المحتوى فقط",
     text: "إنتاج النصوص والتصاميم والفيديوهات المطلوبة، وتسليمها لفريقك لاستخدامها عبر حساباته.",
-    image: image("production"),
-    alt: "تصوير حوار مرئي داخل استوديو بكاميرا احترافية",
   },
   {
     number: "04",
     icon: icon("social-layers-24"),
     title: "إدارة تسويقية متكاملة",
     text: "الجمع بين إدارة الحسابات وخدمات المحتوى والإنتاج الإعلامي والخدمات التسويقية المكملة، ضمن نطاق عمل مشترك.",
-    image: image("engagement-integrated"),
-    alt: "فريق تسويق يناقش الخطة أمام شاشة",
   },
 ];
 
@@ -269,18 +261,31 @@ const FAQ = [
   },
 ] as const;
 
-/** Figma 4977:8988 — إدارة منصات التواصل الاجتماعي (desktop 1440). */
+
+/** The V2 button's arrow: white on blue, dark on an outline. */
+function Arrow({ dark = false }: { dark?: boolean }) {
+  return (
+    <Image
+      src={dark ? "/images/ecommerce/icon-arrow-dark.svg" : "/images/ecommerce/icon-arrow-light.svg"}
+      alt=""
+      width={20}
+      height={20}
+    />
+  );
+}
+
+/** Figma 5307:45184 — إدارة منصات التواصل الاجتماعي (desktop 1440). */
 export default function SocialMediaPage() {
   return (
     <>
       <Navbar variant="slim" />
-      <main className={`${flow.flow} ${creativePage} ${tajawal.variable}`}>
+      <main className={`${flow.flow} ${creativePage} ${tajawal.variable} ${v2.main}`}>
         <CreativeNav current="social" />
 
         <SectorBanner
           id="social-banner-heading"
           className={social.banner}
-          image="/images/creative/social-media/banner.jpg"
+          image={`${IMG}/banner.png`}
           focus="50% 0%"
           title="إدارة منصات التواصل الاجتماعي"
           text={
@@ -290,72 +295,164 @@ export default function SocialMediaPage() {
               تساعدك ترانسفورمكس على إدارة حضور علامتك التجارية عبر منصات التواصل الاجتماعي، من تطوير استراتيجية المحتوى وإنتاج المواد الإبداعية إلى النشر وإدارة التفاعل وتحليل الأداء. سواء كنت تطلق علامة جديدة، أو ترغب في تطوير حساباتك الحالية، أو تحتاج إلى فريق يدير التواصل مع جمهورك، نقدم خدمات تتناسب مع طبيعة أعمالك وأهدافك التسويقية. نجمع بين التخطيط والتحرير والتصميم وفهم سلوك الجمهور، لتقديم محتوى يعبر عن علامتك التجارية ويمنح عملاءك أسبابًا حقيقية للمتابعة والتفاعل.
             </p>
           }
-          actions={[
-            { label: "ناقش إدارة حساباتك", tone: "inverse" },
-            { label: "استكشف أعمالنا", href: "/works", tone: "outlineInverse" },
-          ]}
+          actions={[{ label: "ناقش إدارة حساباتك", tone: "inverse" }]}
         />
 
-        <SocialSection compact labelledBy="social-capabilities-heading">
-          <CreativeIntro id="social-capabilities-heading" title="خدمات إدارة منصات التواصل الاجتماعي" />
-          <SocialSticky label="خدمات إدارة منصات التواصل الاجتماعي" items={CAPABILITIES} />
-        </SocialSection>
-
-        <SocialSection labelledBy="social-platforms-heading">
-          <CreativeIntro
-            id="social-platforms-heading"
-            title="المنصات التي نديرها"
-            text="نساعدك على إدارة حساباتك على المنصات التي تناسب جمهورك وطبيعة نشاطك."
-          />
-          <InfoCards items={PLATFORMS} columns={4} />
-        </SocialSection>
-
-        <SocialSection labelledBy="social-industries-heading">
-          <CreativeIntro id="social-industries-heading" title="محتوى يناسب طبيعة أعمالك" />
-          <InfoCards items={INDUSTRIES} columns={3} />
-          <div className={social.sectionAction}>
-            <AcademyAction action={{ label: "استكشف القطاعات التي نخدمها", href: "/sectors", tone: "outline" }} />
+        <section className={`${v2.section} ${v2.tight}`} aria-labelledby="social-capabilities-heading">
+          <div className={`${v2.inner} ${v2.tightGap}`}>
+            <Reveal className={v2.intro}>
+              <h2 id="social-capabilities-heading" className={v2.title}>
+                خدمات إدارة منصات التواصل الاجتماعي
+              </h2>
+            </Reveal>
+            <ul className={v2.cards}>
+              {CAPABILITIES.map((item) => (
+                <Reveal as="li" key={item.title} className={v2.card}>
+                  <div className={v2.cardCopy}>
+                    <h3 className={v2.cardTitle}>{item.title}</h3>
+                    <p className={v2.cardText}>{item.text}</p>
+                    <ServiceAction className={v2.cardAction}>
+                      تعرّف على الخدمة
+                      <Arrow />
+                    </ServiceAction>
+                  </div>
+                  <div className={v2.cardMedia}>
+                    <Image className={v2.cover} src={item.image} alt="" fill sizes="(max-width: 1024px) 100vw, 600px" />
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
           </div>
-        </SocialSection>
-
-        <SocialSection band="subtle" labelledBy="social-approach-heading">
-          <CreativeIntro id="social-approach-heading" title="كيف نعمل معك؟" blue />
-          <ProcessCards steps={STEPS} />
-        </SocialSection>
-
-        <SocialSection labelledBy="social-connected-heading">
-          <Connected
-            id="social-connected-heading"
-            title="خدمات إبداعية وتسويقية متكاملة"
-            lead="يمكن أن تتكامل إدارة حسابات التواصل الاجتماعي مع خدمات أخرى تقدمها ترانسفورمكس، وفق احتياجات مشروعك."
-            items={CONNECTED}
-            image={image("connected")}
-            alt="مواد هوية بصرية مطبوعة تضم بطاقات وأظرفًا وعينات ألوان بدرجات الأزرق"
-            action={{ label: "استكشف خدمات الإبداع والتسويق الرقمي", href: creativeHref("overview") }}
-          />
-        </SocialSection>
-
-        <SocialSection band="card" labelledBy="social-models-heading">
-          <CreativeIntro id="social-models-heading" title="نماذج التعاون" />
-          <Engagement items={MODELS} />
-        </SocialSection>
-
-        <SocialSection labelledBy="social-faq-heading">
-          <SectionIntro id="social-faq-heading" title="الأسئلة الشائعة" start />
-          <AcademyFaq items={FAQ} />
-        </SocialSection>
-
-        <section className={social.closingSection} aria-labelledby="social-closing-heading">
-          <RequestClosing
-            id="social-closing-heading"
-            title="طوّر حضور علامتك التجارية"
-            paragraphs={[
-              "سواء كنت تبدأ حضورك على منصات التواصل الاجتماعي، أو تطور حسابات قائمة، أو تحتاج إلى فريق متخصص في إدارة المحتوى والتواصل مع الجمهور، نساعدك على تحديد الخدمات المناسبة لأعمالك.",
-              "شاركنا حساباتك الحالية وأهدافك، لنتعرف على احتياجاتك ونناقش نطاق التعاون المناسب.",
-            ]}
-            actionLabel="اطلب مراجعة حضورك الرقمي"
-          />
         </section>
+
+        <section className={v2.section} aria-labelledby="social-platforms-heading">
+          <div className={v2.inner}>
+            <Reveal className={v2.intro}>
+              <h2 id="social-platforms-heading" className={v2.title}>
+                المنصات التي نديرها
+              </h2>
+              <p className={v2.lead}>نساعدك على إدارة حساباتك على المنصات التي تناسب جمهورك وطبيعة نشاطك.</p>
+            </Reveal>
+            <Reveal delay={80}>
+              <PlatformTabs items={PLATFORMS} />
+            </Reveal>
+          </div>
+        </section>
+
+        <section className={`${v2.section} ${v2.industries}`} aria-labelledby="social-industries-heading">
+          <div className={v2.inner}>
+            <Reveal className={v2.intro}>
+              <h2 id="social-industries-heading" className={v2.title}>
+                محتوى يناسب طبيعة أعمالك
+              </h2>
+            </Reveal>
+            <ul className={v2.sectors}>
+              {INDUSTRIES.map((item, index) => (
+                <Reveal as="li" key={item.title} className={v2.sector} delay={(index % 3) * 80}>
+                  <span className={v2.tileIcon}>
+                    <Image src={item.icon} alt="" width={26} height={26} />
+                  </span>
+                  <h3 className={v2.sectorTitle}>{item.title}</h3>
+                  <p className={v2.sectorText}>{item.text}</p>
+                </Reveal>
+              ))}
+            </ul>
+            <Reveal className={v2.afterCards}>
+              <Link href="/sectors" className={v2.outlineAction}>
+                استكشف القطاعات التي نخدمها
+                <Arrow dark />
+              </Link>
+            </Reveal>
+          </div>
+        </section>
+
+        <section className={`${v2.section} ${v2.tight}`} aria-labelledby="social-approach-heading">
+          <div className={v2.inner}>
+            <Reveal className={v2.intro}>
+              <h2 id="social-approach-heading" className={`${v2.title} ${v2.titleBlue}`}>
+                كيف نعمل معك؟
+              </h2>
+            </Reveal>
+            <StepsAccordion steps={STEPS} />
+          </div>
+        </section>
+
+        <section className={`${v2.section} ${v2.tight}`} aria-labelledby="social-connected-heading">
+          <div className={v2.inner}>
+            <div className={v2.split}>
+              <Reveal className={v2.splitCopy}>
+                <h2 id="social-connected-heading" className={v2.splitTitle}>
+                  خدمات إبداعية وتسويقية متكاملة
+                </h2>
+                <p className={v2.splitText}>
+                  يمكن أن تتكامل إدارة حسابات التواصل الاجتماعي مع خدمات أخرى تقدمها ترانسفورمكس، وفق احتياجات مشروعك.
+                </p>
+                <ul className={v2.linked}>
+                  {CONNECTED.map((item) => (
+                    <li key={item.title} className={v2.linkedItem}>
+                      <span className={v2.linkedIcon}>
+                        <Image src={item.icon} alt="" width={20} height={20} />
+                      </span>
+                      <div className={v2.linkedCopy}>
+                        <h3 className={v2.linkedTitle}>{item.title}</h3>
+                        <p className={v2.linkedText}>{item.text}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <Link href={creativeHref("overview")} className={v2.primaryAction}>
+                  استكشف خدمات الإبداع والتسويق الرقمي
+                  <Arrow />
+                </Link>
+              </Reveal>
+              <Reveal className={v2.splitMedia} delay={80}>
+                <Image className={v2.cover} src={`${IMG}/connected.png`} alt="" fill sizes="(max-width: 1024px) 90vw, 540px" />
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        <section className={`${v2.section} ${v2.tight}`} aria-labelledby="social-models-heading">
+          <div className={v2.inner}>
+            <Reveal className={v2.intro}>
+              <h2 id="social-models-heading" className={v2.title}>
+                نماذج التعاون
+              </h2>
+            </Reveal>
+            <ul className={v2.engagements}>
+              {MODELS.map((item, index) => (
+                <Reveal as="li" key={item.title} className={v2.engagement} delay={(index % 2) * 80}>
+                  <div className={v2.engagementHead}>
+                    <span className={v2.engagementIcon}>
+                      <Image src={item.icon} alt="" width={22} height={22} />
+                    </span>
+                    <h3 className={v2.engagementTitle}>{item.title}</h3>
+                  </div>
+                  <p className={v2.engagementText}>{item.text}</p>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className={v2.section} aria-labelledby="social-faq-heading">
+          <div className={v2.inner}>
+            <Reveal as="h2" id="social-faq-heading" className={v2.faqTitle}>
+              الأسئلة الشائعة
+            </Reveal>
+            <FaqAccordion items={FAQ} />
+          </div>
+        </section>
+
+        <RequestSection
+          id="social-closing-heading"
+          formId="social-request"
+          title="طوّر حضور علامتك التجارية"
+          text={[
+            "سواء كنت تبدأ حضورك على منصات التواصل الاجتماعي، أو تطور حسابات قائمة، أو تحتاج إلى فريق متخصص في إدارة المحتوى والتواصل مع الجمهور، نساعدك على تحديد الخدمات المناسبة لأعمالك.",
+            "شاركنا حساباتك الحالية وأهدافك، لنتعرف على احتياجاتك ونناقش نطاق التعاون المناسب.",
+          ]}
+        />
       </main>
       <Footer />
     </>

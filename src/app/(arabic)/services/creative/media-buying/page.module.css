@@ -1,4 +1,73 @@
-/* Figma 5237:17493 — capability cards: copy on the right, photo on the left. */
+/* Figma 5307:44959 — إدارة الحملات الإعلانية والتسويق بالأداء: the V2 service
+   cards, the platforms list beside its photo, the goal cards, the steps
+   accordion, the integrated split, the engagement grid and the questions.
+   Rem = px / 10; every section keeps the artboard's 120px / 100px padding. */
+.main {
+  display: block;
+}
+
+.section {
+  width: 100%;
+  padding: 12rem 0;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 5.6rem;
+  width: 124rem;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* Capabilities and engagement sit on 100px, not 120px. */
+.tight {
+  padding-block: 10rem;
+}
+
+.tightGap {
+  gap: 4.8rem;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  text-align: center;
+}
+
+.title {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 5.6rem;
+  letter-spacing: -0.03rem;
+  color: var(--text-primary);
+}
+
+.titleDark {
+  color: #11295c;
+}
+
+.titleBlue {
+  color: #193d8a;
+}
+
+.lead {
+  font-size: 2rem;
+  line-height: 3.8rem;
+  color: var(--text-secondary);
+}
+
+/* ---- Banner: the artboard's copy runs 711px wide, 600px tall -------------- */
+@media (min-width: 1025px) {
+  section.banner {
+    min-height: 60rem;
+    padding-block: 4.9rem;
+  }
+}
+
+/* ---- Service cards (Figma 5307:44965) -------------------------------------- */
 .cards {
   display: flex;
   flex-direction: column;
@@ -10,88 +79,372 @@
 
 .card {
   display: flex;
-  align-items: stretch;
-  gap: 2.4rem;
-  padding: 1rem;
-  border: 0.1rem solid #e6f2fb;
+  align-items: center;
+  gap: 4rem;
+  min-height: 50.5rem;
+  padding: 6rem 1.6rem;
+  border: 0.15rem solid #e5e7eb;
   border-radius: 2.4rem;
-  background: var(--bg-card);
-  box-shadow:
-    0 0 0.2rem rgba(0, 0, 0, 0.12),
-    0 0.2rem 0.4rem rgba(0, 0, 0, 0.14);
+  background: var(--bg-main);
+  box-shadow: 0 0.8rem 1.2rem rgba(31, 64, 153, 0.08);
 }
 
 .cardCopy {
   display: flex;
-  flex: 1;
+  flex: 1 1 0;
   flex-direction: column;
   align-items: flex-start;
-  gap: 1.2rem;
+  gap: 1.4rem;
   min-width: 0;
-  padding: 2.4rem 3.5rem;
+  padding-inline: 2.4rem 0.8rem;
 }
 
 .cardTitle {
-  margin: 0;
-  font-size: 2.2rem;
+  font-size: 2.8rem;
   font-weight: 700;
-  line-height: 1.45;
+  line-height: 4rem;
+  color: var(--text-primary);
 }
 
 .cardText {
-  flex: 1;
-  margin: 0;
-  font-size: 1.6rem;
-  line-height: 1.9;
-}
-
-.cardAction {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1.2rem 2.8rem;
-  border: 0;
-  border-radius: 2.4rem;
-  background: var(--primary);
-  color: var(--text-inverse);
-  font: inherit;
-  font-size: 1.8rem;
-  font-weight: 600;
-  line-height: 1.35;
-  cursor: pointer;
-  transition: background-color var(--dur-fast) var(--ease-out);
-}
-
-.cardAction:hover {
-  background: var(--blue-dark);
+  font-size: 2rem;
+  line-height: 3.8rem;
+  color: var(--text-secondary);
 }
 
 .cardMedia {
   position: relative;
   flex-shrink: 0;
-  width: 52%;
-  min-height: 27rem;
+  width: 60rem;
+  height: 34rem;
   overflow: hidden;
   border-radius: 1.6rem;
 }
 
-.cardImage {
+.cover {
   object-fit: cover;
 }
 
+/* The V2 primary button: the arrow follows the label, on the left. */
+.main .cardAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.8rem;
+  padding: 1.4rem 2.8rem;
+  border: 0;
+  border-radius: 2.4rem;
+  background: var(--primary);
+  color: var(--text-inverse);
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 2.4rem;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.main .cardAction:hover {
+  background: var(--blue-dark);
+}
+
+/* ---- Platforms (Figma 5307:44976): the list, then a 480px photo ------------- */
+.platforms {
+  display: flex;
+  align-items: stretch;
+  gap: 6.4rem;
+}
+
+.platformList {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.platform {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.6rem;
+  padding-block: 1.8rem;
+  border-bottom: 0.1rem solid #e5e7eb;
+}
+
+.platform:last-child {
+  border-bottom: 0;
+}
+
+.platformIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 2.2rem;
+  background: var(--blue-light);
+}
+
+.platformCopy {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.platformTitle {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 3.2rem;
+  color: var(--text-primary);
+}
+
+.platformText {
+  font-size: 1.6rem;
+  line-height: 3rem;
+  color: var(--text-secondary);
+}
+
+.platformPhoto {
+  position: relative;
+  flex-shrink: 0;
+  width: 48rem;
+  overflow: hidden;
+  border-radius: 2.4rem;
+}
+
+/* ---- Goal cards (Figma 5307:45024): three, then two ------------------------- */
+.goals {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.goal {
+  grid-column: span 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.6rem;
+  padding: 3.2rem;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-card);
+}
+
+.goal:nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.goalIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.2rem;
+  height: 5.2rem;
+  border-radius: 1.6rem;
+  background: var(--blue-light);
+}
+
+.goalTitle {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 3.2rem;
+  color: var(--text-primary);
+}
+
+.goalText {
+  font-size: 1.6rem;
+  line-height: 3rem;
+  color: var(--text-secondary);
+}
+
+/* ---- Integrated split (Figma 5307:45094): the photo at the left ------------- */
+.integrated {
+  width: 100%;
+  padding: 10rem 0;
+}
+
+.split {
+  display: flex;
+  align-items: center;
+  gap: 6.4rem;
+}
+
+.splitCopy {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2.4rem;
+  min-width: 0;
+}
+
+.splitTitle {
+  font-size: 3.2rem;
+  font-weight: 700;
+  line-height: 4.8rem;
+  letter-spacing: -0.02rem;
+  color: var(--text-primary);
+}
+
+.splitText {
+  font-size: 2rem;
+  line-height: 3.8rem;
+  color: var(--text-primary);
+}
+
+.splitMedia {
+  position: relative;
+  flex-shrink: 0;
+  width: 54rem;
+  height: 40rem;
+  overflow: hidden;
+  border-radius: 2.4rem;
+}
+
+/* ---- Engagement grid (Figma 5307:45103) -------------------------------------- */
+.engagements {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.engagement {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 3.2rem;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-card);
+}
+
+.engagementHead {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.engagementIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 1.2rem;
+  background: var(--blue-light);
+}
+
+.engagementTitle {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.engagementText {
+  font-size: 1.8rem;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
+.faqTitle {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 5.6rem;
+  letter-spacing: -0.03rem;
+  color: var(--text-primary);
+}
+
 @media (max-width: 1024px) {
+  .section,
+  .tight {
+    padding: 6.4rem 0;
+  }
+
+  .integrated {
+    padding: 6.4rem 0;
+  }
+
   .card {
     flex-direction: column-reverse;
-    gap: 0.8rem;
+    align-items: stretch;
+    gap: 2.4rem;
+    min-height: 0;
+    padding: 1.6rem;
   }
 
   .cardCopy {
-    padding: 1.6rem;
+    padding: 0 0.8rem 0.8rem;
   }
 
   .cardMedia {
     width: 100%;
-    min-height: 0;
-    aspect-ratio: 16 / 10;
+    height: auto;
+    aspect-ratio: 600 / 340;
+  }
+
+  .platforms,
+  .split {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3.2rem;
+  }
+
+  .platformPhoto,
+  .splitMedia {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 540 / 400;
+  }
+
+  .goals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .goal,
+  .goal:nth-child(n + 4) {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .title,
+  .faqTitle {
+    font-size: 2.8rem;
+    line-height: 4rem;
+  }
+
+  .lead,
+  .cardText,
+  .splitText {
+    font-size: 1.6rem;
+    line-height: 3rem;
+  }
+
+  .cardTitle {
+    font-size: 2.2rem;
+    line-height: 3.2rem;
+  }
+
+  .goals,
+  .engagements {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .engagement,
+  .goal {
+    padding: 2.4rem;
   }
 }

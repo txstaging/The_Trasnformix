@@ -1,5 +1,4 @@
 import Image from "next/image";
-import type { ReactNode } from "react";
 import { IconTile, type Icon } from "@/components/academies/AcademiesKit";
 import { Reveal } from "@/components/ui/Reveal";
 import styles from "./UxUi.module.css";
@@ -57,16 +56,6 @@ export function ExperienceGrid({ items }: { items: readonly Experience[] }) {
   );
 }
 
-/** A tinted note with a brand-blue rule on its start edge (Figma V2/Callout). */
-export function Callout({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <aside className={styles.callout}>
-      <p className={styles.calloutLabel}>{label}</p>
-      <p className={styles.calloutText}>{children}</p>
-    </aside>
-  );
-}
-
 export type Engagement = { icon: string; title: string; text: string; image: string; alt: string };
 
 /** Four horizontal cards, two across: an outlined numeral and icon, the title
@@ -76,6 +65,9 @@ export function EngagementCards({ items }: { items: readonly Engagement[] }) {
     <ol className={styles.engagements}>
       {items.map((item, index) => (
         <Reveal as="li" key={item.title} className={styles.engagement} delay={(index % 2) * 80}>
+          <div className={styles.engagementMedia}>
+            <Image className={styles.engagementImage} src={item.image} alt={item.alt} fill sizes="(max-width: 640px) 100vw, 220px" />
+          </div>
           <div className={styles.engagementText}>
             <div className={styles.engagementHead}>
               <span className={styles.engagementIcon} aria-hidden>
@@ -87,9 +79,6 @@ export function EngagementCards({ items }: { items: readonly Engagement[] }) {
             </div>
             <h3 className={styles.engagementTitle}>{item.title}</h3>
             <p className={styles.engagementCopy}>{item.text}</p>
-          </div>
-          <div className={styles.engagementMedia}>
-            <Image className={styles.engagementImage} src={item.image} alt={item.alt} fill sizes="(max-width: 640px) 100vw, 220px" />
           </div>
         </Reveal>
       ))}

@@ -1,33 +1,28 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { AcademyAction } from "@/components/academies/AcademyAction";
-import { AcademyFaq } from "@/components/academies/AcademyFaq";
-import { SectionIntro } from "@/components/academies/AcademiesKit";
 import { BrandDeliverables } from "@/components/creative/brand/BrandDeliverables";
 import { brand, Touchpoints } from "@/components/creative/brand/BrandParts";
-import { ProcessFlow } from "@/components/creative/brand/ProcessFlow";
-import {
-  CreativeIntro,
-  CreativeNav,
-  creativePage,
-  SectorBanner,
-  WorkGrid,
-} from "@/components/creative/CreativeKit";
+import { RequestSection } from "@/components/creative/redesign/RequestClosing";
+import { StepsAccordion } from "@/components/impact/StepsAccordion";
+import { CreativeIntro, CreativeNav, creativePage, SectorBanner } from "@/components/creative/CreativeKit";
 import {
   Connected,
   InfoCards,
-  RequestClosing,
   SocialSection,
   social,
   type Info,
   type Linked,
 } from "@/components/creative/social-media/SocialMedia";
+import { FaqAccordion } from "@/components/impact/FaqAccordion";
 import { Footer } from "@/components/sections/Footer";
 import { Navbar } from "@/components/sections/Navbar";
+import { ServiceAction } from "@/components/services/ServiceAction";
 import { Reveal } from "@/components/ui/Reveal";
 import flow from "@/components/ui/SectionFlow.module.css";
 import { creativeHref } from "@/lib/creativeNav";
 import { tajawal } from "@/lib/fonts";
-import { ServiceCards } from "./ServiceCards";
+import page from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "استراتيجية العلامة التجارية والهوية | Transformix",
@@ -38,7 +33,7 @@ export const metadata: Metadata = {
 const image = (name: string) => `/images/creative/brand/${name}.jpg`;
 const icon = (name: string) => `/icons/creative/brand-${name}.svg`;
 
-/* Figma 5246:22396: six service cards, each with its own photo and a short
+/* Figma 5307:45399: six service cards, each with its own photo and a short
    note; every call to action opens the contact form. */
 const SERVICES = [
   {
@@ -67,7 +62,7 @@ const SERVICES = [
   },
 ].map((item, index) => ({
   ...item,
-  image: `/images/creative/brand/service-${index + 1}.jpg`,
+  image: `/images/creative/brand/v2/card-${index + 1}.${index === 3 || index === 4 ? "png" : "jpg"}`,
   actionLabel: "اخبرنا عن مشروعك",
 }));
 
@@ -125,32 +120,35 @@ const NOTES = [
   },
 ] as const;
 
-/* Figma 5036:9597, steps 01 to 05 from the right. */
+/* Figma 5311:6165, steps 01 to 05 from the right, each with its own photo. */
 const STEPS = [
   {
-    icon: { src: icon("step-users"), size: 26 },
     title: "البحث وفهم العلامة",
     text: "نبدأ بالتعرف على المؤسسة ونشاطها وجمهورها وأهدافها، ومراجعة العلامة الحالية إن وجدت، ودراسة العناصر التي تؤثر في موقعها التنافسي.",
+    image: `/images/creative/brand/v2/step-1.jpg`,
   },
   {
-    icon: { src: icon("step-chart"), size: 26 },
     title: "بناء التوجه الاستراتيجي",
     text: "نحدد موقع العلامة ورسائلها وشخصيتها وأولويات تطويرها، ونناقش الخيارات مع أصحاب القرار قبل الانتقال إلى التصميم.",
+    image: `/images/creative/brand/v2/step-2.jpg`,
   },
   {
-    icon: { src: icon("step-sparkles"), size: 26 },
     title: "التطوير الإبداعي",
     text: "نطور الاتجاهات البصرية واللفظية المناسبة، ونقدم نماذج توضح كيفية تطبيق العلامة عبر الاستخدامات المستهدفة.",
+    image: `/images/creative/brand/v2/step-3.jpg`,
   },
   {
-    icon: { src: icon("step-calendar"), size: 26 },
     title: "الاعتماد والتسليم",
     text: "نراجع المخرجات مع العميل، ونعتمد الهوية النهائية، ونجهز الملفات والأدلة والتطبيقات المتفق عليها ضمن نطاق المشروع.",
+    image: `/images/creative/brand/v2/step-4.jpg`,
   },
   {
-    icon: { src: icon("step-repeat"), size: 26 },
     title: "دعم التطبيق والتطوير",
     text: "يمكننا تقديم الدعم لتطبيق الهوية على القنوات الرقمية والمواد التسويقية، أو التعاون مع فرق المؤسسة وشركائها لتنفيذها.",
+    image: `/images/creative/brand/v2/step-5.jpg`,
+    /* The frame's fifth variant runs 543 tall, the picture at 254. */
+    height: 543,
+    imageTop: 254,
   },
 ] as const;
 
@@ -235,26 +233,49 @@ export default function BrandPage() {
   return (
     <>
       <Navbar variant="slim" />
-      <main className={`${flow.flow} ${creativePage} ${tajawal.variable}`}>
+      <main className={`${flow.flow} ${creativePage} ${tajawal.variable} ${page.main}`}>
         <CreativeNav current="brand" />
 
         <SectorBanner
           id="brand-banner-heading"
           className={brand.banner}
-          image={image("banner")}
+          image="/images/creative/brand/v2/banner.png"
           focus="50% 40%"
           title="استراتيجية العلامة التجارية والهوية"
           text="نساعد الشركات على بناء علامات تجارية تعبر عن هويتها وقيمتها، وتعزز قدرتها على التواصل مع عملائها والتميز في الأسواق التي تعمل بها. تجمع خدمات ترانسفورمكس بين أبحاث السوق والجمهور، واستراتيجية العلامة التجارية، والتصميم الإبداعي، لتطوير هويات متكاملة يمكن تطبيقها عبر القنوات الرقمية والمطبوعات والمنتجات ونقاط التواصل المختلفة. ونعمل مع العلامات الجديدة والقائمة، سواء كان الهدف تأسيس هوية من البداية، أو تطوير علامة حالية، أو إعادة تقديمها بما يتناسب مع توجهات المؤسسة وفرص نموها."
-          actions={[
-            { label: "استكشف قدراتنا", href: "#brand-capabilities", tone: "inverse" },
-            { label: "ناقش مشروع علامتك التجارية", tone: "outlineInverse" },
-          ]}
+          actions={[{ label: "ناقش مشروع علامتك التجارية", tone: "inverse" }]}
         />
 
-        <SocialSection id="brand-capabilities" labelledBy="brand-capabilities-heading">
-          <CreativeIntro id="brand-capabilities-heading" title="خدماتنا في العلامة التجارية" />
-          <ServiceCards items={SERVICES} label="خدماتنا في العلامة التجارية" />
-        </SocialSection>
+        <section
+          id="brand-capabilities"
+          className={`${page.section} ${page.tight}`}
+          aria-labelledby="brand-capabilities-heading"
+        >
+          <div className={`${page.inner} ${page.tightGap}`}>
+            <Reveal className={page.intro}>
+              <h2 id="brand-capabilities-heading" className={`${page.title} ${page.titleSmall}`}>
+                خدماتنا في العلامة التجارية
+              </h2>
+            </Reveal>
+            <ul className={page.cards} aria-label="خدماتنا في العلامة التجارية">
+              {SERVICES.map((item) => (
+                <Reveal as="li" key={item.title} className={page.card}>
+                  <div className={page.cardCopy}>
+                    <h3 className={page.cardTitle}>{item.title}</h3>
+                    <p className={page.cardText}>{item.text}</p>
+                    <ServiceAction className={page.cardAction}>
+                      {item.actionLabel}
+                      <Image src="/images/ecommerce/icon-arrow-light.svg" alt="" width={20} height={20} />
+                    </ServiceAction>
+                  </div>
+                  <div className={page.cardMedia}>
+                    <Image className={page.cover} src={item.image} alt="" fill sizes="(max-width: 1024px) 100vw, 600px" />
+                  </div>
+                </Reveal>
+              ))}
+            </ul>
+          </div>
+        </section>
 
         <SocialSection labelledBy="brand-industries-heading">
           <CreativeIntro id="brand-industries-heading" title="علامات تجارية تناسب طبيعة أعمالك" />
@@ -274,10 +295,16 @@ export default function BrandPage() {
           />
         </SocialSection>
 
-        <SocialSection labelledBy="brand-approach-heading">
-          <CreativeIntro id="brand-approach-heading" title="كيف نطوّر علامتك التجارية؟" dark />
-          <ProcessFlow steps={STEPS} label="مراحل تطوير العلامة التجارية" />
-        </SocialSection>
+        <section className={page.section} aria-labelledby="brand-approach-heading">
+          <div className={page.inner}>
+            <Reveal className={page.intro}>
+              <h2 id="brand-approach-heading" className={`${page.title} ${page.titleDark}`}>
+                كيف نطوّر علامتك التجارية؟
+              </h2>
+            </Reveal>
+            <StepsAccordion steps={STEPS} collapsed={150} />
+          </div>
+        </section>
 
         <SocialSection band="card" labelledBy="brand-deliverables-heading">
           <CreativeIntro
@@ -290,62 +317,10 @@ export default function BrandPage() {
               label="مخرجات مشروع العلامة التجارية"
               items={DELIVERABLES}
               image={image("deliverables")}
+              images={{ [DELIVERABLES.length - 1]: "/images/creative/brand/v2/deliverables-08.jpg" }}
               alt="فريق يراجع تقريرًا للميزانية الشهرية على حاسوب محمول حول طاولة اجتماعات"
             />
           </Reveal>
-        </SocialSection>
-
-        <SocialSection id="brand-works" labelledBy="brand-works-heading">
-          <CreativeIntro
-            id="brand-works-heading"
-            title="أعمالنا في بناء العلامات التجارية"
-            text={
-              <>
-                تعرف على نماذج من مشروعات تطوير الهوية والعلامات التجارية التي شاركت فيها ترانسفورمكس، واستكشف نطاق الأعمال والمخرجات الإبداعية لكل مشروع.
-                <br />
-                نعرض الأعمال المتاحة للنشر وفق التصاريح المعتمدة، مع توضيح مساهمتنا الفعلية في الاستراتيجية أو التصميم أو التطبيق.
-              </>
-            }
-            blue
-          />
-          <div className={social.sectionAction}>
-            <div className={social.actions}>
-              <AcademyAction action={{ label: "استكشف معرض أعمالنا", href: "/works" }} />
-              <AcademyAction action={{ label: "اقرأ دراسات الحالة", href: "/works", tone: "outline" }} />
-            </div>
-          </div>
-          <WorkGrid
-            items={[
-              {
-                title: "CHE ACADEMY",
-                href: "/works",
-                image: "/images/creative/works/che-academy.jpg",
-                alt: "موقع أكاديمية CHE معروضًا على جهاز لوحي",
-                height: 415,
-              },
-              {
-                title: "MY HORIZON",
-                href: "/works",
-                image: "/images/creative/works/my-horizon.jpg",
-                alt: "هوية أكاديمية ماي هورايزن للتنس والبادل",
-                height: 415,
-              },
-              {
-                title: "انتاج و صناعة الفديوهات",
-                href: "/works",
-                alt: "",
-                height: 394,
-                video: true,
-              },
-              {
-                title: "GUIDE",
-                href: "/works",
-                image: "/images/creative/works/guide.jpg",
-                alt: "منصة دليل للجولات السياحية على الحاسوب والجوال",
-                height: 394,
-              },
-            ]}
-          />
         </SocialSection>
 
         <SocialSection labelledBy="brand-related-heading">
@@ -360,25 +335,25 @@ export default function BrandPage() {
           />
         </SocialSection>
 
-        <SocialSection labelledBy="brand-faq-heading">
-          <SectionIntro id="brand-faq-heading" title="الأسئلة الشائعة" start />
-          <AcademyFaq items={FAQ} />
-        </SocialSection>
-
-        <section id="brand-request" className={social.closingSection} aria-labelledby="brand-closing-heading">
-          <RequestClosing
-            id="brand-closing-heading"
-            title="لنطوّر علامتك التجارية"
-            paragraphs={[
-              "سواء كنت تؤسس علامة جديدة، أو تطور هوية قائمة، أو تستعد لإطلاق منتج أو دخول سوق جديد، يمكننا مساعدتك في تحديد التوجه الاستراتيجي والإبداعي المناسب لأعمالك.",
-              "شاركنا طبيعة مشروعك والمرحلة التي وصلت إليها، وسنناقش معك نطاق الخدمات والمخرجات المناسبة.",
-            ]}
-            actionLabel="تواصل مع فريقنا"
-            actionTone="outline"
-            formId="brand-request-form"
-            formTitle="ناقش مشروع علامتك التجارية"
-          />
+        <section className={page.section} aria-labelledby="brand-faq-heading">
+          <div className={page.inner}>
+            <Reveal as="h2" id="brand-faq-heading" className={page.faqTitle}>
+              الأسئلة الشائعة
+            </Reveal>
+            <FaqAccordion items={FAQ} />
+          </div>
         </section>
+
+        <RequestSection
+          sectionId="brand-request"
+          id="brand-closing-heading"
+          formId="brand-request-form"
+          title="لنطوّر علامتك التجارية"
+          text={[
+            "سواء كنت تؤسس علامة جديدة، أو تطور هوية قائمة، أو تستعد لإطلاق منتج أو دخول سوق جديد، يمكننا مساعدتك في تحديد التوجه الاستراتيجي والإبداعي المناسب لأعمالك.",
+            "شاركنا طبيعة مشروعك والمرحلة التي وصلت إليها، وسنناقش معك نطاق الخدمات والمخرجات المناسبة.",
+          ]}
+        />
       </main>
       <Footer />
     </>

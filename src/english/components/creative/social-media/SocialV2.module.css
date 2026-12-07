@@ -1,0 +1,620 @@
+/* Figma 5307:45184 — إدارة منصات التواصل الاجتماعي: the V2 service cards, the
+   platform tabs, the sector cards, the steps accordion, the connected split,
+   the collaboration grid and the questions. Rem = px / 10. */
+.main {
+  display: block;
+}
+
+.section {
+  width: 100%;
+  padding: 12rem 0;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 5.6rem;
+  width: 124rem;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* Capabilities and engagement sit on 100px, not 120px. */
+.tight {
+  padding-block: 10rem;
+}
+
+.tightGap {
+  gap: 4.8rem;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  text-align: center;
+}
+
+.title {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 5.6rem;
+  letter-spacing: -0.03rem;
+  color: var(--text-primary);
+}
+
+.titleDark {
+  color: #11295c;
+}
+
+.titleBlue {
+  color: var(--primary);
+}
+
+.lead {
+  font-size: 2rem;
+  line-height: 3.8rem;
+  color: var(--text-secondary);
+}
+
+/* ---- Banner: the artboard's copy runs 711px wide, 600px tall -------------- */
+@media (min-width: 1025px) {
+  section.banner {
+    min-height: 60rem;
+    padding-block: 4.9rem;
+  }
+}
+
+/* ---- Service cards (Figma 5307:44965) -------------------------------------- */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  gap: 4rem;
+  min-height: 50.5rem;
+  padding: 6rem 1.6rem;
+  border: 0.15rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-main);
+  box-shadow: 0 0.8rem 1.2rem rgba(31, 64, 153, 0.08);
+}
+
+.cardCopy {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.4rem;
+  min-width: 0;
+  padding-inline: 2.4rem 0.8rem;
+}
+
+.cardTitle {
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 4rem;
+  color: var(--text-primary);
+}
+
+.cardText {
+  font-size: 2rem;
+  line-height: 3.8rem;
+  color: var(--text-secondary);
+}
+
+.cardMedia {
+  position: relative;
+  flex-shrink: 0;
+  width: 60rem;
+  height: 34rem;
+  overflow: hidden;
+  border-radius: 1.6rem;
+}
+
+.cover {
+  object-fit: cover;
+}
+
+/* The V2 primary button: the arrow follows the label, on the left. */
+.main .cardAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 0.8rem;
+  padding: 1.4rem 2.8rem;
+  border: 0;
+  border-radius: 2.4rem;
+  background: var(--primary);
+  color: var(--text-inverse);
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 2.4rem;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.main .cardAction:hover {
+  background: var(--blue-dark);
+}
+
+/* ---- Connected split (Figma 5307:45278): the photo at the left ---------------- */
+.split {
+  display: flex;
+  align-items: center;
+  gap: 6.4rem;
+}
+
+.splitCopy {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 2.4rem;
+  min-width: 0;
+}
+
+.splitTitle {
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 4.8rem;
+  letter-spacing: -0.02rem;
+  color: var(--text-primary);
+}
+
+.splitText {
+  font-size: 2rem;
+  line-height: 3.8rem;
+  color: var(--text-primary);
+}
+
+.splitMedia {
+  position: relative;
+  flex-shrink: 0;
+  width: 54rem;
+  height: 56rem;
+  overflow: hidden;
+  border-radius: 2.4rem;
+}
+
+/* ---- Engagement grid (Figma 5307:45103) -------------------------------------- */
+.engagements {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.engagement {
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+  padding: 3.2rem;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-card);
+}
+
+.engagementHead {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.engagementIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 1.2rem;
+  background: var(--blue-light);
+}
+
+.engagementTitle {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-primary);
+}
+
+.engagementText {
+  font-size: 1.8rem;
+  line-height: 1.9;
+  color: var(--text-secondary);
+}
+
+.faqTitle {
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 5.6rem;
+  letter-spacing: -0.03rem;
+  color: var(--text-primary);
+}
+
+@media (max-width: 1024px) {
+  .section,
+  .tight {
+    padding: 6.4rem 0;
+  }
+
+  .card {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 2.4rem;
+    min-height: 0;
+    padding: 1.6rem;
+  }
+
+  .cardCopy {
+    padding: 0 0.8rem 0.8rem;
+  }
+
+  .cardMedia {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 600 / 340;
+  }
+
+  .split {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 3.2rem;
+  }
+
+  .splitMedia {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 540 / 400;
+  }
+
+}
+
+@media (max-width: 640px) {
+  .title,
+  .faqTitle {
+    font-size: 2.8rem;
+    line-height: 4rem;
+  }
+
+  .lead,
+  .cardText,
+  .splitText {
+    font-size: 1.6rem;
+    line-height: 3rem;
+  }
+
+  .cardTitle {
+    font-size: 2.2rem;
+    line-height: 3.2rem;
+  }
+
+  .engagements,
+  .sectors {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .engagement,
+  .sector {
+    padding: 2.4rem;
+  }
+}
+
+/* ---- Platform tabs (Figma 5074:10127) ---------------------------------------- */
+.tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 3.2rem;
+  min-height: 58.8rem;
+  padding: 2.4rem;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-main);
+}
+
+.tabList {
+  display: flex;
+  flex-shrink: 0;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 56rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  width: 100%;
+  padding: 1.4rem 2rem 1.4rem 1.6rem;
+  border: 0;
+  border-radius: 1.6rem;
+  background: none;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.tab:hover {
+  background: #f3f5fa;
+}
+
+.tab:focus-visible {
+  outline: 0.2rem solid var(--primary);
+  outline-offset: 0.2rem;
+}
+
+.tabActive,
+.tabActive:hover {
+  background: var(--blue-light);
+}
+
+.tabIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 4.4rem;
+  height: 4.4rem;
+  border-radius: 2.2rem;
+  background: var(--blue-light);
+}
+
+.tabActive .tabIcon {
+  background: var(--primary);
+}
+
+.tabActive .tabIcon img {
+  filter: brightness(0) invert(1);
+}
+
+.tabLabel {
+  flex: 1 1 0;
+  min-width: 0;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 3.2rem;
+  color: var(--text-primary);
+  opacity: 0.85;
+}
+
+.tabActive .tabLabel {
+  color: var(--primary);
+  opacity: 1;
+}
+
+.tabArrow {
+  flex-shrink: 0;
+  opacity: 0;
+}
+
+.tabActive .tabArrow {
+  opacity: 1;
+}
+
+.preview {
+  position: relative;
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 1.2rem;
+  min-width: 0;
+  padding: 3.6rem;
+  overflow: hidden;
+  border-radius: 2.4rem;
+  color: var(--text-inverse);
+}
+
+.preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(21, 55, 127, 0) 35%, rgba(21, 55, 127, 0.92));
+}
+
+.previewBody {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+}
+
+.previewIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 2.8rem;
+  background: var(--bg-main);
+}
+
+.previewTitle {
+  font-size: 2.8rem;
+  font-weight: 700;
+  line-height: 4rem;
+}
+
+.previewText {
+  font-size: 2rem;
+  line-height: 3.8rem;
+}
+
+/* ---- Sector cards (Figma 5307:45205): three, then three --------------------- */
+.sectors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sector {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.6rem;
+  padding: 3.2rem;
+  border: 0.1rem solid #e5e7eb;
+  border-radius: 2.4rem;
+  background: var(--bg-card);
+}
+
+.tileIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 5.2rem;
+  height: 5.2rem;
+  border-radius: 1.6rem;
+  background: var(--blue-light);
+}
+
+.sectorTitle {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 3.2rem;
+  color: var(--text-primary);
+}
+
+.sectorText {
+  font-size: 1.6rem;
+  line-height: 3rem;
+  color: var(--text-secondary);
+}
+
+.afterCards {
+  display: flex;
+  justify-content: center;
+  padding-top: 1.2rem;
+}
+
+.outlineAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 1.4rem 2.8rem;
+  border: 0.15rem solid #cdd3de;
+  border-radius: 2.4rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 2.4rem;
+  color: var(--text-primary);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.outlineAction:hover {
+  background: var(--bg-card);
+}
+
+.industries {
+  padding-bottom: 7.7rem;
+}
+
+/* ---- Connected list (Figma 5307:45284) ---------------------------------------- */
+.linked {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linkedItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.4rem;
+  padding-block: 1.4rem;
+  border-bottom: 0.1rem solid var(--blue-light);
+}
+
+.linkedIcon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 2rem;
+  background: var(--blue-light);
+}
+
+.linkedCopy {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+}
+
+.linkedTitle {
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 3.2rem;
+  color: var(--text-primary);
+}
+
+.linkedText {
+  font-size: 1.6rem;
+  line-height: 3rem;
+  color: var(--text-secondary);
+}
+
+.primaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  align-self: flex-start;
+  margin-top: 1.2rem;
+  padding: 1.4rem 2.8rem;
+  border-radius: 2.4rem;
+  background: var(--primary);
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 2.4rem;
+  color: var(--text-inverse);
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.primaryAction:hover {
+  background: var(--blue-dark);
+}
+
+@media (max-width: 1024px) {
+  .tabs {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .tabList {
+    width: 100%;
+  }
+
+  .preview {
+    min-height: 36rem;
+  }
+
+  .sectors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
