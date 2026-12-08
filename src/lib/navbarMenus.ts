@@ -31,8 +31,9 @@ export type NavLink = {
 
 /** A run of links in one column under an optional bold, blue heading. */
 export type NavBlock = {
-  /** Without an `href` the heading only labels its column. */
-  title?: { label: string; href?: string };
+  /** Without an `href` the heading only labels its column; `external` opens
+      it in a new tab, as a link's does. */
+  title?: { label: string; href?: string; external?: boolean };
   links: NavLink[];
   /** Carries on the heading of the column before it, so its first link
       lines up with that column's first link (Figma 4305:4783). */
@@ -391,7 +392,14 @@ function buildIndex(): NavSearchEntry[] {
           ? `${item.label} · ${block.title.label}`
           : item.label;
         if (block.title?.href)
-          add({ label: block.title.label, href: block.title.href }, item.label);
+          add(
+            {
+              label: block.title.label,
+              href: block.title.href,
+              external: block.title.external,
+            },
+            item.label,
+          );
         block.links.forEach((link) => add(link, trail));
       }
     }

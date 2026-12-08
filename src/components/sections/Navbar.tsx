@@ -115,7 +115,7 @@ function MegaMenu({ title, menu, tab, onTab, onNavigate, pathname }: {
                 {block.title &&
                   (block.title.href ? (
                     <MenuLink
-                      link={{ label: block.title.label, href: block.title.href }}
+                      link={{ label: block.title.label, href: block.title.href, external: block.title.external }}
                       className={styles.blockTitle}
                       onNavigate={onNavigate}
                       pathname={pathname}
