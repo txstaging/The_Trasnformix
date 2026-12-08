@@ -294,7 +294,7 @@ export const NAV_ITEMS: NavItem[] = [
         {
           label: "منظومة الوكلاء الأذكياء",
           href: "/products#ai-agents",
-          columns: [[AGENTS_BLOCK]],
+          columns: [[AGENTS]],
         },
         {
           label: "المنصات",
