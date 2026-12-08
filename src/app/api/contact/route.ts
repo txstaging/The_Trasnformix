@@ -1,13 +1,8 @@
 import { SERVICES } from "@/lib/services";
+import { sendFormNotifications } from "@/lib/email-notifications";
 
-/* Receives the contact form — the modal (components/contact/ContactModal.tsx)
-   and the /contact page (components/contact/ContactForm.tsx, sent with
-   `form: "page"`).
-
-   Delivery: set CONTACT_WEBHOOK_URL to any endpoint that accepts a JSON POST
-   — a Make / Zapier / n8n webhook, Formspree, a Slack workflow, a CRM — and
-   each request is forwarded there. Without it, development logs the request
-   and production answers 503, so a missing setting can't silently drop leads. */
+/* Receives the contact modal and /contact page forms, validates them, and
+   sends customer and company notifications through server-side SMTP. */
 
 const LIMITS = {
   name: 120,
@@ -82,32 +77,45 @@ export async function POST(request: Request) {
   if (!submission) {
     return Response.json({ error: "invalid_submission" }, { status: 422 });
   }
-
-  const webhook = process.env.CONTACT_WEBHOOK_URL;
-  if (!webhook) {
-    if (process.env.NODE_ENV !== "production") {
-      console.info("[contact] CONTACT_WEBHOOK_URL is not set; request:", submission);
-      return Response.json({ ok: true });
-    }
-    console.error("[contact] CONTACT_WEBHOOK_URL is not set; request not delivered.");
-    return Response.json({ error: "not_configured" }, { status: 503 });
+  const email = submission.email;
+  if (!email || !EMAIL.test(email)) {
+    return Response.json({ error: "invalid_submission" }, { status: 422 });
   }
-
+  const address = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  if (tooMany(address)) return Response.json({ error: "too_many_requests" }, { status: 429 });
+  const submittedAt = new Date();
+  const rows = [
+    { label: "Form", value: submission.form },
+    { label: "Name", value: submission.name },
+    { label: "Email", value: submission.email },
+    { label: "Phone", value: submission.phone || "—" },
+    { label: "Company", value: submission.company || "—" },
+    { label: "Website", value: submission.website || "—" },
+    { label: "Services", value: submission.services.join(", ") || "—" },
+    { label: "Message", value: submission.message || "—" },
+  ];
   try {
-    const response = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        ...submission,
-        submittedAt: new Date().toISOString(),
-        source: request.headers.get("referer") ?? "transformix",
-      }),
+    await sendFormNotifications({
+      name: submission.name,
+      email,
+      subject: `New website contact · ${submission.name}`,
+      rows,
+      submittedAt,
     });
-    if (!response.ok) throw new Error(`webhook answered ${response.status}`);
   } catch (error) {
-    console.error("[contact] delivery failed:", error);
+    console.error("[contact] email delivery failed:", error);
     return Response.json({ error: "delivery_failed" }, { status: 502 });
   }
 
   return Response.json({ ok: true });
+}
+
+const WINDOW_MS = 10 * 60 * 1000;
+const recent = new Map<string, number[]>();
+function tooMany(key: string) {
+  const now = Date.now();
+  const hits = (recent.get(key) ?? []).filter((time) => now - time < WINDOW_MS);
+  hits.push(now);
+  recent.set(key, hits);
+  return hits.length > 5;
 }

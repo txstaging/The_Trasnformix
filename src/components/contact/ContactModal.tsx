@@ -67,6 +67,7 @@ type Step = 1 | 2 | 3 | "done";
 
 type FormState = {
   name: string;
+  email: string;
   phone: string;
   company: string;
   website: string;
@@ -78,6 +79,7 @@ type Errors = Partial<Record<keyof FormState, string>>;
 
 const EMPTY: FormState = {
   name: "",
+  email: "",
   phone: "",
   company: "",
   website: "",
@@ -104,6 +106,7 @@ const validate = (step: 1 | 2 | 3, form: FormState): Errors => {
   const errors: Errors = {};
   if (step === 1) {
     if (form.name.trim().length < 2) errors.name = "من فضلك أدخل اسمك بالكامل.";
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(form.email.trim())) errors.email = "من فضلك أدخل بريدًا إلكترونيًا صحيحًا.";
     const digits = form.phone.replace(/\D/g, "");
     if (!/^[+\d\s()-]+$/.test(form.phone.trim()) || digits.length < 7) {
       errors.phone = "من فضلك أدخل رقم هاتف صحيح.";
@@ -273,6 +276,17 @@ function ContactModal({ open, onClose }: { open: boolean; onClose: () => void })
                         onChange={(event) => update("name", event.target.value)}
                       />
                       {fieldError("name")}
+                    </div>
+                    <div className={styles.field}>
+                      <label className={styles.label} htmlFor={`${titleId}-email`}>البريد الإلكتروني</label>
+                      <input
+                        {...fieldProps("email")}
+                        className={cx(styles.input, errors.email && styles.inputError)}
+                        type="email" dir="ltr" autoComplete="email" placeholder="name@example.com"
+                        value={form.email}
+                        onChange={(event) => update("email", event.target.value)}
+                      />
+                      {fieldError("email")}
                     </div>
                     <div className={styles.field}>
                       <label className={styles.label} htmlFor={`${titleId}-phone`}>

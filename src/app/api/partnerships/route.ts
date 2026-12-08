@@ -21,7 +21,8 @@ import {
    SMTP_HOST, development logs the email and production answers 503, so a
    missing setting can't silently drop requests. */
 
-const MAIL_TO = process.env.PARTNERSHIPS_MAIL_TO || "Info@thetransformix.com";
+const MAIL_TO = process.env.COMPANY_NOTIFICATION_EMAIL || process.env.PARTNERSHIPS_MAIL_TO || "go2222nada@gmail.com";
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /* A light brake on repeat senders: a handful of requests per address in any
    ten minutes. Kept in memory, which suits the single server it runs on. */
@@ -169,7 +170,7 @@ export async function POST(request: Request) {
       secure: process.env.SMTP_SECURE ? process.env.SMTP_SECURE === "true" : port === 465,
       auth: user ? { user, pass: process.env.SMTP_PASS ?? "" } : undefined,
     });
-    await transport.sendMail({
+    const companyEmail = transport.sendMail({
       from: { name: "Transformix Website", address: from },
       to: MAIL_TO,
       replyTo: { name, address: email },
@@ -177,6 +178,16 @@ export async function POST(request: Request) {
       text,
       html,
     });
+    const customerEmail = EMAIL.test(email)
+      ? transport.sendMail({
+          from: { name: "Transformix", address: from },
+          to: email,
+          subject: "We received your message | Transformix",
+          text: `Ø£Ù‡Ù„Ø§Ù‹ ${name}ØŒ Ø´ÙƒØ±Ù‹Ø§ Ù„ØªÙˆØ§ØµÙ„Ùƒ Ù…Ø¹Ù†Ø§. ÙˆØµÙ„Ù†Ø§ Ø·Ù„Ø¨Ùƒ ÙˆØ³ÙŠØ±Ø§Ø¬Ø¹Ù‡ ÙØ±ÙŠÙ‚ ØªØ±Ø§Ù†Ø³ÙÙˆØ±Ù…ÙƒØ³.`,
+          html: `<div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:28px;color:#18243a"><h1>Thank you for contacting Transformix</h1><p>Hello ${escapeHtml(name)}, we have received your request. Our team will review it and get back to you soon.</p><p>Transformix</p></div>`,
+        })
+      : Promise.resolve();
+    await Promise.all([companyEmail, customerEmail]);
   } catch (error) {
     console.error("[partnerships] delivery failed:", error);
     return Response.json({ error: "delivery_failed" }, { status: 502 });

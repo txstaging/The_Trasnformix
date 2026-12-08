@@ -23,6 +23,8 @@ export type NavLink = {
   href: string;
   /** Leaves the site, so it opens in a new tab. */
   external?: boolean;
+  /** A short note shown beside selected menu links. */
+  description?: string;
   /** The grey line under a label (Figma 4319:37736), one link per part. */
   extras?: NavLink[];
 };
@@ -87,7 +89,7 @@ const TECH_SOLUTIONS: NavBlock[][] = [
         },
         { label: "خدمات Odoo", href: "/services/odoo" },
         { label: "أنظمة إدارة المؤسسات", href: "/services/enterprise-systems" },
-    ],
+      ],
     },
   ],
   [
@@ -122,34 +124,52 @@ const CONSULTING: NavBlock[][] = [
   ],
 ];
 
-/* المنتجات — the agents run on the TX AI Suite. An agent with a site of its
-   own opens it (المبيعات → فهيم, العمليات → ذكي, المعرفة → عارف,
-   التقارير → نديم); the rest open the suite. */
-const AGENTS_BLOCK: NavBlock = {
-  title: { label: "منظومة الوكلاء الأذكياء", href: "/products#ai-agents" },
+/* المنتجات — the agents run on the TX AI Suite. Platforms with a site of
+   their own open it; the rest wait on the products page. */
+const AGENTS: NavBlock = {
+  title: {
+    label: "منظومة الوكلاء الأذكياء",
+    href: AI_SUITE_WEBSITE,
+    external: true,
+  },
   links: [
-    site("وكيل خدمة العملاء", AI_SUITE_WEBSITE),
-    site("وكيل المبيعات", "https://faheem.app/"),
-    site("وكيل الحجوزات", AI_SUITE_WEBSITE),
-    site("وكيل العمليات", "https://zaki.thetransformix.com/"),
-    site("وكيل المعرفة المؤسسية", "https://aref.thetransformix.com/"),
-    site("وكيل التقارير", "https://nadeem.thetransformix.com/"),
+    {
+      ...site("زكي", "https://zaki.thetransformix.com/"),
+      description: "خدمة العملاء",
+    },
+    {
+      ...site("نديم", "https://nadeem.thetransformix.com/"),
+      description: "دعم المبيعات",
+    },
+    {
+      ...site("عارف", "https://aref.thetransformix.com/"),
+      description: "إدارة الحجوزات",
+    },
+    {
+      ...site("جودت", "https://qx2.thetransformix.com/"),
+      description: "تنظيم العمليات",
+    },
+    { ...site("فهيم", "https://faheem.app/"), description: "المعرفة المؤسسية" },
+  ],
+};
+
+const APPLICATIONS: NavBlock = {
+  title: { label: "التطبيقات", href: "/products#tx-events" },
+  links: [
+    site("TX EVENTS", "https://events.thetransformix.com/"),
+    site("TX HUB", "https://hub-dev.bedaysolutions.com/en"),
+    site("TRAMS", "https://trams.thetransformix.com/"),
+    site("SPORT PLANET", "https://sport-planet.thetransformix.com/"),
   ],
 };
 
 const PLATFORMS: NavBlock = {
-  title: { label: "المنصات والأنظمة", href: "/products#cooperatives" },
+  title: { label: "المنصات", href: "/products#cooperatives" },
   links: [
-    site("نظام تخطيط موارد المؤسسات", getServiceWebsite("erp")),
+    // site("نظام تخطيط موارد المؤسسات", getServiceWebsite("erp")),
     site("منصة إدارة المستثمرين والتعاونيات", PRODUCT_WEBSITES.cooperatives),
     site("منصة حوكمة الشركات المساهمة المقفلة", PRODUCT_WEBSITES.governance),
     site("منصة إدارة الخدمات اللوجستية", PRODUCT_WEBSITES.logistics),
-  ],
-};
-
-const MORE_PLATFORMS: NavBlock = {
-  continues: true,
-  links: [
     site(
       "منصة الأسواق الإلكترونية متعددة البائعين",
       PRODUCT_WEBSITES.marketplaces,
@@ -187,11 +207,10 @@ const ACADEMIES: NavBlock = {
   ],
 };
 
-/* الثقة والحوكمة — our ethics, the code of conduct and regulatory compliance
-   (lib/trustNav.ts). Its heading and its tab only label the group; each page
-   opens from its own link. */
+/* الثقة والحوكمة — the overview, ethics, the code of conduct and compliance
+   (lib/trustNav.ts). */
 const TRUST: NavBlock = {
-  title: { label: TRUST_LABEL },
+  title: { label: TRUST_LABEL, href: TRUST_HREF },
   links: TRUST_NAV.map(({ slug, label }) => ({ label, href: trustHref(slug) })),
 };
 
@@ -270,7 +289,7 @@ export const NAV_ITEMS: NavItem[] = [
     routes: ["/products"],
     menu: {
       id: "products",
-      overview: [[AGENTS_BLOCK], [PLATFORMS], [MORE_PLATFORMS]],
+      overview: [[AGENTS], [PLATFORMS], [APPLICATIONS]],
       tabs: [
         {
           label: "منظومة الوكلاء الأذكياء",
@@ -278,9 +297,14 @@ export const NAV_ITEMS: NavItem[] = [
           columns: [[AGENTS_BLOCK]],
         },
         {
-          label: "المنصات والأنظمة",
+          label: "المنصات",
           href: "/products#cooperatives",
-          columns: [[PLATFORMS], [MORE_PLATFORMS]],
+          columns: [[PLATFORMS]],
+        },
+        {
+          label: "التطبيقات",
+          href: "/products#tx-events",
+          columns: [[APPLICATIONS]],
         },
       ],
     },
@@ -300,7 +324,7 @@ export const NAV_ITEMS: NavItem[] = [
       overview: [[ACADEMIES, TRUST], [COMMUNITY], [COMPANY, KNOWLEDGE]],
       tabs: [
         { label: "الأكاديميات", href: "/academy", columns: [[ACADEMIES]] },
-        { label: TRUST_LABEL, columns: [[TRUST]] },
+        { label: TRUST_LABEL, href: TRUST_HREF, columns: [[TRUST]] },
         {
           label: "المجتمع",
           href: COMMUNITY_HREF,
@@ -366,7 +390,8 @@ function buildIndex(): NavSearchEntry[] {
         const trail = block.title
           ? `${item.label} · ${block.title.label}`
           : item.label;
-        if (block.title?.href) add({ label: block.title.label, href: block.title.href }, item.label);
+        if (block.title?.href)
+          add({ label: block.title.label, href: block.title.href }, item.label);
         block.links.forEach((link) => add(link, trail));
       }
     }

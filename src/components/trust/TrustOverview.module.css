@@ -1,0 +1,231 @@
+.banner {
+  --banner-pad: 8.4rem;
+  --banner-copy-w: 71.1rem;
+  --banner-title-size: 4.8rem;
+  --banner-title-weight: 800;
+  --banner-title-leading: 6.6rem;
+  --banner-title-tracking: -0.05rem;
+  --banner-text-size: 1.8rem;
+  --banner-text-leading: 3.4rem;
+}
+
+.resources {
+  padding: 7rem var(--column) 8rem;
+  background: #fff;
+}
+
+.principle {
+  padding-top: 8rem;
+}
+
+.standards {
+  padding-top: 8rem;
+}
+
+.responsibility {
+  padding-top: 8rem;
+}
+
+.roadmap {
+  padding-top: 8rem;
+}
+
+.resourceLayout {
+  display: grid;
+  grid-template-columns: 38rem minmax(0, 76.4rem);
+  gap: 9.6rem;
+  max-width: 124rem;
+  margin-inline: auto;
+}
+
+.resourcesHeading {
+  position: sticky;
+  top: 10rem;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  text-align: right;
+}
+
+.sectionNumber {
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 4.5rem;
+  color: var(--primary);
+}
+
+.resourcesHeading h2 {
+  font-family: var(--font-kufi), "Noto Kufi Arabic", sans-serif;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 4.8rem;
+  color: var(--text-primary);
+}
+
+.resourceContent {
+  display: flex;
+  flex-direction: column;
+  gap: 3.2rem;
+  min-width: 0;
+}
+
+.resourcesIntro {
+  margin: 0;
+  font-size: 1.8rem;
+  line-height: 3.4rem;
+  color: var(--text-secondary);
+}
+
+.resourceList {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.resourceItem {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+  min-height: 17.8rem;
+  padding: 2.4rem 0 2.8rem;
+  border-top: 0.1rem solid var(--line);
+  text-align: right;
+}
+
+.resourceItem h3 {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-family: var(--font-kufi), "Noto Kufi Arabic", sans-serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.itemNumber {
+  flex: 0 0 auto;
+  padding: 0.2rem 0.8rem;
+  border-radius: 0.7rem;
+  background: #e8edf7;
+  color: var(--primary);
+  font-family: Arial, sans-serif;
+  font-size: 1.3rem;
+  line-height: 2.1rem;
+  direction: ltr;
+}
+
+.resourceItem > p {
+  font-size: 1.8rem;
+  line-height: 3.4rem;
+  color: var(--text-secondary);
+}
+
+.standardItem {
+  min-height: 13.8rem;
+  padding-block: 1.6rem 2rem;
+}
+
+.responsibilityItem {
+  min-height: 11.8rem;
+  padding-block: 1.6rem 2rem;
+}
+
+.responsibilityItem:first-child {
+  min-height: 16.8rem;
+}
+
+.roadmapItem {
+  min-height: 11.4rem;
+  padding-block: 1.4rem 1.8rem;
+}
+
+.readMore {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.2rem;
+  color: var(--primary);
+  font-size: 1.6rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.readMore:hover,
+.readMore:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.4rem;
+}
+
+@media (max-width: 1279px) {
+  .resourceLayout {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 6.4rem;
+  }
+}
+
+@media (max-width: 1024px) {
+  .banner {
+    --banner-title-tracking: normal;
+  }
+
+  .resources {
+    padding-block: 8rem;
+  }
+
+  .resourceLayout {
+    grid-template-columns: 1fr;
+    gap: 3.2rem;
+  }
+
+  .resourcesHeading {
+    position: static;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 1.2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .banner {
+    --banner-title-size: 3.6rem;
+    --banner-title-leading: 5.2rem;
+  }
+
+  .resources {
+    padding-block: 6.4rem;
+  }
+
+  .resourceLayout {
+    gap: 2.4rem;
+  }
+
+  .resourcesHeading h2 {
+    font-size: 2.4rem;
+  }
+
+  .sectionNumber {
+    font-size: 2.4rem;
+  }
+
+  .resourceItem {
+    min-height: 0;
+    padding-block: 2rem 2.4rem;
+  }
+
+  .standardItem {
+    padding-block: 1.6rem 2rem;
+  }
+
+  .resourceItem h3 {
+    font-size: 1.8rem;
+  }
+
+  .resourceItem > p {
+    font-size: 1.6rem;
+    line-height: 3rem;
+  }
+}
+
