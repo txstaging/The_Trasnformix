@@ -13,12 +13,12 @@ import styles from "@/app/(english)/en/about/page.module.css";
 export const metadata: Metadata = {
   title: "About Us | Transformix",
   description:
-    "Transformix is a regional technology company based in the Middle East that applies the Technology 5.0 philosophy to building digital solutions and products for business transformation, through five specialized labs and a presence in Jeddah, Alexandria and Sharjah.",
+    "Transformix is a regional technology company based in the Middle East that applies the Technology 5.0 philosophy to building digital solutions and products for business transformation, through four specialized labs and a presence in Jeddah, Alexandria and Sharjah.",
 };
 
 /* Figma 4530:5796 — the introduction under the title. */
 const INTRODUCTION = [
-  "Our capabilities rest on five specialized labs working together across AI and data science, software engineering, enterprise systems, creative, and R&D and advisory.",
+  "Our capabilities rest on four specialized labs working together across data science and AI, software engineering and enterprise systems, creative, and advisory, research and innovation.",
   "We have experience building multilingual digital products in Arabic, English, Urdu and Hindi, with attention to the linguistic and cultural needs of users across the diverse markets we serve.",
   "Our way of working is strengthened by a regional network of specialist experts and technology and commercial partners, bringing in local knowledge and sector expertise and letting us form teams that fit each project's needs.",
 ];
@@ -32,27 +32,22 @@ const PHILOSOPHY = [
 
 /* Figma 4529:13330 — two columns, the first on the reading side. */
 const LABS_INTRO = [
-  "Transformix has five specialized labs, each with its own leadership responsible for developing its expertise and capabilities. The labs work as one connected system that goes beyond traditional divisions: teams share knowledge and resources and collaborate on building products and delivering projects as each one requires.",
+  "Transformix has four specialized labs, each with its own leadership responsible for developing its expertise and capabilities. The labs work as one connected system that goes beyond traditional divisions: teams share knowledge and resources and collaborate on building products and delivering projects as each one requires.",
   "These capabilities are combined with specialist expertise and selected regional partnerships, bringing together technical know-how, sector knowledge and local presence. This model lets the labs lead their work independently or jointly, with flexibility in forming teams, sharing responsibilities and drawing on expertise across projects.",
 ];
 
-/* Figma 4529:13333 — the five labs in reading order; each icon keeps its
+/* Figma 4529:13333 — the four labs in reading order, named as on the labs page; each icon keeps its
    drawn size in the 32px slot. */
 const LABS = [
   {
-    title: "AI & Data Science Lab",
+    title: "Data Science & AI Lab",
     text: "Developing AI applications and intelligent agents, advanced analytics and predictive models, and extracting knowledge from data to support products and decisions.",
     icon: { name: "ai", width: 28.5, height: 28.5 },
   },
   {
-    title: "Software Engineering Lab",
-    text: "Designing and building digital platforms, web and mobile apps, and engineering software services and system integrations, with close attention to performance and scalability.",
+    title: "Software Engineering & Enterprise Systems Lab",
+    text: "Designing and building digital platforms, web and mobile apps, and implementing enterprise and CRM systems and system integrations, with close attention to performance and scalability.",
     icon: { name: "software", width: 32.5, height: 24.5004 },
-  },
-  {
-    title: "ERP & Enterprise Systems Lab",
-    text: "Developing, implementing and integrating enterprise and CRM systems, and connecting operations, data and applications to fit business requirements.",
-    icon: { name: "managed", width: 27.5, height: 27 },
   },
   {
     title: "Creative Lab",
@@ -60,7 +55,7 @@ const LABS = [
     icon: { name: "creative", width: 22.5, height: 27 },
   },
   {
-    title: "R&D & Advisory Lab",
+    title: "Advisory, Research & Innovation Lab",
     text: "Applied research and exploration of technologies and business models, and advisory on transformation, organizational excellence, governance and Technology 5.0.",
     icon: { name: "research", width: 25.9094, height: 26.5 },
   },
