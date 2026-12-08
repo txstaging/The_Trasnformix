@@ -69,7 +69,7 @@ const initialValues: Values = {
 };
 
 function ChoiceGroup({
-  label, items, value, onChange, type = "checkbox", hint, fieldKey,
+  label, items, value, onChange, type = "checkbox", hint, fieldKey, invalid = false,
 }: {
   label: string;
   items: string[];
@@ -78,6 +78,7 @@ function ChoiceGroup({
   type?: "checkbox" | "radio";
   hint?: string;
   fieldKey?: string;
+  invalid?: boolean;
 }) {
   const selected = Array.isArray(value) ? value : [];
   const toggle = (item: string) => {
@@ -92,7 +93,7 @@ function ChoiceGroup({
     }
   };
   return (
-    <fieldset className={styles.fullField} data-assessment-field={fieldKey} tabIndex={fieldKey ? -1 : undefined}>
+    <fieldset className={styles.fullField} data-assessment-field={fieldKey} data-invalid={invalid || undefined} tabIndex={fieldKey ? -1 : undefined}>
       <legend>{label} <span>*</span></legend>
       {hint && <small>{hint}</small>}
       <div className={styles.choiceList}>
@@ -105,6 +106,7 @@ function ChoiceGroup({
           </label>;
         })}
       </div>
+      {invalid && <small className={styles.fieldError}><span className={styles.fieldErrorIcon} aria-hidden="true">!</span>{fieldKey === "countries" ? "يرجى اختيار دولة واحدة على الأقل." : "يرجى استكمال هذا الحقل."}</small>}
     </fieldset>
   );
 }
@@ -113,6 +115,7 @@ export function AssessmentWizard() {
   const [page, setPage] = useState<1 | 2 | 3 | 4 | 5>(1);
   const [values, setValues] = useState<Values>(initialValues);
   const [error, setError] = useState("");
+  const [missingFields, setMissingFields] = useState<string[]>([]);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const update = <K extends keyof Values>(key: K, value: Values[K]) =>
@@ -149,8 +152,10 @@ export function AssessmentWizard() {
   }
 
   function showMissingFields(missing: string[]) {
+    setMissingFields(missing);
     if (missing.length) {
-      setError("فيه حقول مهمة لسه ما اتجاوبش عليها. أكمل الحقول المحددة بعلامة * قبل المتابعة.");
+      const countLabel = missing.length === 1 ? "حقل مطلوب" : missing.length === 2 ? "حقلين مطلوبين" : `${missing.length} حقول مطلوبة`;
+      setError(`يرجى استكمال ${countLabel} قبل المتابعة.`);
       requestAnimationFrame(() => {
         const field = document.querySelector<HTMLElement>(`[data-assessment-field="${missing[0]}"]`);
         field?.focus({ preventScroll: true });
@@ -164,6 +169,7 @@ export function AssessmentWizard() {
   function next() {
     if (!showMissingFields(missingFieldsFor(page))) return;
     setError("");
+    setMissingFields([]);
     if (page < 5) setPage((current) => (current + 1) as 1 | 2 | 3 | 4 | 5);
   }
 
@@ -204,44 +210,40 @@ export function AssessmentWizard() {
 
     setSending(true);
     setError("");
-    const answerLines = [
-      "استبيان تقييم احتياجات ERP",
-      `المسمى الوظيفي: ${values.jobTitle}`,
-      `الدول: ${values.countries.join("، ")}`,
-      `القطاع: ${values.sector}`,
-      `عدد المستخدمين: ${values.users}`,
-      `حجم المؤسسة: ${values.size}`,
-      `أهداف المشروع: ${values.goals.join("، ")}`,
-      `الوظائف المطلوبة: ${values.functions.join("، ")}`,
-      `الأنظمة الحالية: ${values.existingSystems}`,
-      `العمليات اليدوية: ${values.manualProcesses}`,
-      `التكاملات: ${values.hasIntegrations}${values.integrations.length ? ` — ${values.integrations.join("، ")}` : ""}`,
-      `متطلبات التقارير: ${values.reportNeeds}`,
-      `حساسية البيانات: ${values.dataSensitivity.join("، ")}`,
-      `الاستضافة: ${values.hosting}`,
-      `اشتراطات موقع البيانات: ${values.dataLocationTerms}`,
-      `مسؤول الخوادم والنسخ الاحتياطية: ${values.backupOwner}`,
-      `موعد البدء: ${values.projectTiming}`,
-      `نطاق الميزانية: ${values.budgetRange}`,
-      `صاحب قرار الاختيار: ${values.decisionOwner}`,
-      `ترحيل البيانات: ${values.migrateData}`,
-      `مسؤول مراجعة البيانات: ${values.dataReviewer}`,
-    ].join("\n").slice(0, 3900);
-
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("/api/erp-assessment", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          form: "page",
           name: contactName,
+          jobTitle,
           email: contactEmail,
           phone: `+${PHONE_COUNTRIES.find(({ code, callingCode }) => `${code}:${callingCode}` === (values.phoneCountry ?? "SA:966"))?.callingCode ?? "966"}${localPhone.replace(/^0+/, "")}`,
           company: companyName,
-          website: "",
-          services: ["انظمة ERP"],
-          message: answerLines,
+          phoneCountry: values.phoneCountry ?? "SA:966",
           consent: values.consent,
+          assessment: {
+            countries: values.countries,
+            sector: values.sector,
+            users: values.users,
+            size: values.size,
+            goals: values.goals,
+            functions: values.functions,
+            existingSystems: values.existingSystems,
+            manualProcesses: values.manualProcesses,
+            hasIntegrations: values.hasIntegrations,
+            integrations: values.integrations,
+            reportNeeds: values.reportNeeds,
+            dataSensitivity: values.dataSensitivity,
+            hosting: values.hosting,
+            dataLocationTerms: values.dataLocationTerms,
+            backupOwner: values.backupOwner,
+            projectTiming: values.projectTiming,
+            budgetRange: values.budgetRange,
+            decisionOwner: values.decisionOwner,
+            migrateData: values.migrateData,
+            dataReviewer: values.dataReviewer,
+          },
         }),
       });
       if (!response.ok) throw new Error("submission_failed");
@@ -252,6 +254,10 @@ export function AssessmentWizard() {
       setSending(false);
     }
   }
+
+  const formError = missingFields.length
+    ? `يرجى استكمال ${missingFields.length === 1 ? "حقل مطلوب" : missingFields.length === 2 ? "حقلين مطلوبين" : `${missingFields.length} حقول مطلوبة`} قبل المتابعة.`
+    : error;
 
   return (
     <div className={styles.formShell}>
@@ -265,12 +271,13 @@ export function AssessmentWizard() {
           <div className={styles.formProgress}>
             <div><span>تقدم التقييم</span><b>أكمل 0%</b></div><i><span style={{ width: "0%" }} /></i>
           </div>
+          {formError && <p className={styles.formError} role="alert"><span className={styles.formErrorIcon} aria-hidden="true">!</span>{formError}</p>}
           <div className={styles.formFields}>
-            <ChoiceGroup fieldKey="countries" label="في أي دولة أو دول يستخدم النظام؟" hint="يمكنك اختيار أكثر من دولة، مع تحديد مواقع الكيانات والفروع لاحقًا." items={countries} value={values.countries} onChange={(value) => update("countries", value)} />
-            <label data-assessment-field="sector" tabIndex={-1}>قطاع المؤسسة <span>*</span><select value={values.sector} onChange={(event) => update("sector", event.target.value)}><option value="">اختر القطاع</option>{sectors.map((item) => <option key={item}>{item}</option>)}</select></label>
-            <label data-assessment-field="users" tabIndex={-1}>عدد المستخدمين المتوقع <span>*</span><select value={values.users} onChange={(event) => update("users", event.target.value)}><option value="">اختر العدد التقريبي</option><option>أقل من 50 مستخدمًا</option><option>من 50 إلى 250 مستخدمًا</option><option>من 251 إلى 1000 مستخدم</option><option>أكثر من 1000 مستخدم</option></select></label>
-            <ChoiceGroup fieldKey="size" label="ما حجم المؤسسة؟" type="radio" items={employeeRanges} value={values.size ? [values.size] : []} onChange={(value) => update("size", value[0] ?? "")} />
-            <ChoiceGroup fieldKey="goals" label="ما أهداف المشروع الثلاثة الأكثر أهمية؟" hint={`اختر حتى ثلاثة أهداف (${values.goals.length} من 3).`} items={goals} value={values.goals} onChange={(value) => update("goals", value)} />
+            <ChoiceGroup fieldKey="countries" invalid={missingFields.includes("countries")} label="في أي دولة أو دول يستخدم النظام؟" hint="يمكنك اختيار أكثر من دولة، مع تحديد مواقع الكيانات والفروع لاحقًا." items={countries} value={values.countries} onChange={(value) => update("countries", value)} />
+            <label data-assessment-field="sector" data-invalid={missingFields.includes("sector") || undefined} tabIndex={-1}><span className={styles.fieldTitle}>قطاع المؤسسة <b>*</b></span>{missingFields.includes("sector") && <small className={styles.fieldError}>يرجى اختيار قطاع المؤسسة.</small>}<select value={values.sector} onChange={(event) => update("sector", event.target.value)}><option value="">اختر القطاع</option>{sectors.map((item) => <option key={item}>{item}</option>)}</select></label>
+            <label data-assessment-field="users" data-invalid={missingFields.includes("users") || undefined} tabIndex={-1}><span className={styles.fieldTitle}>عدد المستخدمين المتوقع <b>*</b></span>{missingFields.includes("users") && <small className={styles.fieldError}>يرجى اختيار عدد المستخدمين.</small>}<select value={values.users} onChange={(event) => update("users", event.target.value)}><option value="">اختر العدد التقريبي</option><option>أقل من 50 مستخدمًا</option><option>من 50 إلى 250 مستخدمًا</option><option>من 251 إلى 1000 مستخدم</option><option>أكثر من 1000 مستخدم</option></select></label>
+            <ChoiceGroup fieldKey="size" invalid={missingFields.includes("size")} label="ما حجم المؤسسة؟" type="radio" items={employeeRanges} value={values.size ? [values.size] : []} onChange={(value) => update("size", value[0] ?? "")} />
+            <ChoiceGroup fieldKey="goals" invalid={missingFields.includes("goals")} label="ما أهداف المشروع الثلاثة الأكثر أهمية؟" hint={`اختر حتى ثلاثة أهداف (${values.goals.length} من 3).`} items={goals} value={values.goals} onChange={(value) => update("goals", value)} />
           </div>
         </> : page === 2 ? <>
           <div className={styles.formStepHeading}>
@@ -281,6 +288,7 @@ export function AssessmentWizard() {
           <div className={styles.formProgress}>
             <div><span>تقدم التقييم</span><b>أكمل 25%</b></div><i><span style={{ width: "25%" }} /></i>
           </div>
+          {formError && <p className={styles.formError} role="alert"><span className={styles.formErrorIcon} aria-hidden="true">!</span>{formError}</p>}
           <div className={styles.formFields}>
             <ChoiceGroup fieldKey="functions" label="ما الوظائف المطلوبة؟" hint="اختر كل ما ينطبق." items={functions} value={values.functions} onChange={(value) => update("functions", value)} />
             <label className={styles.fullField}>ما الأنظمة الحالية والملفات اليدوية المستخدمة؟<textarea value={values.existingSystems} onChange={(event) => update("existingSystems", event.target.value)} placeholder="مثال: نظام محاسبي مستقل وجداول بيانات لإدارة المخزون والمشتريات." rows={3} /></label>
@@ -298,6 +306,7 @@ export function AssessmentWizard() {
           <div className={styles.formProgress}>
             <div><span>تقدم التقييم</span><b>أكمل 50%</b></div><i><span style={{ width: "50%" }} /></i>
           </div>
+          {formError && <p className={styles.formError} role="alert"><span className={styles.formErrorIcon} aria-hidden="true">!</span>{formError}</p>}
           <div className={styles.formFields}>
             <ChoiceGroup fieldKey="dataSensitivity" label="هل تتعاملون مع بيانات شخصية أو مالية أو صحية أو عالية الحساسية؟" hint="اختر كل ما ينطبق." items={["بيانات شخصية", "بيانات مالية", "بيانات صحية", "بيانات عالية الحساسية", "لا يوجد"]} value={values.dataSensitivity} onChange={(value) => update("dataSensitivity", value)} />
             <fieldset className={styles.fullField} data-assessment-field="hosting" tabIndex={-1}>
@@ -328,6 +337,7 @@ export function AssessmentWizard() {
           <div className={styles.formProgress}>
             <div><span>تقدم التقييم</span><b>أكمل 75%</b></div><i><span style={{ width: "75%" }} /></i>
           </div>
+          {formError && <p className={styles.formError} role="alert"><span className={styles.formErrorIcon} aria-hidden="true">!</span>{formError}</p>}
           <div className={styles.formFields}>
             <ChoiceGroup fieldKey="projectTiming" label="ما الموعد المستهدف للبدء؟" type="radio" items={["خلال 3 أشهر", "من 3 إلى 6 أشهر", "بعد 6 أشهر", "لم يحدد بعد"]} value={values.projectTiming ? [values.projectTiming] : []} onChange={(value) => update("projectTiming", value[0] ?? "")} />
             <label className={styles.fullField} data-assessment-field="budgetRange" tabIndex={-1}>هل توجد ميزانية أو نطاق مالي متوقع؟ <span>*</span><select value={values.budgetRange} onChange={(event) => update("budgetRange", event.target.value)}><option value="">اختر النطاق المتوقع</option><option>أقل من 100 ألف</option><option>من 100 إلى 500 ألف</option><option>من 500 ألف إلى مليون</option><option>أكثر من مليون</option><option>لم تحدد الميزانية بعد</option></select><small>استخدم عملة مؤسستك عند تقدير النطاق.</small></label>
@@ -361,6 +371,7 @@ export function AssessmentWizard() {
           <div className={styles.formProgress}>
             <div><span>تقدم التقييم</span><b>أكمل 100%</b></div><i><span style={{ width: "100%" }} /></i>
           </div>
+          {formError && <p className={styles.formError} role="alert"><span className={styles.formErrorIcon} aria-hidden="true">!</span>{formError}</p>}
           <div className={styles.reviewGrid}>
             {[
               { step: 1, title: "بيانات المؤسسة", text: `${values.countries.join("، ")} · ${values.sector} · ${values.size} · ${values.goals.join("، ")}` },
@@ -392,7 +403,6 @@ export function AssessmentWizard() {
             <label className={styles.consent}><input type="checkbox" checked={values.consent ?? false} onChange={(event) => update("consent", event.target.checked)} /><span>أوافق على استخدام بياناتي للتواصل بخصوص هذا التقييم.</span></label>
           </div>
         </>}
-        {error && <p className={styles.formError} role="alert">{error}</p>}
         {!sent && <div className={styles.formActions}>
           <span>الحقول المميزة بـ * مطلوبة.</span>
           <div>

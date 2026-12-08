@@ -535,6 +535,18 @@
   color: #d33;
 }
 
+.formFields > label > .fieldTitle {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: #242424;
+}
+
+.fieldTitle b {
+  color: #d33;
+  font-weight: 600;
+}
+
 .formFields select,
 .formFields textarea,
 .formFields input:not([type="checkbox"]):not([type="radio"]) {
@@ -717,19 +729,74 @@
 }
 
 .formError {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 16px 0 0;
-  padding: 10px 12px;
-  border: 1px solid #f3c2bf;
+  padding: 10px 14px;
+  border: 1px solid #ff6b70;
   border-radius: 9px;
-  background: #fff5f4;
+  background: #fff0f0;
   color: #b42318;
   font-size: 13px;
+  font-weight: 600;
   line-height: 1.7;
 }
 
-[data-assessment-field]:focus {
-  outline: 2px solid rgb(28 68 153 / 55%);
-  outline-offset: 3px;
+.formErrorIcon {
+  display: grid;
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  place-items: center;
+  border-radius: 50%;
+  background: #b42318;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.formFields [data-invalid="true"] select,
+.formFields [data-invalid="true"] input:not([type="checkbox"]):not([type="radio"]) {
+  border-color: #ff6b70;
+  background: #fff0f0;
+}
+
+.formFields fieldset[data-invalid="true"] .choice {
+  border-color: #ffb4b7;
+}
+
+.fieldError {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  order: 1;
+  color: #c52228;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.formFields fieldset > small.fieldError {
+  display: flex;
+  margin: 0;
+  color: #c52228;
+  font-size: 12px;
+}
+
+.fieldErrorIcon {
+  display: grid;
+  width: 11px;
+  height: 11px;
+  flex: 0 0 11px;
+  place-items: center;
+  border-radius: 50%;
+  background: #c52228;
+  color: #fff;
+  font-size: 8px;
+  font-weight: 800;
+  line-height: 1;
 }
 
 .guideNote {

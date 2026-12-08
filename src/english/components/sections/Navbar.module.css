@@ -335,6 +335,17 @@
   transition: color var(--dur-fast) var(--ease-out);
 }
 
+.megaLinkRow {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.linkDescription {
+  color: var(--text-secondary);
+  font-size: 1.3rem;
+}
+
 .megaLink:hover {
   color: var(--primary);
 }

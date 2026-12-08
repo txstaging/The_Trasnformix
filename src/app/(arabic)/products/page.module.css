@@ -1,7 +1,163 @@
+/* Products hero */
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 70rem;
+  margin-top: -11.7rem;
+  overflow: hidden;
+  color: #fff;
+  isolation: isolate;
+  background: #092b67;
+  font-family: var(--font-kufi), "Noto Kufi Arabic", sans-serif;
+}
+
+.heroImage {
+  z-index: -2;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.heroOverlay {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(
+    270deg,
+    rgba(28, 68, 153, 0.96) 0%,
+    rgba(28, 68, 153, 0.9) 25%,
+    rgba(28, 68, 153, 0.55) 50%,
+    rgba(28, 68, 153, 0) 75%,
+    rgba(28, 68, 153, 0) 100%
+  );
+}
+
+.heroInner {
+  display: flex;
+  align-items: center;
+  width: 144rem;
+  max-width: 100%;
+  margin-inline: auto;
+  padding: 11.7rem 7.6rem 4rem;
+}
+
+.heroCopy {
+  width: min(71.1rem, 100%);
+  margin: 0;
+  text-align: right;
+}
+
+.heroCopy h1 {
+  width: 100%;
+  height: 11.2rem;
+  font-family: var(--font-kufi), "Noto Kufi Arabic", sans-serif;
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 5.6rem;
+  letter-spacing: -0.03rem;
+  text-wrap: balance;
+}
+
+.heroCopy p {
+  width: 100%;
+  height: 6.8rem;
+  margin-top: 2.8rem;
+  font-size: 1.8rem;
+  font-weight: 400;
+  line-height: 3.4rem;
+  letter-spacing: 0;
+  color: #fff;
+  text-align: right;
+}
+
+.heroActions {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  min-height: 6.8rem;
+  margin-top: 2rem;
+  padding-top: 0.8rem;
+}
+
 /* Figma 3817:48356 — 245 x 60, an 18px label 16 from its disc. */
 .heroCta {
-  --pill-w: 24.5rem;
-  --pill-gap: 1.6rem;
+  --pill-w: 23.9rem;
+  --pill-gap: 1.2rem;
   --pill-size: 1.8rem;
   height: 6rem;
+}
+
+.heroCta > span:first-child {
+  width: 15.3rem;
+  height: 2.4rem;
+  color: #1a1a1a;
+  font-family: var(--font-kufi), "Noto Kufi Arabic", sans-serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 2.4rem;
+  letter-spacing: 0;
+}
+
+@media (min-width: 761px) and (max-width: 1024px) {
+  .hero {
+    min-height: 48.6111vw;
+    margin-top: -8.125vw;
+  }
+
+  .heroInner {
+    padding: 8.125vw 5.2778vw 2.7778vw;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: 56rem;
+    margin-top: 0;
+  }
+
+  .heroImage {
+    object-position: 43% center;
+  }
+
+  .heroOverlay {
+    background: linear-gradient(
+      180deg,
+      rgba(28, 68, 153, 0.96) 0%,
+      rgba(28, 68, 153, 0.9) 25%,
+      rgba(28, 68, 153, 0.55) 50%,
+      rgba(28, 68, 153, 0) 75%,
+      rgba(28, 68, 153, 0) 100%
+    );
+  }
+
+  .heroInner {
+    padding: 7rem 2.4rem;
+  }
+
+  .heroCopy {
+    width: 100%;
+  }
+
+  .heroCopy h1 {
+    height: auto;
+    font-size: 4rem;
+    line-height: 5.6rem;
+  }
+
+  .heroCopy p {
+    height: auto;
+    margin-top: 2rem;
+    font-size: 1.8rem;
+    font-weight: 400;
+    line-height: 3.4rem;
+    letter-spacing: 0;
+  }
+
+  .heroActions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.8rem;
+    min-height: 0;
+    margin-top: 1.2rem;
+    padding-top: 0.8rem;
+  }
 }
