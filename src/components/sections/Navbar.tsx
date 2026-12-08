@@ -118,7 +118,10 @@ function MegaMenu({ title, menu, tab, onTab, onNavigate, pathname }: {
                 <ul className={styles.blockLinks}>
                   {block.links.map((link) => (
                     <li key={link.label}>
-                      <MenuLink link={link} className={styles.megaLink} onNavigate={onNavigate} pathname={pathname} />
+                      <span className={styles.megaLinkRow}>
+                        <MenuLink link={link} className={styles.megaLink} onNavigate={onNavigate} pathname={pathname} />
+                        {link.description && <span className={styles.linkDescription}>{link.description}</span>}
+                      </span>
                       {link.extras && <Extras links={link.extras} onNavigate={onNavigate} pathname={pathname} />}
                     </li>
                   ))}

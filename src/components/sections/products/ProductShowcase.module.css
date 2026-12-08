@@ -1,88 +1,122 @@
-/* Each product is its own white band: a 556 high row of two 548-wide columns,
-   88 apart, set --row-top below the band's top edge. */
-.product {
-  height: var(--band-h);
-  padding-top: var(--row-top);
+.section {
+  padding-block: 6.4rem 8rem;
   background: var(--bg-main);
+  font-family: var(--font-kufi), "Noto Kufi Arabic", sans-serif;
+}
+
+.inner {
+  width: min(124rem, calc(100% - 12rem));
+  margin-inline: auto;
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 3.6rem;
+  text-align: center;
+}
+
+.heading {
+  width: 100%;
+  min-height: 4.8rem;
+  color: #1a1a1a;
+  font-size: 3.4rem;
+  font-weight: 700;
+  line-height: 4.8rem;
+  letter-spacing: -0.02rem;
+}
+
+.sectionLead {
+  width: 100%;
+  min-height: 3.8rem;
+  color: #57585b;
+  font-size: 2rem;
+  font-weight: 400;
+  line-height: 3.8rem;
+}
+
+.product {
+  margin-bottom: 3rem;
+  padding: 2.8rem;
+  border: 0.1rem solid #e0e4eb;
+  border-radius: 2.4rem;
+  background: #fff;
+  box-shadow: 0 0.8rem 1.8rem rgba(24, 45, 86, 0.06);
   scroll-margin-top: 12rem;
 }
 
 .row {
   display: grid;
-  grid-template-columns: repeat(2, 54.8rem);
-  grid-template-rows: 55.6rem;
-  column-gap: 8.8rem;
-  width: 118.4rem;
-  margin-inline: auto;
+  grid-template-columns: minmax(0, 581fr) minmax(0, 520fr);
+  align-items: center;
+  gap: 8rem;
 }
 
-/* RTL: the first column is the right-hand one. The platform's copy is
-   centred on the row — it runs taller than the row and overflows it evenly,
-   as on the artboard; the agents' copy hangs from the row's top. */
+.imageRight .row {
+  direction: ltr;
+}
+
+.imageRight .copy {
+  direction: rtl;
+}
+
 .copy {
   grid-column: 1;
-  grid-row: 1;
-  align-self: center;
   display: flex;
+  min-width: 0;
   flex-direction: column;
-  gap: 2.2rem;
-}
-
-.mediaSlot {
-  grid-column: 2;
-  grid-row: 1;
-  align-self: center;
-}
-
-.reverse .copy {
-  grid-column: 2;
-  align-self: start;
-}
-
-/* The agents' 574-wide card hangs from the right column's left edge and
-   runs 26px past its far side. */
-.reverse .mediaSlot {
-  grid-column: 1;
-  justify-self: end;
-  width: 57.4rem;
+  align-items: flex-start;
+  text-align: right;
 }
 
 .eyebrow {
-  font-size: 1.8rem;
+  width: 100%;
+  min-height: 2.8rem;
+  margin: 0;
+  color: #1c4499;
+  font-size: 1.6rem;
   font-weight: 400;
-  color: var(--primary);
-  white-space: nowrap;
+  line-height: 2.8rem;
 }
 
 .title {
-  font-size: 4.8rem;
+  width: 100%;
+  height: 9.6rem;
+  margin: 0.8rem 0 0;
+  color: #1a1a1a;
+  font-size: 3.2rem;
   font-weight: 700;
-  color: var(--text-primary);
-  word-break: break-word;
+  line-height: 4.8rem;
 }
 
 .lead {
-  font-size: 2.4rem;
+  width: 100%;
+  min-height: 6.8rem;
+  margin: 1.2rem 0 0;
+  color: #1a1a1a;
+  font-size: 2rem;
   font-weight: 500;
-  color: var(--text-primary);
-  word-break: break-word;
+  line-height: 3.4rem;
 }
 
 .text {
+  width: 100%;
+  min-height: 6.4rem;
+  margin: 0.8rem 0 0;
+  color: #57585b;
   font-size: 1.8rem;
   font-weight: 400;
-  color: var(--text-secondary);
-  word-break: break-word;
+  line-height: 3.2rem;
 }
 
-/* Figma 3817:48416 — hairlines above and below, 16 in. */
 .audience {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  width: 54.7rem;
-  max-width: 100%;
-  margin: 0;
+  width: 100%;
+  margin: 1.6rem 0 0;
   padding: 1.6rem 0;
   border-block: 0.1rem solid #e5e7eb;
   font-size: 1.8rem;
@@ -90,235 +124,554 @@
 }
 
 .audienceLabel {
-  color: var(--text-secondary);
+  color: #57585b;
 }
 
 .audienceValue {
   margin: 0;
-  color: var(--text-primary);
-  white-space: nowrap;
+  color: #1a1a1a;
 }
 
 .action {
   display: flex;
+  margin-top: 1.6rem;
 }
 
-/* 245 or 351 wide (--pill-w comes from the row), 60 high, an 18px label 16
-   from its disc. */
 .cta {
-  --pill-gap: 1.6rem;
+  --pill-w: 37.4rem;
+  --pill-pad: 1.4rem 2.8rem;
+  --pill-gap: 1rem;
   --pill-size: 1.8rem;
-  height: 6rem;
+  --pill-disc: 2rem;
+  --pill-disc-pad: 0.4rem;
+  --pill-arrow: 1.2rem;
+  height: 5.2rem;
+  border-radius: 2.4rem;
 }
 
-/* ---- Cards --------------------------------------------------------------
-   Brand blue under two 7% white washes. The export lists each wash's stops
-   out of order (white at 0.27%, clear at 0%); Figma sorts them, so the wash
-   fades in over the first pixel at the top and left edges and covers the
-   rest of the card — the lighter blue the artboard shows. Everything inside
-   is placed in percentages of the 548 / 574 x 420 card, so the card can
-   scale as a whole once the row stacks.
-   ------------------------------------------------------------------------ */
+.cooperativesProduct .cta {
+  --pill-w: 24.5rem;
+}
+
+.cooperativesProduct {
+  padding: 4rem;
+  border: 0.15rem solid #e5e7eb;
+  box-shadow: 0 0.8rem 2.4rem rgba(31, 64, 153, 0.08);
+}
+
+.cooperativesProduct .row {
+  grid-template-columns: minmax(0, 581fr) minmax(0, 520fr);
+  gap: 5.6rem;
+}
+
+.cooperativesProduct .title {
+  height: 4.8rem;
+  margin-top: 0;
+}
+
+.cooperativesProduct .lead {
+  min-height: 3.4rem;
+  margin-top: 1.2rem;
+}
+
+.cooperativesProduct .text {
+  margin-top: 0.8rem;
+}
+
+.cooperativesProduct .audience {
+  gap: 0.4rem;
+  margin-top: 1.6rem;
+  padding-block: 1.6rem;
+}
+
+.cooperativesProduct .audienceLabel {
+  min-height: 2.8rem;
+  font-size: 1.6rem;
+  line-height: 2.8rem;
+}
+
+.cooperativesProduct .audienceValue {
+  min-height: 3rem;
+  font-size: 1.8rem;
+  font-weight: 500;
+  line-height: 3rem;
+}
+
+.cooperativesProduct .action {
+  margin-top: 1.6rem;
+}
+
+.cooperativesProduct .cta {
+  --pill-w: 23rem;
+}
+
+.cooperativesProduct .cta > span:first-child {
+  width: 14rem;
+}
+
+.governanceProduct .title {
+  height: 9.6rem;
+}
+
+.governanceProduct .lead {
+  min-height: 6.8rem;
+}
+
+.governanceProduct .text {
+  min-height: 6.4rem;
+  margin-top: 1.2rem;
+}
+
+.logisticsProduct .title {
+  height: 9.6rem;
+}
+
+.logisticsProduct .text {
+  min-height: 9.6rem;
+  margin-top: 1.2rem;
+}
+
+.logisticsProduct .cta {
+  --pill-w: 26.5rem;
+}
+
+.logisticsProduct .cta > span:first-child {
+  width: 17.5rem;
+}
+
+.marketplaceProduct .title {
+  height: 9.6rem;
+}
+
+.marketplaceProduct .text {
+  min-height: 9.6rem;
+  margin-top: 1.2rem;
+}
+
+.academyProduct .title {
+  height: 9.6rem;
+}
+
+.academyProduct .text {
+  min-height: 9.6rem;
+  margin-top: 1.2rem;
+}
+
+.reservationsProduct .title {
+  height: 9.6rem;
+}
+
+.reservationsProduct .text {
+  min-height: 12.8rem;
+  margin-top: 1.2rem;
+}
+
+.reservationsProduct .cta {
+  --pill-w: 27rem;
+}
+
+.reservationsProduct .cta > span:first-child {
+  width: 18.5rem;
+}
+
+.manufacturingProduct .text {
+  min-height: 9.6rem;
+  margin-top: 0.8rem;
+}
+
+.manufacturingProduct .cta {
+  --pill-w: 28.8rem;
+  --pill-gap: 1.2rem;
+}
+
+.manufacturingProduct .cta > span:first-child {
+  width: 18rem;
+}
+
+.hubProduct .text {
+  min-height: 12.8rem;
+  margin-top: 1.2rem;
+}
+
+.hubCard {
+  aspect-ratio: 520 / 400;
+}
+
+.hubImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.eventsProduct .text {
+  min-height: 12.8rem;
+  margin-top: 1.2rem;
+}
+
+.eventsProduct .cta {
+  --pill-w: 18rem;
+}
+
+.eventsCard {
+  aspect-ratio: 520 / 400;
+}
+
+.eventsArt {
+  position: absolute;
+  inset: 10% 6%;
+  overflow: hidden;
+  border-radius: 1.8rem;
+  background: linear-gradient(135deg, #19366f 0 34%, #ed6b0b 34% 100%);
+}
+
+.eventsComposition {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sportsProduct .text {
+  min-height: 9.6rem;
+  margin-top: 1.2rem;
+}
+
+.sportsProduct .cta {
+  --pill-w: 18rem;
+}
+
+.sportsCard {
+  aspect-ratio: 520 / 400;
+}
+
+.sportsImage {
+  position: absolute;
+  top: 7.875%;
+  left: 6.0577%;
+  width: 87.8846%;
+  height: 84%;
+  border-radius: 2.4rem;
+  object-fit: cover;
+}
+
+.cta > span:first-child {
+  height: 2.4rem;
+  color: #fff;
+  font-family: var(--font-kufi), "Noto Kufi Arabic", sans-serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 2.4rem;
+}
+
+.agentsProduct .cta > span:first-child {
+  width: 28.8rem;
+}
+
+.mediaSlot {
+  grid-column: 2;
+  justify-self: start;
+  width: 100%;
+}
+
 .media {
   position: relative;
   width: 100%;
-  border-radius: 2.8rem;
-  background-image:
-    linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.07) 0.27473%),
-    linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.07) 0.18248%),
-    linear-gradient(90deg, #1c4499 0%, #1c4499 100%);
-}
-
-/* Figma 3817:48428 — 548 x 420, clipping the tablet's shadows. */
-.tabletCard {
-  aspect-ratio: 548 / 420;
   overflow: hidden;
+  border-radius: 2.8rem;
+  background: linear-gradient(135deg, #315cb1, #1c4499);
 }
 
-/* Figma 3817:48429 — a 492 x 366 box 28 in from the top-left corner with
-   the tablet centred in it. The box itself casts a deep shadow down-right
-   and a faint one up-left; the artboard draws neither beneath the box. */
+.agentsCard {
+  aspect-ratio: 520 / 400;
+}
+
+.governanceCard {
+  aspect-ratio: 520 / 400;
+}
+
+.logisticsCard {
+  aspect-ratio: 520 / 400;
+}
+
+.marketplaceCard {
+  aspect-ratio: 520 / 400;
+}
+
+.academyCard {
+  aspect-ratio: 520 / 400;
+}
+
+.reservationsCard {
+  aspect-ratio: 520 / 400;
+}
+
+.manufacturingCard {
+  aspect-ratio: 520 / 400;
+}
+
+.agentsImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.governanceImage {
+  position: absolute;
+  top: 7.875%;
+  left: 6.0577%;
+  width: 87.8846%;
+  height: 84%;
+  border-radius: 2.4rem;
+  object-fit: cover;
+}
+
+.logisticsImage {
+  position: absolute;
+  top: 7.875%;
+  left: 6.0577%;
+  width: 87.8846%;
+  height: 84%;
+  border-radius: 2.4rem;
+  object-fit: cover;
+}
+
+.marketplaceImage {
+  position: absolute;
+  top: 7.875%;
+  left: 6.0577%;
+  width: 87.8846%;
+  height: 84%;
+  border-radius: 2.4rem;
+  object-fit: cover;
+}
+
+.academyImage {
+  position: absolute;
+  top: 7.875%;
+  left: 6.0577%;
+  width: 87.8846%;
+  height: 84%;
+  border-radius: 2.4rem;
+  object-fit: cover;
+}
+
+.reservationsImage {
+  position: absolute;
+  top: 7.875%;
+  left: 6.0577%;
+  width: 87.8846%;
+  height: 84%;
+  border-radius: 2.4rem;
+  object-fit: cover;
+}
+
+.manufacturingImage {
+  position: absolute;
+  top: 7.875%;
+  left: 6.0577%;
+  width: 87.8846%;
+  height: 84%;
+  border-radius: 2.4rem;
+  object-fit: cover;
+}
+
+.tabletCard {
+  aspect-ratio: 520 / 400;
+}
+
 .tablet {
   position: absolute;
-  left: 5.1095%;
-  top: 6.6667%;
+  inset: 6.67% 5.11%;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 89.781%;
-  height: 87.1429%;
-  border-radius: 1.6rem;
-  box-shadow:
-    2.9rem 3.5rem 3rem rgba(6, 16, 38, 0.35),
-    -2.7rem -4.1rem 0.45rem rgba(6, 16, 38, 0.04);
+  box-shadow: 2.9rem 3.5rem 3rem rgba(6, 16, 38, 0.35), -2.7rem -4.1rem 0.45rem rgba(6, 16, 38, 0.04);
 }
 
-/* "image 237" — 468 x 334, cropping the export as Figma does. */
 .tabletCrop {
   position: relative;
-  flex-shrink: 0;
-  width: 95.122%;
-  height: 91.2568%;
+  width: 95.12%;
+  height: 91.26%;
   overflow: hidden;
 }
 
 .tabletImage {
   position: absolute;
-  left: -5.42%;
-  top: -3.57%;
+  inset: -3.57% -5.42%;
   width: 110.98%;
   height: 103.51%;
   max-width: none;
 }
 
-/* Figma 3817:48433 — 574 x 420, clipping its arcs. */
-.agentsCard {
-  aspect-ratio: 574 / 420;
-  overflow: hidden;
-}
+@media (min-width: 761px) and (max-width: 1024px) {
+  .section {
+    padding-block: 4.44vw 5.56vw;
+  }
 
-/* The outer arc: 574 x 589 from 80 down, its 281px corners rounding the
-   top into a dome. */
-.arcOuter {
-  position: absolute;
-  left: 0;
-  top: 19.0476%;
-  width: 100%;
-  height: 140.2381%;
-  border-radius: 48.9547% / 47.708%;
-  background: rgba(51, 82, 148, 0.2);
-  box-shadow: 0.8rem 0.8rem 6rem 0 rgba(60, 76, 113, 0.35);
-}
+  .inner {
+    width: calc(100% - 12rem);
+  }
 
-/* The artboard catches light along the dome: a pale-blue hairline, brightest
-   at the crest and gone a quarter of the way down. It has no code export, so
-   it is measured off the render. */
-.arcOuter::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  padding: 0.1rem;
-  border-radius: inherit;
-  background: linear-gradient(
-    to bottom,
-    rgba(178, 212, 255, 0.5) 0%,
-    rgba(178, 212, 255, 0.32) 12%,
-    rgba(178, 212, 255, 0) 26%
-  );
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-  pointer-events: none;
-}
+  .head {
+    gap: 0.833vw;
+    margin-bottom: 2.5vw;
+  }
 
-/* Two 123px rings above the arc's top-right shoulder, cut by the card. */
-.ring {
-  position: absolute;
-  width: 21.4286%;
-  height: 20.8829%;
-  border: 0.1rem solid rgba(28, 68, 153, 0.85);
-  border-radius: 50%;
-}
-
-.ringA {
-  left: 88.1533%;
-  top: -18.5059%;
-}
-
-.ringB {
-  left: 72.6481%;
-  top: -20.8829%;
-}
-
-/* The inner arc: 535 x 563 at (20, 116), the agents standing on its top. */
-.arcInner {
-  position: absolute;
-  left: 3.4843%;
-  top: 27.619%;
-  width: 93.2056%;
-  height: 134.0476%;
-  border-radius: 52.5234% / 49.9112%;
-  background: rgba(51, 82, 148, 0.2);
-}
-
-/* "image 238" — 401 x 301, 81 in from the arc's left edge. */
-.agentsImage {
-  position: absolute;
-  left: 15.1402%;
-  top: 0;
-  width: 74.9533%;
-  height: 53.4636%;
-  object-fit: cover;
-}
-
-/* Below 1024 the row stacks: copy first, then the card at up to its own
-   width. */
-@media (max-width: 1024px) {
   .product {
+    margin-bottom: 2.083vw;
+    padding: 1.944vw;
+    border-radius: 1.667vw;
+  }
+
+  .cooperativesProduct {
+    padding: 2.778vw;
+  }
+
+  .row {
+    gap: 5.556vw;
+  }
+
+  .cooperativesProduct .row {
+    gap: 3.889vw;
+  }
+
+  .cooperativesProduct .title {
     height: auto;
-    padding: 6.4rem var(--gutter);
+    min-height: 4.8rem;
+    margin-top: 0;
+  }
+
+  .governanceProduct .title {
+    height: auto;
+    min-height: 9.6rem;
+  }
+
+  .logisticsProduct .title {
+    height: auto;
+    min-height: 9.6rem;
+  }
+
+  .marketplaceProduct .title {
+    height: auto;
+    min-height: 9.6rem;
+  }
+
+  .academyProduct .title {
+    height: auto;
+    min-height: 9.6rem;
+  }
+
+  .reservationsProduct .title {
+    height: auto;
+    min-height: 9.6rem;
+  }
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding-block: 4.8rem 6.4rem;
+  }
+
+  .inner {
+    width: calc(100% - 4rem);
+  }
+
+  .head {
+    gap: 0.8rem;
+    margin-bottom: 2.4rem;
+  }
+
+  .heading {
+    min-height: 0;
+    font-size: 2.8rem;
+    line-height: 1.5;
+  }
+
+  .sectionLead {
+    min-height: 0;
+    font-size: 1.6rem;
+    line-height: 1.8;
+  }
+
+  .product {
+    padding: 2rem;
+    border-radius: 2rem;
+  }
+
+  .cooperativesProduct {
+    padding: 2rem;
   }
 
   .row {
     grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto;
-    row-gap: 4rem;
-    width: min(76.8rem, 100%);
+    gap: 2.4rem;
   }
 
   .copy,
-  .reverse .copy {
+  .mediaSlot {
     grid-column: 1;
+  }
+
+  .mediaSlot {
     grid-row: 1;
-    align-self: auto;
-  }
-
-  .mediaSlot,
-  .reverse .mediaSlot {
-    grid-column: 1;
-    grid-row: 2;
-    justify-self: center;
-    width: min(57.4rem, 100%);
-  }
-
-  .title {
-    font-size: 4rem;
-  }
-
-  .lead {
-    font-size: 2.2rem;
-  }
-}
-
-@media (max-width: 640px) {
-  .product {
-    padding-block: 4.8rem;
   }
 
   .copy {
-    gap: 1.6rem;
+    grid-row: 2;
   }
 
-  .eyebrow,
-  .text,
-  .audience {
-    font-size: 1.6rem;
+  .eyebrow {
+    min-height: 0;
+    font-size: 1.4rem;
+    line-height: 1.8;
   }
 
   .title {
-    font-size: 2.8rem;
+    height: auto;
+    font-size: 2.4rem;
+    line-height: 1.5;
+  }
+
+  .cooperativesProduct .title {
+    height: auto;
+  }
+
+  .governanceProduct .title {
+    height: auto;
   }
 
   .lead {
-    font-size: 1.8rem;
+    min-height: 0;
+    font-size: 1.7rem;
+    line-height: 1.7;
   }
 
-  .audienceValue {
-    white-space: normal;
+  .text {
+    min-height: 0;
+    font-size: 1.5rem;
+    line-height: 1.8;
+  }
+
+  .cta {
+    --pill-w: min(37.4rem, 100%);
+    --pill-pad: 1.2rem 1.8rem;
+    --pill-size: 1.5rem;
+    --pill-gap: 0.8rem;
+    max-width: 100%;
+    height: 4.8rem;
+    border-radius: 2.4rem;
+  }
+
+  .cta > span:first-child {
+    width: auto;
+    height: auto;
+    font-size: 1.5rem;
+    line-height: 1.6;
   }
 
   .media {

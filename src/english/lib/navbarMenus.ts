@@ -23,6 +23,8 @@ export type NavLink = {
   href: string;
   /** Leaves the site, so it opens in a new tab. */
   external?: boolean;
+  /** A short note shown beside selected menu links. */
+  description?: string;
   /** The grey line under a label (Figma 4319:37736), one link per part. */
   extras?: NavLink[];
 };
@@ -102,30 +104,33 @@ const CONSULTING: NavBlock[][] = [
 /* المنتجات — the agents run on the TX AI Suite. Platforms with a site of
    their own open it; the rest wait on the products page. */
 const AGENTS: NavBlock = {
-  title: { label: "AI Agents Suite", href: "/en/products#ai-agents" },
+  title: { label: "AI Agents Suite", href: AI_SUITE_WEBSITE, external: true },
   links: [
-    site("Customer Service Agent", AI_SUITE_WEBSITE),
-    site("Sales Agent", AI_SUITE_WEBSITE),
-    site("Reservations Agent", AI_SUITE_WEBSITE),
-    site("Operations Agent", AI_SUITE_WEBSITE),
-    site("Enterprise Knowledge Agent", AI_SUITE_WEBSITE),
-    site("Reporting Agent", AI_SUITE_WEBSITE),
+    { ...site("Zaki", "https://zaki.thetransformix.com/"), description: "Customer service" },
+    { ...site("Nadeem", "https://nadeem.thetransformix.com/"), description: "Sales support" },
+    { ...site("Aref", "https://aref.thetransformix.com/"), description: "Reservations" },
+    { ...site("Jawdat", "https://qx2.thetransformix.com/"), description: "Operations" },
+    { ...site("Faheem", "https://faheem.app/"), description: "Enterprise knowledge" },
+  ],
+};
+
+const APPLICATIONS: NavBlock = {
+  title: { label: "Applications", href: "/en/products#tx-events" },
+  links: [
+    site("TX EVENTS", "https://events.thetransformix.com/"),
+    site("TX HUB", "https://hub-dev.bedaysolutions.com/en"),
+    site("TRAMS", "https://trams.thetransformix.com/"),
+    site("SPORT PLANET", "https://sport-planet.thetransformix.com/"),
   ],
 };
 
 const PLATFORMS: NavBlock = {
   title: { label: "Platforms & Systems", href: "/en/products#cooperatives" },
   links: [
-    site("Enterprise Resource Planning", getServiceWebsite("erp")),
+    // site("Enterprise Resource Planning", getServiceWebsite("erp")),
     site("Investor & Cooperative Management Platform", PRODUCT_WEBSITES.cooperatives),
     site("Closed Joint-Stock Company Governance Platform", PRODUCT_WEBSITES.governance),
     site("Logistics Management Platform", PRODUCT_WEBSITES.logistics),
-  ],
-};
-
-const MORE_PLATFORMS: NavBlock = {
-  continues: true,
-  links: [
     site("Multi-Vendor Marketplace Platform", PRODUCT_WEBSITES.marketplaces),
     site("XT Smart Learning Platform", PRODUCT_WEBSITES.xt),
     { label: "Reservations & Tourism Services Platform", href: "/en/products" },
@@ -226,10 +231,11 @@ export const NAV_ITEMS: NavItem[] = [
     routes: ["/en/products"],
     menu: {
       id: "products",
-      overview: [[AGENTS], [PLATFORMS], [MORE_PLATFORMS]],
+      overview: [[AGENTS], [PLATFORMS], [APPLICATIONS]],
       tabs: [
         { label: "AI Agents Suite", href: "/en/products#ai-agents", columns: [[AGENTS]] },
-        { label: "Platforms & Systems", href: "/en/products#cooperatives", columns: [[PLATFORMS], [MORE_PLATFORMS]] },
+        { label: "Platforms & Systems", href: "/en/products#cooperatives", columns: [[PLATFORMS]] },
+        { label: "Applications", href: "/en/products#tx-events", columns: [[APPLICATIONS]] },
       ],
     },
   },
