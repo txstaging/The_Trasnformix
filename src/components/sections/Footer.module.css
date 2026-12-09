@@ -437,3 +437,35 @@
     color: rgba(255, 255, 255, 0.4);
   }
 }
+
+/* Privacy policy and account deletion, under the copyright. The app store
+   listings point here, so the links stay on every breakpoint. */
+.legalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem 2.4rem;
+  margin-top: -1.2rem;
+  font-size: 1.5rem;
+  line-height: 2.4rem;
+}
+
+.legalLinks a {
+  color: rgba(243, 241, 236, 0.6);
+  text-decoration: underline;
+  text-decoration-color: rgba(243, 241, 236, 0.25);
+  text-underline-offset: 0.4rem;
+  transition: color var(--dur-fast, 150ms) ease;
+}
+
+.legalLinks a:hover,
+.legalLinks a:focus-visible {
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .footer .legalLinks {
+    margin-top: -0.8rem;
+    font-size: 1.4rem;
+  }
+}

@@ -9,6 +9,7 @@ import {
   PRODUCT_WEBSITES,
 } from "@/english/lib/serviceNavigation";
 import { TRUST_HREF, TRUST_LABEL, TRUST_NAV, trustHref } from "@/english/lib/trustNav";
+import { DELETION_HREF, PRIVACY_HREF } from "@/lib/legal";
 
 /* The v1 navbar (Figma 4305:4654): five labels in a white 64px bar, three of
    which open a full-width panel drawn as the V2 header's menus (Figma 4612:57
@@ -168,7 +169,10 @@ const ACADEMIES: NavBlock = {
    (lib/trustNav.ts). The heading opens the first of them. */
 const TRUST: NavBlock = {
   title: { label: TRUST_LABEL, href: trustHref("ethics") },
-  links: TRUST_NAV.map(({ slug, label }) => ({ label, href: trustHref(slug) })),
+  links: [
+    ...TRUST_NAV.map(({ slug, label }) => ({ label, href: trustHref(slug) })),
+    { label: "Privacy policy", href: `/en${PRIVACY_HREF}` },
+  ],
 };
 
 /* TX Community — the hub, then a page per activity (lib/communityNav.ts). Its
@@ -242,7 +246,7 @@ export const NAV_ITEMS: NavItem[] = [
   },
   {
     label: "Resources",
-    routes: ["/en/sectors", "/en/academy", TRUST_HREF, "/en/works", "/en/community", "/en/about", INSIGHTS_HREF],
+    routes: ["/en/sectors", "/en/academy", TRUST_HREF, `/en${PRIVACY_HREF}`, `/en${DELETION_HREF}`, "/en/works", "/en/community", "/en/about", INSIGHTS_HREF],
     menu: {
       id: "resources",
       overview: [[SECTORS], [ACADEMIES, TRUST], [COMMUNITY], [COMPANY, KNOWLEDGE]],

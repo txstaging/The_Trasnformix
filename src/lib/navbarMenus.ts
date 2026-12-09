@@ -7,6 +7,7 @@ import {
   getServiceWebsite,
   PRODUCT_WEBSITES,
 } from "./serviceNavigation";
+import { DELETION_HREF, PRIVACY_HREF } from "./legal";
 import { TRUST_HREF, TRUST_LABEL, TRUST_NAV, trustHref } from "./trustNav";
 
 /* The v1 navbar (Figma 4305:4654): five labels in a white 64px bar, three of
@@ -212,7 +213,10 @@ const ACADEMIES: NavBlock = {
    (lib/trustNav.ts). */
 const TRUST: NavBlock = {
   title: { label: TRUST_LABEL, href: TRUST_HREF },
-  links: TRUST_NAV.map(({ slug, label }) => ({ label, href: trustHref(slug) })),
+  links: [
+    ...TRUST_NAV.map(({ slug, label }) => ({ label, href: trustHref(slug) })),
+    { label: "سياسة الخصوصية", href: PRIVACY_HREF },
+  ],
 };
 
 /* TX Community — the hub, then a page per activity (lib/communityNav.ts). Its
@@ -315,6 +319,8 @@ export const NAV_ITEMS: NavItem[] = [
     routes: [
       "/academy",
       TRUST_HREF,
+      PRIVACY_HREF,
+      DELETION_HREF,
       "/works",
       "/community",
       "/about",

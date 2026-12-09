@@ -4,6 +4,7 @@ import { englishContactFetch as fetch } from "@/english/lib/contact";
 
 import { useId, useRef, useState, type FormEvent } from "react";
 import { PillButton } from "@/english/components/ui/PillButton";
+import { PRIVACY_HREF } from "@/lib/legal";
 import styles from "@/english/components/contact/ContactForm.module.css";
 
 type FormState = {
@@ -213,7 +214,7 @@ export function ContactForm() {
             onChange={(event) => update("consent", event.target.checked)}
           />
           <span>
-            {" I agree to the "}<span className={styles.policy}>{"privacy policy"}</span> {" and to the use of my information to respond to my message. "}</span>
+            {" I agree to the "}<a className={styles.policy} href={`/en${PRIVACY_HREF}`} target="_blank" rel="noopener">{"privacy policy"}</a> {" and to the use of my information to respond to my message. "}</span>
         </label>
         {fieldError("consent")}
       </div>

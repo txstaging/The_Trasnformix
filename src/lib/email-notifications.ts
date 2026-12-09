@@ -13,6 +13,8 @@ export async function sendFormNotifications({
   submittedAt,
   language = "en",
   customerSubject,
+  customerMessage,
+  recipient: to,
 }: {
   name: string;
   email: string;
@@ -21,12 +23,17 @@ export async function sendFormNotifications({
   submittedAt: Date;
   language?: "en" | "ar";
   customerSubject?: string;
+  /** Replaces the default "we received your message" reply. The paragraphs
+      follow the greeting; the heading tops the HTML version. */
+  customerMessage?: { heading: string; paragraphs: string[] };
+  /** The team inbox, when it is not COMPANY_NOTIFICATION_EMAIL. */
+  recipient?: string;
 }) {
   const host = process.env.SMTP_HOST;
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
   const from = process.env.MAIL_FROM || user;
-  const recipient = process.env.COMPANY_NOTIFICATION_EMAIL || "go2222nada@gmail.com";
+  const recipient = to || process.env.COMPANY_NOTIFICATION_EMAIL || "go2222nada@gmail.com";
   if (!host || !user || !pass || !from) throw new Error("Email service is not configured");
 
   const transport = createTransport({
@@ -38,14 +45,20 @@ export async function sendFormNotifications({
   const timestamp = submittedAt.toLocaleString(language === "ar" ? "ar" : "en", {
     dateStyle: "medium", timeStyle: "short", timeZone: "UTC",
   }) + " UTC";
+  const greeting = language === "ar" ? `مرحبًا ${name}،` : `Hello ${name},`;
+  const signature = language === "ar" ? "فريق Transformix" : "The Transformix team";
   const customer = {
     from: { name: "Transformix", address: from },
     to: email,
     subject: customerSubject ?? "We received your message | Transformix",
-    text: language === "ar"
-      ? `مرحبًا ${name}،\nشكرًا لتواصلك معنا. وصلنا طلبك وسيراجعه فريق Transformix.\n\nفريق Transformix`
-      : `Hello ${name},\n\nThank you for contacting Transformix. We have received your message, and our team will review it and get back to you soon.\n\nThe Transformix team`,
-    html: `<div style="margin:0;padding:32px 16px;background:#f5f7fb;font-family:Arial,sans-serif;color:#18243a"><div style="max-width:600px;margin:auto;background:white;border-radius:12px;overflow:hidden"><div style="padding:24px 28px;background:#142441;color:white"><strong style="color:#9cbcff">TRANSFORMIX</strong></div><div style="padding:28px"><h1 style="font-size:22px">${language === "ar" ? "شكرًا لتواصلك معنا" : "Thank you for contacting us"}</h1><p>${language === "ar" ? `مرحبًا ${escapeHtml(name)}، وصلنا طلبك وسيراجعه فريقنا. سنتواصل معك قريبًا.` : `Hello ${escapeHtml(name)}, we have received your message. Our team will review it and get back to you soon.`}</p><p style="color:#667085">Transformix</p></div></div></div>`,
+    text: customerMessage
+      ? [greeting, ...customerMessage.paragraphs, signature].join("\n\n")
+      : language === "ar"
+        ? `مرحبًا ${name}،\nشكرًا لتواصلك معنا. وصلنا طلبك وسيراجعه فريق Transformix.\n\nفريق Transformix`
+        : `Hello ${name},\n\nThank you for contacting Transformix. We have received your message, and our team will review it and get back to you soon.\n\nThe Transformix team`,
+    html: customerMessage
+      ? `<div dir="${language === "ar" ? "rtl" : "ltr"}" style="margin:0;padding:32px 16px;background:#f5f7fb;font-family:Arial,sans-serif;color:#18243a"><div style="max-width:600px;margin:auto;background:white;border-radius:12px;overflow:hidden"><div style="padding:24px 28px;background:#142441;color:white"><strong style="color:#9cbcff">TRANSFORMIX</strong></div><div style="padding:28px"><h1 style="font-size:22px">${escapeHtml(customerMessage.heading)}</h1><p>${escapeHtml(greeting)}</p>${customerMessage.paragraphs.map((paragraph) => `<p style="line-height:1.7">${escapeHtml(paragraph)}</p>`).join("")}<p style="color:#667085">${escapeHtml(signature)}</p></div></div></div>`
+      : `<div style="margin:0;padding:32px 16px;background:#f5f7fb;font-family:Arial,sans-serif;color:#18243a"><div style="max-width:600px;margin:auto;background:white;border-radius:12px;overflow:hidden"><div style="padding:24px 28px;background:#142441;color:white"><strong style="color:#9cbcff">TRANSFORMIX</strong></div><div style="padding:28px"><h1 style="font-size:22px">${language === "ar" ? "شكرًا لتواصلك معنا" : "Thank you for contacting us"}</h1><p>${language === "ar" ? `مرحبًا ${escapeHtml(name)}، وصلنا طلبك وسيراجعه فريقنا. سنتواصل معك قريبًا.` : `Hello ${escapeHtml(name)}, we have received your message. Our team will review it and get back to you soon.`}</p><p style="color:#667085">Transformix</p></div></div></div>`,
   };
   const company = {
     from: { name: "Transformix Website", address: from },

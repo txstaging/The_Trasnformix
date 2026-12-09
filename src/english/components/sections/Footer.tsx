@@ -3,6 +3,7 @@ import Link from "next/link";
 import { tajawal } from "@/lib/fonts";
 import { SOCIAL_LINKS } from "@/lib/socialLinks";
 import { getFooterColumns } from "@/english/lib/footerNavigation";
+import { DELETION_HREF, PRIVACY_HREF } from "@/lib/legal";
 import styles from "@/english/components/sections/Footer.module.css";
 
 type PhoneLayout = {
@@ -197,6 +198,10 @@ export function Footer() {
             <hr className={styles.rule} />
             <p className={styles.copyright}>
               {" © Transformix. All rights reserved. "}</p>
+            <nav className={styles.legalLinks} aria-label="Legal">
+              <Link href={`/en${PRIVACY_HREF}`}>Privacy policy</Link>
+              <Link href={`/en${DELETION_HREF}`}>Delete your account</Link>
+            </nav>
           </div>
         </div>
       </div>

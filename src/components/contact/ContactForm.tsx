@@ -2,6 +2,7 @@
 
 import { useId, useRef, useState, type FormEvent } from "react";
 import { PillButton } from "@/components/ui/PillButton";
+import { PRIVACY_HREF } from "@/lib/legal";
 import styles from "./ContactForm.module.css";
 
 type FormState = {
@@ -219,7 +220,11 @@ export function ContactForm() {
             onChange={(event) => update("consent", event.target.checked)}
           />
           <span>
-            أوافق على <span className={styles.policy}>سياسة الخصوصية</span> واستخدام
+            أوافق على{" "}
+            <a className={styles.policy} href={PRIVACY_HREF} target="_blank" rel="noopener">
+              سياسة الخصوصية
+            </a>{" "}
+            واستخدام
             بياناتي للرد على رسالتي.
           </span>
         </label>
